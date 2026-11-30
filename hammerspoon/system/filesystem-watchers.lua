@@ -82,7 +82,7 @@ M.pathw_desktop = pathw(home .. "/Desktop/", function(paths, _)
 			if success then U.notify("✅ BGStats data backed up.") end
 
 		---RECEIPTS---------------------------------------------------------------
-		elseif name:find("Rechnung_" .. ("%d"):rep(16) .. "_" .. ("%d"):rep(10)) then
+		elseif name:find("^Rechnung_" .. ("%d"):rep(16) .. "_" .. ("%d"):rep(10) .. "$") then
 			-- Vodafone
 			local year = os.date("%Y")
 			-- stylua: ignore
