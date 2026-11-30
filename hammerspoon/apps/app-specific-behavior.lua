@@ -9,7 +9,7 @@ local wf = hs.window.filter
 M.wf_zoom = wf.new({ "Zoom", "zoom.us" }):subscribe(wf.windowCreated, function(_newWin)
 	local zoom = assert(U.app("Zoom") or U.app("zoom.us"))
 
-	U.defer({ 5, 10 }, function() -- window is only renamed "Zoom Meeting" after a bit
+	U.defer({ 2, 5, 8 }, function() -- window is only renamed "Zoom Meeting" after a bit
 		if zoom:findWindow("Update") or not zoom:findWindow("Zoom Meeting") then return end
 
 		U.closeBrowserTabsWith("zoom.us")
