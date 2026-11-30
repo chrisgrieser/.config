@@ -6,5 +6,7 @@
 	<string>an</string>
 	<key>manga_keyword</key>
 	<string>//</string>
+	<key>metacritic_keyword</key>
+	<string>tv</string>
 </dict>
 </plist>
