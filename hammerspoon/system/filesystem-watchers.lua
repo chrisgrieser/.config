@@ -19,14 +19,14 @@ M.pathw_desktop = pathw(home .. "/Desktop/", function(paths, _)
 
 	for _, path in pairs(paths) do
 		local parent, name = path:match("(.+)/(.+)")
-		parent = parent:sub(#(home .. "/Desktop/"))
 		local ext = name:match("%.([^.]-)$")
+		local success, errmsg
 
 		-- HACK only downloaded files get quarantined, so this method detects downloads
 		local exists, msg = pcall(hs.fs.xattr.get, path, "com.apple.quarantine")
-		if not exists then goto continue end
+		local notAtRoot = parent ~= home .. "/Desktop/"
 		local isDownloaded = exists and msg ~= nil
-		local success, errmsg
+		if notAtRoot or not exists then goto continue end
 
 		---REMOVE ALFREDWORKFLOWS & ICAL------------------------------------------
 		if (ext == "alfredworkflow" or ext == "ics") and isDownloaded then
@@ -114,7 +114,7 @@ M.pathw_desktop = pathw(home .. "/Desktop/", function(paths, _)
 			_, errmsg = os.rename(path, bankPath .. "/" .. name)
 
 		---STEAM GAME SHORTCUTS---------------------------------------------------
-		elseif name:find("%.app$") and not isDownloaded and parent == "" then
+		elseif name:find("%.app$") and not isDownloaded then
 			-- `parent == ""` prevents downloads of apps in nested folders to be moved
 			local gameFolder = home .. "/Library/Mobile Documents/com~apple~CloudDocs/Apps/Games/"
 			_, errmsg = os.rename(path, gameFolder .. name)
