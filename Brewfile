@@ -71,11 +71,6 @@ if device.include?("Home")
 	cask "ausweisapp" # pairing with phone app only works in private wifi
 	cask "bettertouchtool"
 	cask "catch"
-	mas "NIIMBOT", id: 6755411172
-end
-if device.include?("Home") or device.include?("Office")
-	cask "monodraw"
-	# mas "PDF Owl", id: 6450437117 # ToC generation for PDFs
 end
 if device.include?("Home") or device.include?("Mother")
 	# cask "qlvideo" # thumbnails not working: https://github.com/Marginal/QuickLookVideo/issues/173
