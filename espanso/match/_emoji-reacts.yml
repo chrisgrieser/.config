@@ -3,9 +3,8 @@
 
 matches:
   # reacts https://www.reddit.com/r/espanso/comments/1h7ajx8/use_espanso_for_mousefree_emojireacts_in_discord/
-  - { trigger: "hhh", replace: "+:heart:\n" } # Slack does not support :grey_heart:
+  - { trigger: "hhh", replace: "+:heart:\n" }
   - { trigger: "yyy", replace: "+:+1:\n" } # 👍
+  - { trigger: "nnn", replace: "+:nazar_amulet:\n" }
   # emojis
-  - { trigger: "????", replace: "❓" }
-  - { trigger: "???", replace: "❓" }
   - { trigger: "ttt", replace: "😅" }

@@ -42,4 +42,4 @@ safeRequire("apps.auto-quitter")
 safeRequire("apps.app-specific-behavior")
 safeRequire("apps.music")
 
-safeRequire("meta.reload")
+safeRequire("meta.reload") -- last due to reload finish confirmation
