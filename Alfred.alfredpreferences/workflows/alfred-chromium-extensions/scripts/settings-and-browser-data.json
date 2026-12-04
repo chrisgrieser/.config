@@ -28,8 +28,7 @@
 		{ "title": "📱 Apps (PWAs)", "arg": "chrome://apps" }
 	],
 	"browserSpecificSettings": {
-		"Google Chrome": [],
-		"INFO": "For brave, using `brave://` does not work for some reason, but links will be redirected correctly.",
+		"INFO": "For brave, using `brave://` does not work for some reason, but `chrome://` links will be redirected correctly.",
 		"Brave Browser": [
 			{ "title": "⌨️ Brave Shortcuts", "arg": "chrome://settings/system/shortcuts" },
 			{ "title": "🔰 Brave Shields", "arg": "chrome://settings/shields" },
@@ -42,7 +41,8 @@
 			{ "title": "ℹ️ Brave Version", "arg": "chrome://version" }
 		],
 		"Arc": [],
-		"Thorium": []
+		"Thorium": [],
+		"Google Chrome": []
 	},
 	"openOtherExtensionPage": {
 		"Stylus": "manage.html",

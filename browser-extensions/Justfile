@@ -1,6 +1,7 @@
 set quiet := true
 
-# For brave, using `brave://` does not work for some reason, but links will be redirected correctly.
+# INFO For Brave, using `brave://` does not work for some reason, but
+# `chrome://` will be redirected correctly…
 
 reload-adblock-rules:
     #!/usr/bin/env zsh
