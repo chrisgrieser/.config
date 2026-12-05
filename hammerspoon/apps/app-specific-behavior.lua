@@ -60,8 +60,8 @@ M.wf_scripteditor = wf.new("Script Editor")
 	end)
 
 ---MASTODON---------------------------------------------------------------------
--- 1. auto-close media windows
--- 2. auto-scroll up
+-- 1. auto-resize
+-- 2. auto-close media windows
 
 M.aw_masto = aw.new(function(appName, event, masto)
 	if appName ~= "Ivory" then return end
@@ -85,12 +85,6 @@ M.aw_masto = aw.new(function(appName, event, masto)
 				hs.eventtap.keyStroke({}, "escape", 1, masto)
 			end
 		end
-
-		U.defer(1, function()
-			hs.eventtap.keyStroke({}, "left", 1, masto) -- go back
-			hs.eventtap.keyStroke({ "cmd" }, "1", 1, masto) -- go to home tab
-			hs.eventtap.keyStroke({ "cmd" }, "up", 1, masto) -- scroll up
-		end)
 	end
 end):start()
 
