@@ -58,7 +58,7 @@ end
 local function workLayout(setDisplay)
 	if M.isLayouting then return end
 	M.isLayouting = true
-	U.defer(2.5, function() M.isLayouting = false end)
+	U.defer(1, function() M.isLayouting = false end)
 
 	print("🔲 Layout: work")
 	M.currentLayout = "work"
@@ -75,20 +75,17 @@ local function workLayout(setDisplay)
 
 	-- close things
 	U.closeAllFinderWins()
-	U.closeBrowserTabsWith("all")
+	U.closeBrowserTabsWith("all", "mail.google.com") -- exception to not close Gmail PWA
 	U.quitVideoApps()
 
 	-- open things
-	U.openApps { "Ivory", isWorkWeek() and "Slack" or nil, "Gmail", "AlfredExtraPane", "Stats" }
-	U.defer(2, function()
-		local gmail, ivory, slack = U.app("Gmail"), U.app("Ivory"), U.app("Slack")
-		if ivory then wu.moveResize(ivory:mainWindow(), wu.toTheSide) end
-		if slack then wu.moveResize(slack:mainWindow(), wu.pseudoMax) end
-		if gmail then
-			wu.moveResize(gmail:mainWindow(), wu.pseudoMax)
-			gmail:activate() -- activate Gmail last to make it frontmost
-		end
-	end)
+	U.openApps {
+		"Stats",
+		"AlfredExtraPane",
+		"Ivory",
+		isWorkWeek() and "Slack" or nil,
+		"Gmail", -- last to activate it
+	}
 end
 
 local function movieLayout()
@@ -158,9 +155,9 @@ end
 hs.hotkey.bind({}, "home", workLayout)
 hs.hotkey.bind({}, "end", movieLayout)
 
--- 2. URI (for Touchpad via BetterTouchTool)
+-- 2. URI (for Touchpad via BetterTouchTool or Voice via Siri)
 hs.urlevent.bind("movie-layout", function()
-	U.sound("Bottle") -- indicate that Touchpad was triggered
+	U.sound("Bottle") -- indicate that Touchpad/Voice was triggered
 	movieLayout()
 end)
 

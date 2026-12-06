@@ -87,7 +87,7 @@ for appName, ignoredWins in pairs(config.appsToAutoTile) do
 	M["winFilter_" .. appName] = wf.new(appName)
 		:setOverrideFilter({ rejectTitles = ignoredWins, allowRoles = "AXStandardWindow" })
 		:subscribe(wf.windowCreated, function() autoTile(appName) end)
-		:subscribe(wf.windowDestroyed, function() autoTile(appName) end)
+		:subscribe(wf.windowDestroyed, function() autoTile(appName) end) -- BUG not working
 		:subscribe(wf.windowFocused, function() autoTile(appName) end)
 
 	M["appWatcher_" .. appName] = aw.new(function(name, event, autoTileApp)

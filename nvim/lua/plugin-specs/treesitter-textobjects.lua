@@ -135,7 +135,7 @@ Keymap { "af", select("@emphasis.outer"), mode={"x","o"}, ft = "markdown", desc 
 ---COMMENTS---------------------------------------------------------------
 -- only operator-pending to not conflict with selection-commenting
 Keymap { "q", select("@comment.outer"), mode = "o", desc = "󰆈 single comment" }
-Keymap { "qf", addDocstring, desc = "󰆈 add docstring" }
+Keymap { "qf", addDocstring, desc = "󰆈 add docstring/annotation" }
 Keymap {
 	"cq",
 	function()

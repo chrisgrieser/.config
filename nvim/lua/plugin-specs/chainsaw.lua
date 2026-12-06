@@ -56,6 +56,7 @@ require("chainsaw").setup {
 		},
 		emojiLog = {
 			swift = 'fputs("{{marker}} {{emoji}}\\n", stderr)',
+			lua = 'hs.alert("\n  {{emoji}}  \n") -- {{marker}}', -- Hammerspoon
 		},
 		assertLog = {
 			lua = 'assert({{var}}, "{{insert}}")', -- no marker, since intended to be permanent

@@ -59,6 +59,10 @@ M.wf_appsOnMouseScreen = wf.new(true)
 ---HOTKEYS----------------------------------------------------------------------
 local function toggleMaximized()
 	local frontWin = hs.window.focusedWindow()
+	if not frontWin then
+		U.alertAndLog("No front window")
+		return
+	end
 	local frontApp = frontWin:application():name() ---@diagnostic disable-line: undefined-field
 	if frontApp == "Ivory" then return wu.moveResize(frontWin, wu.toTheSide) end
 

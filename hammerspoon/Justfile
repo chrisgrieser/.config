@@ -5,7 +5,7 @@ set quiet := true
 [macos]
 reload:
     open -g "hammerspoon://hs-reload"
-    echo " Hammerspoon reloaded"
+    echo " Reloading Hammerspoon…"
 
 [macos]
 update-types:

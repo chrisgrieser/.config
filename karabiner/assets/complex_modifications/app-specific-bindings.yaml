@@ -277,6 +277,7 @@ rules:
         from: { key_code: q, modifiers: { mandatory: [command] } }
         to:
           - { key_code: w, modifiers: [command] }
+          - shell_command: open -g "hammerspoon://fallthrough"
         conditions:
           - { type: frontmost_application_if, bundle_identifiers: [org.hammerspoon.Hammerspoon] }
       # clear console
@@ -286,6 +287,19 @@ rules:
           - shell_command: open -g "hammerspoon://clear-console"
         conditions:
           - { type: frontmost_application_if, bundle_identifiers: [org.hammerspoon.Hammerspoon] }
+      # fallthrough for windowless app states
+      - type: basic
+        from: { key_code: w, modifiers: { mandatory: [command] } }
+        to:
+          - shell_command: open -g "hammerspoon://cmd-w-on-fallthrough-when-app-winless"
+          - { key_code: w, modifiers: [command] } # passthrough
+        conditions:
+          - type: frontmost_application_if
+            bundle_identifiers:
+              # - com.apple.finder # needs to be added to finder vim mode addons
+              - com.brave.Browser
+              - md.obsidian
+              - org.hammerspoon.Hammerspoon # for the console
   #─────────────────────────────────────────────────────────────────────────────
   - description: "(Apps) Ivory"
     manipulators:
