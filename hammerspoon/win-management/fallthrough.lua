@@ -23,9 +23,7 @@ local function fallthrough()
 
 	local allVisibleWins = hs.window:orderedWindows() -- all visible windows in order
 	local neovide = U.app("Neovide") -- FIX neovide win not being detected properly
-	if neovide and neovide:mainWindow() then
-		table.insert(allVisibleWins, neovide:mainWindow())
-	end
+	if neovide and neovide:mainWindow() then table.insert(allVisibleWins, neovide:mainWindow()) end
 
 	for _, win in ipairs(allVisibleWins) do
 		local app = win:application()
@@ -46,9 +44,15 @@ M.wf_windowDestroyed = wf
 	.new(true) -- `true` = any app
 	:setOverrideFilter({ allowRoles = "AXStandardWindow", rejectTitles = { "^Login$", "^$" } })
 	:subscribe(wf.windowDestroyed, fallthrough)
-M.aw_noWinActivated = aw.new(function(name, event, _app)
-	if event == aw.activated and hs.fnutils.contains(config.fallthrough.whenNoWin, name) then
-		fallthrough()
+
+-- HACK workaround, latch onto `cmd+w` for window destruction via Karabiner
+hs.urlevent.bind("cmd-w-on-fallthrough-when-app-winless", function()
+	fallthrough() -- no delay needed, since URI have minor delay already
+end)
+
+M.aw_winlessAppActivated = aw.new(function(name, ev, _app)
+	if ev == aw.activated and hs.fnutils.contains(conf.fallthrough.whenAppWinless, name) then
+		U.defer(0.2, fallthrough) -- wait for window creation/switch
 	end
 end):start()
 
