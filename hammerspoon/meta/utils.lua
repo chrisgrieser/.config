@@ -222,9 +222,10 @@ function U.app(appName) return hs.application.find(appName, true, true) end
 function U.openApps(appNames)
 	if type(appNames) == "string" then appNames = { appNames } end
 	for _, name in pairs(appNames) do
-		if name == "Stats" then -- opening Stats again opens dashboard
-			local running = U.app("Stats")
-			if not running then hs.application.open("Stats") end
+		local invisibleApps = name == "Stats" or name == "BetterTouchTool" -- activating them opens config
+		if invisibleApps then
+			local running = U.app(name)
+			if not running then hs.application.open(name) end
 		else
 			hs.application.open(name) -- activates if not already open
 		end
