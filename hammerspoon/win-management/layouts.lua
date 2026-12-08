@@ -80,12 +80,17 @@ local function workLayout(setDisplay)
 
 	-- open things
 	U.openApps {
-		"Stats",
-		"AlfredExtraPane",
 		"Ivory",
 		isWorkWeek() and "Slack" or nil,
 		"Gmail", -- last to activate it
 	}
+	U.defer(2, function ()
+		local gmail, ivory, slack = U.app("Gmail"), U.app("Ivory"), U.app("Slack")
+		if ivory then wu.moveResize(ivory:mainWindow(), wu.toTheSide) end
+		if slack then wu.moveResize(slack:mainWindow(), wu.pseudoMax) end
+		if gmail then wu.moveResize(gmail:mainWindow(), wu.pseudoMax) end
+		U.openApps { "Stats", "AlfredExtraPane" }
+	end)
 end
 
 local function movieLayout()
