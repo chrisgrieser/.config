@@ -1606,6 +1606,70 @@
                             },
                             {
                                 "type": "basic",
+                                "from": { "key_code": "t" },
+                                "to_if_alone": [{ "key_code": "tab" }],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_if",
+                                        "bundle_identifiers": [
+                                            "^com\\.apple\\.finder$"
+                                        ]
+                                    },
+                                    {
+                                        "type": "variable_unless",
+                                        "name": "FINDER_INSERT_MODE",
+                                        "value": true
+                                    },
+                                    {
+                                        "type": "variable_unless",
+                                        "name": "FINDER_FIND_MODE",
+                                        "value": true
+                                    },
+                                    {
+                                        "type": "variable_unless",
+                                        "name": "FINDER_MENU_ACTIVE",
+                                        "value": true
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "basic",
+                                "from": {
+                                    "key_code": "t",
+                                    "modifiers": { "mandatory": ["shift"] }
+                                },
+                                "to_if_alone": [
+                                    {
+                                        "key_code": "tab",
+                                        "modifiers": ["shift"]
+                                    }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_if",
+                                        "bundle_identifiers": [
+                                            "^com\\.apple\\.finder$"
+                                        ]
+                                    },
+                                    {
+                                        "type": "variable_unless",
+                                        "name": "FINDER_INSERT_MODE",
+                                        "value": true
+                                    },
+                                    {
+                                        "type": "variable_unless",
+                                        "name": "FINDER_FIND_MODE",
+                                        "value": true
+                                    },
+                                    {
+                                        "type": "variable_unless",
+                                        "name": "FINDER_MENU_ACTIVE",
+                                        "value": true
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "basic",
                                 "from": {
                                     "key_code": "hyphen",
                                     "modifiers": { "mandatory": ["shift"] }
@@ -2245,7 +2309,7 @@
                             },
                             {
                                 "type": "basic",
-                                "from": { "key_code": "delete_or_backspace" },
+                                "from": { "key_code": "tab" },
                                 "to_if_alone": [
                                     { "shell_command": "osascript -e '\n  tell application \"System Events\" to tell process \"Finder\"\n    click menu item \"Cycle Through Windows\" of menu \"Window\" of menu bar 1\n  end tell'\n" },
                                     {
@@ -2300,51 +2364,6 @@
                             {
                                 "type": "basic",
                                 "from": { "key_code": "r" },
-                                "to_if_alone": [
-                                    {
-                                        "set_variable": {
-                                            "name": "FINDER_MENU_ACTIVE",
-                                            "value": true
-                                        }
-                                    },
-                                    {
-                                        "set_notification_message": {
-                                            "id": "menu-notice",
-                                            "text": "Finder Vim Mode\n\n➡️ Menu Mode"
-                                        }
-                                    },
-                                    { "shell_command": "osascript -e '\n  tell application \"System Events\"\n    tell process \"Dock\" to perform action \"AXShowMenu\" of UI element \"Finder\" of list 1\n    delay 0.1\n    # key code 125 = arrow down, 126 = arrow up\n    key code 125 using {option down} # down the list\n    key code 126 using {command down} # up one section\n  end tell'\n" }
-                                ],
-                                "conditions": [
-                                    {
-                                        "type": "frontmost_application_if",
-                                        "bundle_identifiers": [
-                                            "^com\\.apple\\.finder$"
-                                        ]
-                                    },
-                                    {
-                                        "type": "variable_unless",
-                                        "name": "FINDER_INSERT_MODE",
-                                        "value": true
-                                    },
-                                    {
-                                        "type": "variable_unless",
-                                        "name": "FINDER_FIND_MODE",
-                                        "value": true
-                                    },
-                                    {
-                                        "type": "variable_unless",
-                                        "name": "FINDER_MENU_ACTIVE",
-                                        "value": true
-                                    }
-                                ]
-                            },
-                            {
-                                "type": "basic",
-                                "from": {
-                                    "key_code": "r",
-                                    "modifiers": { "mandatory": ["shift"] }
-                                },
                                 "to_if_alone": [
                                     {
                                         "key_code": "f",

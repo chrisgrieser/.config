@@ -86,14 +86,13 @@
     },
     "`",
     {
-      "c": "#fff4a6",
       "f": 2,
       "fa": [
         4
       ],
       "w": 2
     },
-    "⌫\nnext window",
+    "⌫",
     {
       "c": "#999999",
       "a": 7,
@@ -106,9 +105,12 @@
       "c": "#fff4a6",
       "a": 5,
       "f": 1,
+      "fa": [
+        4
+      ],
       "w": 1.5
     },
-    "↹ next file, alphabetically\n↹⇧ previous",
+    "↹\nnext window",
     {
       "c": "#c7a6ff",
       "fa": [
@@ -118,14 +120,8 @@
     "q\nclose win",
     "w\nduplicate",
     "e\nclose other wins",
-    "r (R)\nrecent folders (files)",
-    {
-      "c": "#CCCCCC"
-    },
-    "t",
-    {
-      "c": "#c7a6ff"
-    },
+    "r\nrecent files",
+    "t (T)\nto next / prev file alphab.",
     "z\nzip selection",
     "u (U)\nundo (redo)",
     "i (I)\nclose folds  (recurs.)",
@@ -150,7 +146,7 @@
       "h2": 1,
       "x2": -0.25
     },
-    "↵ rename<br><br>⇧↵ batch rename\n↵ (insert mode): confirm & goto&nbspnormal mode",
+    "<br>↵ rename\n↵ (insert mode): confirm & goto&nbspnormal mode",
     {
       "c": "#999999",
       "a": 7,
@@ -259,16 +255,13 @@
     },
     "↑\nsort by size",
     {
-      "fa": [
-        3
-      ]
+      "c": "#999999",
+      "a": 7
     },
-    "end\nsort by tags"
+    "end"
   ],
   [
     {
-      "c": "#999999",
-      "a": 7,
       "f": 7,
       "w": 1.25
     },
