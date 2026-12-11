@@ -3,7 +3,7 @@ if not vim.g.neovide then return end
 --------------------------------------------------------------------------------
 
 -- SIZES
-local host = vim.uv.os_gethostname()
+local host = assert(vim.uv.os_gethostname())
 local isAtOffice = host:find("eduroam") or host:find("mini")
 local isAtMother = host:find("Mother")
 
@@ -53,9 +53,7 @@ vim.g.neovide_opacity = 1
 vim.g.neovide_underline_stroke_scale = 2.5 -- fix underline thickness
 vim.g.neovide_fill_bottom_background = true
 -- vim.g.neovide_highlight_matching_pair = true -- PENDING https://github.com/neovide/neovide/issues/3458
-
--- BUG breaks split views of snacks (i.e., symbol view with left split on `gs`)
-vim.g.neovide_system_scrollbar = false
+vim.g.neovide_system_scrollbar = true
 
 -- behavior
 vim.g.neovide_remember_window_size = true

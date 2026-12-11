@@ -24,7 +24,7 @@ M.pathw_desktop = pathw(home .. "/Desktop/", function(paths, _)
 
 		-- HACK only downloaded files get quarantined, so this method detects downloads
 		local exists, msg = pcall(hs.fs.xattr.get, path, "com.apple.quarantine")
-		local notAtRoot = parent ~= home .. "/Desktop/"
+		local notAtRoot = parent ~= home .. "/Desktop"
 		local isDownloaded = exists and msg ~= nil
 		if notAtRoot or not exists then goto continue end
 

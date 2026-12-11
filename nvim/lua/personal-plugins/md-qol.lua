@@ -217,7 +217,7 @@ function M.followMdlinkOrWikilink()
 
 	if mdlink or url then
 		local isFileLink = not url and not vim.startswith(mdlink, "http")
-		if isFileLink then return vim.cmd.edit(vim.uri_decode(mdlink)) end
+		if isFileLink then return vim.cmd.edit(vim.uri.decode(mdlink)) end
 
 		-- move cursor to start of mdlink or url
 		local targetCol = mdlink and line:find(mdlinkPattern) or line:find(urlPattern)

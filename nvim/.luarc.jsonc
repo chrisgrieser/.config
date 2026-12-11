@@ -4,7 +4,7 @@
 
 	"workspace": {
 		"library": [
-			"$VIMRUNTIME/lua", // nvim-lua runtime
+			"$VIMRUNTIME", // nvim-lua runtime
 			"$HOME/.local/share/nvim/site/pack/core/opt/snacks.nvim/lua/", // snacks.nvim
 
 			// lsp settings types https://github.com/neovim/nvim-lspconfig#lsp-settings-type-annotations

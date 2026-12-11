@@ -91,7 +91,7 @@ Bufmap {
 	"<D-L>",
 	function()
 		local path = vim.api.nvim_buf_get_name(0)
-		local uri = "obsidian://open?path=" .. vim.uri_encode(path)
+		local uri = "obsidian://open?path=" .. vim.uri.encode(path)
 		vim.ui.open(uri)
 	end,
 	desc = "󰍔 Open in Obsidian",

@@ -160,7 +160,7 @@ Keymap {
 
 		local dirOfFile = vim.fs.dirname(vim.api.nvim_buf_get_name(0))
 		path = vim.fs.normalize(dirOfFile .. "/" .. path)
-		path = vim.uri_decode(path)
+		path = vim.uri.decode(path)
 
 		local exists = vim.uv.fs_stat(path) ~= nil
 		if exists then

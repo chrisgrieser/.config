@@ -225,7 +225,7 @@ Keymap { "<leader>q1", "<cmd>silent cfirst<CR>zv", desc = "󰴩 Goto 1st quickfi
 Keymap {
 	"<leader>qq",
 	function()
-		local quickfixWinOpen = vim.fn.getqflist({ winid = true }).winid ~= 0
+		local quickfixWinOpen = vim.fn.getqflist({ winid = 1 }).winid ~= 0
 		vim.cmd(quickfixWinOpen and "cclose" or "copen")
 	end,
 	desc = " Toggle quickfix window",

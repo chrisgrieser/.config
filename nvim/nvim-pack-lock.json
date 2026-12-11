@@ -1,9 +1,5 @@
 {
   "plugins": {
-    "async.nvim": {
-      "rev": "028d843a892b4920d8306216369aeee9fbcebae5",
-      "src": "https://github.com/lewis6991/async.nvim"
-    },
     "blink-cmp-git": {
       "rev": "4f1f129262d6e54f1ededce056b59b54c096f81c",
       "src": "https://github.com/Kaiser-Yang/blink-cmp-git"
@@ -14,7 +10,7 @@
       "version": ">=0.0.0"
     },
     "conform.nvim": {
-      "rev": "3b3a6a296e1bb25ae31d7f41db53be7913a3ed82",
+      "rev": "a4938f667f36de219b97becb363c6d2296150ef2",
       "src": "https://github.com/stevearc/conform.nvim"
     },
     "eyeliner.nvim": {
@@ -22,7 +18,7 @@
       "src": "https://github.com/jinh0/eyeliner.nvim"
     },
     "gitsigns.nvim": {
-      "rev": "3a807e2df9b8cf65997d49d41842d6229b484eed",
+      "rev": "18afa45c4ca6dc8aaf6dacaca7559fc5c290cb48",
       "src": "https://github.com/lewis6991/gitsigns.nvim"
     },
     "lualine.nvim": {
@@ -38,11 +34,11 @@
       "src": "https://github.com/nvim-mini/mini.icons"
     },
     "mini.operators": {
-      "rev": "4d4f06fa2147dcbf04dd37b8dd205c61165b8cfd",
+      "rev": "9d6bbc6bd6280e0feec1183ce6606baa076b8ff5",
       "src": "https://github.com/nvim-mini/mini.operators"
     },
     "minuet-ai.nvim": {
-      "rev": "77d93ae9a84246be5b368251952cd03278dc557d",
+      "rev": "cf9364bf6ad6168d21227d15ca2d6dd578895eec",
       "src": "https://github.com/milanglacier/minuet-ai.nvim"
     },
     "nightfox.nvim": {
@@ -98,7 +94,7 @@
       "src": "https://github.com/chrisgrieser/nvim-tinygit"
     },
     "nvim-treesitter": {
-      "rev": "5cd21b87616e532f40c0dea11ec35b42e3301d17",
+      "rev": "a7250f678e38943f12cd72c6d962ad564626c0aa",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter"
     },
     "nvim-treesitter-textobjects": {
@@ -122,7 +118,7 @@
       "src": "https://github.com/lewis6991/satellite.nvim"
     },
     "snacks.nvim": {
-      "rev": "882c996cf28183f4d63640de0b4c02ec886d01f2",
+      "rev": "e620d0144be6c3fba16026e94a98d4a56d56f1d1",
       "src": "https://github.com/folke/snacks.nvim"
     },
     "tokyonight.nvim": {

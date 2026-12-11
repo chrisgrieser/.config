@@ -1,7 +1,7 @@
 ---BASICS-----------------------------------------------------------------------
 vim.api.nvim_create_autocmd("TextYankPost", {
 	desc = "User: Highlighted Yank",
-	callback = function() vim.hl.on_yank { timeout = 1500 } end,
+	callback = function() vim.hl.hl_op { timeout = 1500 } end,
 })
 
 vim.api.nvim_create_autocmd("VimResized", {
@@ -470,7 +470,7 @@ vim.lsp.handlers["textDocument/rename"] = function(err, result, ctx, config)
 	local changedFiles, changeCount = {}, 0
 	if result.changes then
 		changedFiles = vim.iter(vim.tbl_keys(result.changes))
-			:map(function(uri) return "- " .. vim.fs.basename(vim.uri_to_fname(uri)) end)
+			:map(function(uri) return "- " .. vim.fs.basename(vim.uri.to_fname(uri)) end)
 			:totable()
 		changeCount = vim.iter(result.changes)
 			:fold(0, function(sum, _, ch) return sum + #(ch.edits or ch) end)
@@ -479,7 +479,7 @@ vim.lsp.handlers["textDocument/rename"] = function(err, result, ctx, config)
 			:map(function(file)
 				local uri = file.textDocument and file.textDocument.uri or file.newUri
 				local extra = file.kind == "rename" and " (renamed)" or ""
-				return "* " .. vim.fs.basename(vim.uri_to_fname(uri)) .. extra
+				return "* " .. vim.fs.basename(vim.uri.to_fname(uri)) .. extra
 			end)
 			:totable()
 		changeCount = vim.iter(result.documentChanges)
