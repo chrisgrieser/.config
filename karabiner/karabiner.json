@@ -9704,7 +9704,7 @@
                         ]
                     },
                     {
-                        "description": "🔘 Games",
+                        "description": "Civ",
                         "manipulators": [
                             {
                                 "type": "basic",

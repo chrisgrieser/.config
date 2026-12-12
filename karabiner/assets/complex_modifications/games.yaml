@@ -1,8 +1,8 @@
 # yaml-language-server: $schema=./schema/karabiner-mod-schema.json
 #───────────────────────────────────────────────────────────────────────────────
-title: 🔘 Utility Shortcuts
+title: 🎮 Game Shortcuts
 rules:
-  - description: 🔘 Games
+  - description: Civ
     manipulators:
       # toggle strategic view
       - type: basic
@@ -25,3 +25,13 @@ rules:
           - { key_code: comma }
         conditions:
           - { type: frontmost_application_if, bundle_identifiers: [com.aspyr.civ5xp.steam] }
+#───────────────────────────────────────────────────────────────────────────────
+  # - description: Factorio
+  #   manipulators:
+  #     # toggle strategic view
+  #     - type: basic
+  #       from: { key_code: tab }
+  #       to:
+  #         - { key_code: f10, modifiers: [fn] }
+  #       conditions:
+  #         - { type: frontmost_application_if, bundle_identifiers: [com.factorio] }
