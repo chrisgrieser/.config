@@ -81,6 +81,10 @@
                                         "type": "variable_if",
                                         "name": "LEADER_ACTIVE",
                                         "value": true
+                                    },
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "file_paths": ["/Users/.*/Library/Application Support/Steam/steamapps/common/", "/Applications/StarCraft II/"]
                                     }
                                 ],
                                 "to_if_alone": [

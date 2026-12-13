@@ -33,7 +33,7 @@ rules:
       # Pass through 2x L-Ctrl for Alfred
       - type: basic
         from: { key_code: left_control }
-        conditions: [*leader-active]
+        conditions: [*leader-active, *not-game]
         to_if_alone:
           - key_code: left_control
           - key_code: left_control
