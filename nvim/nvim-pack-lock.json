@@ -18,7 +18,7 @@
       "src": "https://github.com/jinh0/eyeliner.nvim"
     },
     "gitsigns.nvim": {
-      "rev": "18afa45c4ca6dc8aaf6dacaca7559fc5c290cb48",
+      "rev": "af9d944f1975414b5642cc189fb80af65f04d547",
       "src": "https://github.com/lewis6991/gitsigns.nvim"
     },
     "lualine.nvim": {
@@ -62,7 +62,7 @@
       "src": "https://github.com/chrisgrieser/nvim-lsp-endhints"
     },
     "nvim-lspconfig": {
-      "rev": "6b6f65de414c5e5962ce4f68e2a73bb4affcf334",
+      "rev": "f196f193519c804a86a0bf84d31663c3e80f6625",
       "src": "https://github.com/neovim/nvim-lspconfig"
     },
     "nvim-origami": {

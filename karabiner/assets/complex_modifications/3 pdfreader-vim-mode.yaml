@@ -167,6 +167,17 @@ rules:
         to:
           - { key_code: quote, modifiers: [command] }
         conditions: [*pdf-app, *pdf-normal-mode]
+      # +/- Zoom
+      - type: basic
+        from: { key_code: close_bracket } # `+` on german keyboard
+        to:
+          - { key_code: close_bracket, modifiers: [command] }
+        conditions: [*pdf-app, *pdf-normal-mode, *german-keyboard]
+      - type: basic
+        from: { key_code: slash } # `-` on German keyboard
+        to:
+          - { key_code: slash, modifiers: [command] }
+        conditions: [*pdf-app, *pdf-normal-mode, *german-keyboard]
   #─────────────────────────────────────────────────────────────────────────────
   - description: "✏️ Highlights Vim Mode: Insert Mode Entering"
     manipulators:

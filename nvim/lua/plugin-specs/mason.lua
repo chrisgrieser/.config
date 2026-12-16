@@ -11,7 +11,7 @@ local ensureInstalled = {
 	"just-lsp",
 	"ts_query_ls", -- treesitter query files
 
-	"tombi", -- toml lsp (more modern than taplo)
+	"tombi", -- toml lsp
 	"json-lsp",
 	"yaml-language-server",
 	"gh-actions-language-server", -- github actions
@@ -65,7 +65,7 @@ local function notify(msg, level, opts)
 end
 
 local function enableLsps()
-	local installedPacks = require("mason-registry").get_installed_packages()
+	local installedPacks = require("mason-registry").get_installed_packages() ---@diagnostic disable-line: unresolved-require
 	local lspConfigNames = vim.iter(installedPacks):fold({}, function(acc, pack)
 		table.insert(acc, pack.spec.neovim and pack.spec.neovim.lspconfig)
 		return acc
@@ -98,7 +98,7 @@ end
 -- 2. update installed ones
 -- 3. uninstall unused packages
 local function syncPackages()
-	local masonReg = require("mason-registry")
+	local masonReg = require("mason-registry") ---@diagnostic disable-line: unresolved-require
 
 	masonReg.refresh(function(ok, _)
 		assert(ok, "Could not refresh mason registry.")

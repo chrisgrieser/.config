@@ -6537,6 +6537,62 @@
                                         "value": true
                                     }
                                 ]
+                            },
+                            {
+                                "type": "basic",
+                                "from": { "key_code": "close_bracket" },
+                                "to": [
+                                    {
+                                        "key_code": "close_bracket",
+                                        "modifiers": ["command"]
+                                    }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_if",
+                                        "bundle_identifiers": [
+                                            "net.highlightsapp.universal",
+                                            "com.readdle.PDFExpert-Mac"
+                                        ]
+                                    },
+                                    {
+                                        "type": "variable_unless",
+                                        "name": "PDF_INSERT_MODE",
+                                        "value": true
+                                    },
+                                    {
+                                        "type": "input_source_if",
+                                        "input_sources": [{ "language": "^de$" }]
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "basic",
+                                "from": { "key_code": "slash" },
+                                "to": [
+                                    {
+                                        "key_code": "slash",
+                                        "modifiers": ["command"]
+                                    }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_if",
+                                        "bundle_identifiers": [
+                                            "net.highlightsapp.universal",
+                                            "com.readdle.PDFExpert-Mac"
+                                        ]
+                                    },
+                                    {
+                                        "type": "variable_unless",
+                                        "name": "PDF_INSERT_MODE",
+                                        "value": true
+                                    },
+                                    {
+                                        "type": "input_source_if",
+                                        "input_sources": [{ "language": "^de$" }]
+                                    }
+                                ]
                             }
                         ]
                     },
