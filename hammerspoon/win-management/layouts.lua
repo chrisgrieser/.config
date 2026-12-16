@@ -84,7 +84,7 @@ local function workLayout(setDisplay)
 		isWorkWeek() and "Slack" or nil,
 		"Gmail", -- last to activate it
 	}
-	U.defer(2, function ()
+	U.defer(2, function()
 		local gmail, ivory, slack = U.app("Gmail"), U.app("Ivory"), U.app("Slack")
 		if ivory then wu.moveResize(ivory:mainWindow(), wu.toTheSide) end
 		if slack then wu.moveResize(slack:mainWindow(), wu.pseudoMax) end
@@ -118,6 +118,15 @@ local function movieLayout()
 		local frame = projector:fullFrame()
 		local centerPos = { x = frame.w / 2, y = frame.h / 2 }
 		hs.mouse.setRelativePosition(centerPos, projector)
+	end
+
+	-- move potential browser windows to projector
+	local browserName = "Brave Browser"
+	local browser = U.app(browserName)
+	if browser then
+		for _, win in pairs(browser:allWindows()) do
+			win:moveToScreen(projector)
+		end
 	end
 
 	-- for when resetting movie layout

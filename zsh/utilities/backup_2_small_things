@@ -1,10 +1,9 @@
 #!/usr/bin/env zsh
 
 here="$(dirname "$0")"
-backup_scripts="$here/backup small things"
+
+backup_scripts="$here/_backup_small_things" # CONFIG
 
 for filepath in "$backup_scripts/"*.*; do
-	filename=$(basename "$filepath")
-	echo "$filename"
 	"$filepath"
 done

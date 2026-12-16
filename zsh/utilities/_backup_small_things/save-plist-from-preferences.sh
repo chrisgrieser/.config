@@ -2,6 +2,8 @@
 
 backup_path="$HOME/.config/.bootstrap/plist/"
 
+#-------------------------------------------------------------------------------
+
 plists=(
 	# macOS
 	com.apple.Preferences
@@ -40,6 +42,10 @@ plists=(
 
 #───────────────────────────────────────────────────────────────────────────────
 
+set -o errexit
+
 for name in "${plists[@]}"; do
 	defaults export "$name" "$backup_path/$name.plist"
 done
+
+echo "✅ plist files backup"

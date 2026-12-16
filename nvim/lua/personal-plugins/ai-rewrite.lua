@@ -28,7 +28,7 @@ local config = {
 		tasks = {
 			simplify = "Simplify the code without diminishing its readability.",
 			fix = "Fix any mistake in the code.",
-			fix_using_next_diagnostic = "", -- special handling
+			next_diagnostic_fix = "", -- special handling
 			complete = "The code is unifinished, complete it as best as possible.",
 		},
 	},
@@ -101,7 +101,7 @@ local function rewrite(task, customPrompt)
 			.. "\n\nMust be one to the keys of `opts.prompt.tasks`."
 		notify(msg, "warn")
 		return
-	elseif task == "fix_using_next_diagnostic" then
+	elseif task == "next_diagnostic_fix" then
 		local diag = vim.diagnostic.get_next()
 		if not diag then
 			notify("No next diagnostic found.", "warn")
@@ -175,6 +175,8 @@ local function rewrite(task, customPrompt)
 		curlArgs,
 		{ timeout = 1000 * config.provider.timeoutSecs },
 		vim.schedule_wrap(function(out)
+			-- STOP SPINNER AND SIGNS
+			vim.api.nvim_buf_clear_namespace(ctx.bufnr, ns, 0, -1) -- clear signs
 			if timerForSpinner then
 				timerForSpinner:stop()
 				timerForSpinner:close()
@@ -189,6 +191,14 @@ local function rewrite(task, customPrompt)
 			-- PROCESS RESPONSE
 			local finalOutput = vim.iter(resp.output)
 				:find(function(output) return output.status == "completed" end) ---@diagnostic disable-line: undefined-field
+			if not finalOutput then
+				vim.notify(
+					vim.inspect(resp),
+					vim.log.levels.WARN,
+					{ title = "AI Rewrite: Unknown response", ft = "lua" }
+				)
+				return
+			end
 			local code = finalOutput.content[1].text
 			local explanation, rewritten = code:match("^(.+)\n+```%w*\n(.+)\n```")
 			assert(explanation and rewritten, "Could not parse answer: " .. rewritten)

@@ -120,7 +120,7 @@ Task {  // wrapping in `Task` because `await` is not allowed in `main`
 		let outputURL = URL(fileURLWithPath: outputFile)
 		try md.write(to: outputURL, atomically: true, encoding: .utf8)
 
-		print("✅ Backup written to \(outputURL.path)")
+		print("✅ Reminders & events backup")
 		semaphore.signal()
 	} catch {
 		fail("Backup failed: \(error)")
