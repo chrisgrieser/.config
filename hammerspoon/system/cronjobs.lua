@@ -36,6 +36,7 @@ do
 				goto continue
 			end
 			local task = hs.task.new
+			print("🪚 jobfile: " .. hs.inspect(jobfile))
 			M["cronjob_" .. file] = task(jobfile, function(code, stdout, stderr)
 				local output = U.trim(stdout .. "\n" .. stderr)
 				local fileShort = file:gsub("%.%w+$", "")
@@ -46,6 +47,8 @@ do
 			::continue::
 		end
 	end
+
+	M.debug = function() runEveryFileIn(cronjobDir .. "/biweekly") end
 
 	M.timer_hourlyCronjobs = timerEverySecs(
 		3600,
