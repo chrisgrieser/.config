@@ -1,4 +1,4 @@
----META-------------------------------------------------------------------------
+--- META-------------------------------------------------------------------------
 -- save before quitting (non-unique, since also set by Neovide)
 Keymap { "<D-q>", vim.cmd.wqall, desc = " Save & quit", unique = false }
 
@@ -12,7 +12,7 @@ Keymap {
 Keymap {
 	"<D-,>",
 	function()
-		local pathOfThisLuaFile = debug.getinfo(1, "S").source:gsub("^@", "")
+		local pathOfThisLuaFile = assert(debug.getinfo(1, "S")).source:gsub("^@", "")
 		vim.cmd.edit(pathOfThisLuaFile)
 	end,
 	desc = "󰌌 Edit keybindings",
@@ -24,13 +24,9 @@ Keymap {
 	desc = "󰝰 Local data dir",
 }
 
-Keymap {
-	"<leader>pD",
-	function() vim.ui.open(vim.fn.stdpath("log")) end,
-	desc = "󰝰 Log dir",
-}
+Keymap { "<leader>pD", function() vim.ui.open(vim.fn.stdpath("log")) end, desc = "󰝰 Log dir" }
 
----NAVIGATION-------------------------------------------------------------------
+--- NAVIGATION-------------------------------------------------------------------
 -- make mappings work on wrapped lines as well
 Keymap { "j", "gj", mode = { "n", "x" } }
 Keymap { "k", "gk", mode = { "n", "x" } }
@@ -68,7 +64,7 @@ Keymap {
 	desc = " Open URL in buffer",
 }
 
----MARKS------------------------------------------------------------------------
+--- MARKS------------------------------------------------------------------------
 do
 	local marks = require("personal-plugins.marks")
 
@@ -76,11 +72,11 @@ do
 	if vim.g.whichkeyAddSpec then vim.g.whichkeyAddSpec { "<leader>m", group = "󰃀 Marks" } end
 
 	Keymap { "<leader>mm", marks.cycleMarks, desc = "󰃀 Cycle marks" }
-	Keymap { "<leader>ma", marks.setUnsetA, desc = "󰃅 Set A" }
-	Keymap { "<leader>mb", marks.setUnsetB, desc = "󰃅 Set B" }
+	Keymap { "<leader>ma", function() marks.setUnsetMark("A") end, desc = "󰃅 Set A" }
+	Keymap { "<leader>mb", function() marks.setUnsetMark("B") end, desc = "󰃅 Set B" }
 end
 
----EDITING----------------------------------------------------------------------
+--- EDITING----------------------------------------------------------------------
 
 -- Undo
 Keymap { "u", "<cmd>silent undo<CR>zv", desc = "󰜊 Silent undo" }
@@ -106,12 +102,16 @@ Keymap {
 }
 
 -- stylua: ignore
-Keymap { "<", function() require("personal-plugins.misc").toggleTitleCase() end, desc = "󰬴 Toggle lower/Title case" }
+Keymap {
+	"<",
+	function () require("personal-plugins.misc").toggleTitleCase() end,
+	desc = "󰬴 Toggle lower/Title case"
+}
 Keymap { ">", "gUiw", desc = "󰬴 Uppercase cword" }
 
 -- Toggles
 -- stylua: ignore
-Keymap { "+", function() require("personal-plugins.misc").toggleOrIncrement() end, desc = "󰐖 Increment/toggle" }
+Keymap { "+", function () require("personal-plugins.misc").toggleOrIncrement() end, desc = "󰐖 Increment/toggle" }
 Keymap { "ü", "<C-x>", desc = "󰍵 Decrement" }
 Keymap { "~", "v~", desc = "󰬴 Toggle char case (w/o moving)" }
 
@@ -166,6 +166,7 @@ Keymap {
 	function()
 		assert(vim.fn.mode() == "v", "Only visual (character) mode.")
 		local selection = vim.fn.getregion(vim.fn.getpos("."), vim.fn.getpos("v"))[1]
+		assert(selection)
 		vim.fn.setreg("/", "\\V" .. vim.fn.escape(selection, [[/\]]))
 		return '<Esc>"_cgn'
 	end,
@@ -188,26 +189,51 @@ Keymap {
 
 -- Simple surrounds
 -- stylua: ignore start
-Keymap { '"', function() require("personal-plugins.md-qol").wrap('"') end, desc = " Surround" }
-Keymap { "'", function() require("personal-plugins.md-qol").wrap("'") end, desc = " Surround" }
-Keymap { "(", function() require("personal-plugins.md-qol").wrap("(", ")") end, desc = "󰅲 Surround" }
-Keymap { "[", function() require("personal-plugins.md-qol").wrap("[", "]") end, nowait = true, desc = "󰅪 Surround" }
-Keymap { "{", function() require("personal-plugins.md-qol").wrap("{", "}") end, desc = " Surround" }
+Keymap { '"', function () require("personal-plugins.md-qol").wrap('"') end, desc = " Surround" }
+Keymap { "'", function () require("personal-plugins.md-qol").wrap("'") end, desc = " Surround" }
+Keymap { "(", function () require("personal-plugins.md-qol").wrap("(", ")") end, desc = "󰅲 Surround" }
+Keymap { "[", function () require("personal-plugins.md-qol").wrap("[", "]") end, nowait = true, desc = "󰅪 Surround" }
+Keymap { "{", function () require("personal-plugins.md-qol").wrap("{", "}") end, desc = " Surround" }
 -- stylua: ignore end
 
----AI REWRITE-------------------------------------------------------------------
+--- AI REWRITE-------------------------------------------------------------------
 do
 	if vim.g.whichkeyAddSpec then vim.g.whichkeyAddSpec { "<leader>a", group = "󰚩 AI" } end
 	-- stylua: ignore start
-	Keymap{ "<leader>aa", function() require("personal-plugins.ai-rewrite").task() end, mode = { "n", "x" }, desc = "󰘎 Custom Task" }
-	Keymap{ "<leader>as", function() require("personal-plugins.ai-rewrite").task("simplify") end, mode = { "n", "x" }, desc = "󰚩 Simplify" }
-	Keymap{ "<leader>af", function() require("personal-plugins.ai-rewrite").task("fix") end, mode = { "n", "x" }, desc = "󰚩 Fix" }
-	Keymap{ "<leader>ad", function() require("personal-plugins.ai-rewrite").task("next_diagnostic_fix") end, mode = { "n", "x" }, desc = "󰚩 Fix (using next diagnostic)" }
-	Keymap{ "<leader>ac", function() require("personal-plugins.ai-rewrite").task("complete") end, mode = { "n", "x" }, desc = "󰚩 Complete" }
+	Keymap {
+		"<leader>aa",
+		function () require("personal-plugins.ai-rewrite").task() end,
+		mode = { "n", "x" },
+		desc = "󰘎 Custom Task"
+	}
+	Keymap {
+		"<leader>as",
+		function () require("personal-plugins.ai-rewrite").task("simplify") end,
+		mode = { "n", "x" },
+		desc = "󰚩 Simplify"
+	}
+	Keymap {
+		"<leader>af",
+		function () require("personal-plugins.ai-rewrite").task("fix") end,
+		mode = { "n", "x" },
+		desc = "󰚩 Fix"
+	}
+	Keymap {
+		"<leader>ad",
+		function () require("personal-plugins.ai-rewrite").task("next_diagnostic_fix") end,
+		mode = { "n", "x" },
+		desc = "󰚩 Fix (using next diagnostic)"
+	}
+	Keymap {
+		"<leader>ac",
+		function () require("personal-plugins.ai-rewrite").task("complete") end,
+		mode = { "n", "x" },
+		desc = "󰚩 Complete"
+	}
 	-- stylua: ignore end
 end
 
----WHITESPACE & INDENTATION-----------------------------------------------------
+--- WHITESPACE & INDENTATION-----------------------------------------------------
 Keymap { "=", "[<Space>", desc = " Blank above", remap = true } -- remap, since nvim default
 Keymap { "_", "]<Space>", desc = " Blank below", remap = true }
 
@@ -218,7 +244,7 @@ Keymap { "<S-Tab>", "<<", desc = "󰉵 outdent" }
 Keymap { "<S-Tab>", "<gv", mode = "x", desc = "󰉵 outdent" }
 Keymap { "<S-Tab>", "<C-d>", mode = "i", desc = "󰉵 outdent", unique = false }
 
----QUICKFIX---------------------------------------------------------------------
+--- QUICKFIX---------------------------------------------------------------------
 Keymap { "gq", "<cmd>silent cnext<CR>zv", desc = "󰴩 Next quickfix" }
 Keymap { "gQ", "<cmd>silent cprev<CR>zv", desc = "󰴩 Prev quickfix" }
 Keymap { "<leader>qr", function() vim.cmd.cexpr("[]") end, desc = "󰚃 Remove qf items" }
@@ -232,7 +258,7 @@ Keymap {
 	desc = " Toggle quickfix window",
 }
 
----FOLDING----------------------------------------------------------------------
+--- FOLDING----------------------------------------------------------------------
 Keymap { "zz", "<cmd>%foldclose<CR>", desc = " Close toplevel folds" }
 Keymap { "zm", "zM", desc = " Close all folds" }
 Keymap { "zv", "zv", desc = "󰘖 Open until cursor visible" } -- just for which-key
@@ -245,7 +271,7 @@ for _, digit in pairs { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 } do
 	}
 end
 
----YANKING----------------------------------------------------------------------
+--- YANKING----------------------------------------------------------------------
 
 do -- STICKY YANK
 	Keymap {
@@ -301,21 +327,22 @@ Keymap { "C", '"_C' }
 Keymap { "p", "P", mode = "x" }
 Keymap {
 	"dd",
-	function() -- `dd` should not put empty lines into the register
+	function()
+		-- `dd` should not put empty lines into the register
 		local lineEmpty = vim.trim(vim.api.nvim_get_current_line()) == ""
 		return (lineEmpty and '"_dd' or "dd")
 	end,
 	expr = true,
 }
 
----PASTING----------------------------------------------------------------------
+--- PASTING----------------------------------------------------------------------
 Keymap {
 	"P",
 	function()
 		local reg = "+"
 		require("personal-plugins.md-qol").addTitleToUrlIfMarkdown(reg)
 		local curLine = vim.api.nvim_get_current_line():gsub("%s*$", "")
-		local clipb = vim.trim(vim.fn.getreg(reg))
+		local clipb = vim.trim(vim.fn.getreg(reg) --[[@as string]])
 		vim.api.nvim_set_current_line(curLine .. " " .. clipb)
 	end,
 	desc = " Paste at EoL",
@@ -329,7 +356,7 @@ Keymap {
 	"<D-v>",
 	function()
 		local reg = "+"
-		vim.fn.setreg(reg, vim.trim(vim.fn.getreg(reg))) -- trim
+		vim.fn.setreg(reg, vim.trim(vim.fn.getreg(reg) --[[@as string]])) -- trim
 		if vim.fn.mode() == "R" then return "<C-r>" .. reg end
 		require("personal-plugins.md-qol").addTitleToUrlIfMarkdown(reg)
 		return "<C-g>u<C-r><C-o>" .. reg -- `<C-g>u` adds undopoint before, `<C-r><C-o>` skips auto-indent
@@ -345,7 +372,7 @@ Keymap { "p", "]p", desc = " Paste & indent" }
 -- compatibility w/ macOS clipboard managers; remap to inherit changes to `p`
 Keymap { "<D-v>", "p", desc = " Paste", remap = true }
 
----TEXTOBJECTS------------------------------------------------------------------
+--- TEXTOBJECTS------------------------------------------------------------------
 local textobjRemaps = {
 	{ "c", "}", "", "curly" }, -------- [c]urly brace
 	{ "r", "]", "󰅪", "rectangular" }, -- [r]ectangular bracket
@@ -365,7 +392,7 @@ Keymap { "<Space>", '"_ciw', desc = "󰬞 Change word" }
 Keymap { "<Space>", '"_c', mode = "x", desc = "󰒅 Change selection" }
 Keymap { "<S-Space>", '"_daw', desc = "󰬞 Delete word" }
 
----COMMENTS---------------------------------------------------------------------
+--- COMMENTS---------------------------------------------------------------------
 -- requires `remap` or method from: https://www.reddit.com/r/neovim/comments/1ctc1zd/comment/l4c29rx/
 Keymap { "q", "gc", mode = { "n", "x" }, desc = "󰆈 Comment operator", remap = true }
 Keymap { "qq", "gcc", desc = "󰆈 Comment line", remap = true }
@@ -385,7 +412,7 @@ do
 	com.setupReplaceModeHelpersForComments()
 end
 
----LINE & CHARACTER MOVEMENT----------------------------------------------------
+--- LINE & CHARACTER MOVEMENT----------------------------------------------------
 Keymap { "<Down>", "<cmd>. move +1<CR>==", desc = "󰜮 Move line down" }
 Keymap { "<Up>", "<cmd>. move -2<CR>==", desc = "󰜷 Move line up" }
 Keymap { "<Right>", [["zx"zp]], desc = "➡️ Move char right" }
@@ -396,7 +423,7 @@ Keymap { "<Up>", [[:move '<-2<CR>gv=gv]], mode = "x", desc = "󰜷 Move selectio
 Keymap { "<Right>", [["zx"zpgvlolo]], mode = "x", desc = "➡️ Move selection right" }
 Keymap { "<left>", [["zxhh"zpgvhoho]], mode = "x", desc = "⬅ Move selection left" }
 
----LSP--------------------------------------------------------------------------
+--- LSP--------------------------------------------------------------------------
 Keymap { "<leader>ca", vim.lsp.buf.code_action, mode = { "n", "x" }, desc = "󱐋 Code action" }
 
 Keymap {
@@ -417,7 +444,7 @@ Keymap {
 	desc = "↑ Scroll other win",
 }
 
----VARIOUS MODES----------------------------------------------------------------
+--- VARIOUS MODES----------------------------------------------------------------
 
 -- insert mode
 Keymap {
@@ -443,7 +470,7 @@ Keymap { "<D-v>", [[<C-\><C-n>pi]], mode = "t", desc = " Paste" }
 Keymap {
 	"<D-v>",
 	function()
-		vim.fn.setreg("+", vim.trim(vim.fn.getreg("+")))
+		vim.fn.setreg("+", vim.trim(vim.fn.getreg("+") --[[@as string]]))
 		return "<C-r>+"
 	end,
 	mode = "c",
@@ -477,7 +504,7 @@ Keymap { "<C-a>", "<C-b>", mode = "c", desc = "Goto start of cmdline" }
 Keymap { "<D-Left>", "<C-b>", mode = "c", desc = "Goto start of cmdline" }
 Keymap { "<D-Right>", "<C-e>", mode = "c", desc = "Goto end of cmdline" }
 
----INSPECT & EVAL---------------------------------------------------------------
+--- INSPECT & EVAL---------------------------------------------------------------
 Keymap { "<leader>ii", vim.cmd.Inspect, desc = "󱈄 Inspect at cursor" }
 Keymap { "<leader>it", vim.cmd.InspectTree, desc = " TS syntax tree" }
 
@@ -522,7 +549,7 @@ Keymap {
 Keymap {
 	"<leader>ey",
 	function()
-		local cmd = vim.trim(vim.fn.getreg(":"))
+		local cmd = vim.trim(vim.fn.getreg(":") --[[@as string]])
 		local lastExcmd = cmd:gsub("^lua ", ""):gsub("^= ?", "")
 		if lastExcmd == "" then return vim.notify("Nothing to copy", vim.log.levels.TRACE) end
 		local syntax = vim.startswith(cmd, "lua") and "lua" or "vim"
@@ -532,7 +559,7 @@ Keymap {
 	desc = " Yank last ex-cmd",
 }
 
----WINDOWS & SPLITS-------------------------------------------------------------
+--- WINDOWS & SPLITS-------------------------------------------------------------
 Keymap { "<C-CR>", "<C-w>w", mode = { "n", "v", "i" }, desc = " Cycle windows" }
 Keymap { "<C-v>", "<cmd>vertical split #<CR>", mode = { "n", "x", "i" }, desc = " Split altfile" }
 Keymap { "<D-W>", vim.cmd.only, mode = { "n", "x", "i" }, desc = " Close other windows" }
@@ -542,11 +569,21 @@ Keymap { "<C-Down>", "<C-w>3+", mode = { "n", "v", "i" } }
 Keymap { "<C-Left>", "<C-w>5<", mode = { "n", "v", "i" } }
 Keymap { "<C-Right>", "<C-w>5>", mode = { "n", "v", "i" } }
 
----BUFFERS & FILES--------------------------------------------------------------
+--- BUFFERS & FILES--------------------------------------------------------------
 
 -- stylua: ignore start
-Keymap{"<CR>", function() require("personal-plugins.magnet").gotoAltFile() end,  mode = { "n", "x" }, desc = "󰬈 Goto alt-file" }
-Keymap{"<D-CR>", function() require("personal-plugins.magnet").gotoMostChangedFile() end,  mode = { "n", "x" }, desc = "󰊢 Goto most changed file" }
+Keymap {
+	"<CR>",
+	function () require("personal-plugins.magnet").gotoAltFile() end,
+	mode = { "n", "x" },
+	desc = "󰬈 Goto alt-file"
+}
+Keymap {
+	"<D-CR>",
+	function () require("personal-plugins.magnet").gotoMostChangedFile() end,
+	mode = { "n", "x" },
+	desc = "󰊢 Goto most changed file"
+}
 -- stylua: ignore end
 
 Keymap {
@@ -580,19 +617,23 @@ Keymap {
 	desc = "󰮤 Reveal in Alfred",
 }
 
----MACROS-----------------------------------------------------------------------
+--- MACROS-----------------------------------------------------------------------
 do
 	local reg = "r"
 	local toggleKey = "0"
 
 	vim.fn.setreg(reg, "") -- clear on startup to avoid accidents
 	-- stylua: ignore
-	Keymap{toggleKey, function() require("personal-plugins.misc").startOrStopRecording(toggleKey, reg) end, desc = "󰃽 Start/stop recording" }
+	Keymap {
+		toggleKey,
+		function () require("personal-plugins.misc").startOrStopRecording(toggleKey, reg) end,
+		desc = "󰃽 Start/stop recording"
+	}
 	-- stylua: ignore
-	Keymap{"9", function() require("personal-plugins.misc").playRecording(reg) end, desc = "󰃽 Play recording" }
+	Keymap { "9", function () require("personal-plugins.misc").playRecording(reg) end, desc = "󰃽 Play recording" }
 end
 
----REFACTORING------------------------------------------------------------------
+--- REFACTORING------------------------------------------------------------------
 Keymap { "<leader>rr", vim.lsp.buf.rename, desc = "󰑕 LSP rename" }
 Keymap {
 	"<leader>rq",
@@ -609,7 +650,7 @@ Keymap {
 	desc = "󰑕 LSP rename: camel/snake",
 }
 
----OPTION TOGGLING--------------------------------------------------------------
+--- OPTION TOGGLING--------------------------------------------------------------
 Keymap { "<leader>on", "<cmd>set number!<CR>", desc = " Line numbers" }
 Keymap { "<leader>ow", "<cmd>set wrap!<CR>", desc = "󰖶 Wrap" }
 

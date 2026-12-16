@@ -13,7 +13,6 @@ local config = {
 		},
 	},
 
-	---@type lspconfig.settings.ts_ls
 	settings = {
 		diagnostics = {
 			ignoredCodes = {

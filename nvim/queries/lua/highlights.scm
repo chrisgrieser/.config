@@ -2,7 +2,8 @@
 
 ; add hlgroup `@namespace.builtin.lua` to "vim" (nvim) and "hs" (hammerspoon)
 ((identifier) @namespace.builtin
-  (#any-of? @namespace.builtin "vim" "hs"))
+  (#any-of? @namespace.builtin "vim" "hs")
+  (#set! priority 130))
 
 ;-------------------------------------------------------------------------------
 ; `break` and `return` statements with custom highlight, higher priority than

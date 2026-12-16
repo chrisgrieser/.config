@@ -78,10 +78,10 @@ function M.cycleMarks()
 	end
 
 	-- determine next mark
-	local nextMark = marksSet[1] -- default to first one, if not at mark
+	local nextMark = marksSet[1] --[[@as string]]
 	for i, mark in ipairs(marksSet) do
 		if cursorIsAtMark(mark) then
-			nextMark = marksSet[i + 1] or marksSet[1]
+			nextMark = marksSet[i + 1] or marksSet[1] --[[@as string]]
 			break
 		end
 	end
