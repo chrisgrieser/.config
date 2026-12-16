@@ -202,6 +202,7 @@ do
 	Keymap{ "<leader>aa", function() require("personal-plugins.ai-rewrite").task() end, mode = { "n", "x" }, desc = "󰘎 Custom Task" }
 	Keymap{ "<leader>as", function() require("personal-plugins.ai-rewrite").task("simplify") end, mode = { "n", "x" }, desc = "󰚩 Simplify" }
 	Keymap{ "<leader>af", function() require("personal-plugins.ai-rewrite").task("fix") end, mode = { "n", "x" }, desc = "󰚩 Fix" }
+	Keymap{ "<leader>ad", function() require("personal-plugins.ai-rewrite").task("fix_using_next_diagnostic") end, mode = { "n", "x" }, desc = "󰚩 Fix (using next diagnostic)" }
 	Keymap{ "<leader>ac", function() require("personal-plugins.ai-rewrite").task("complete") end, mode = { "n", "x" }, desc = "󰚩 Complete" }
 	-- stylua: ignore end
 end
@@ -501,7 +502,8 @@ Keymap {
 	"<leader>id",
 	function()
 		local diag = vim.diagnostic.get_next()
-		vim.notify(vim.inspect(diag), nil, { ft = "lua" })
+		local msg = diag and vim.inspect(diag) or "no diagnostic found"
+		vim.notify(msg, nil, { ft = "lua" })
 	end,
 }
 

@@ -28,6 +28,7 @@ local config = {
 		tasks = {
 			simplify = "Simplify the code without diminishing its readability.",
 			fix = "Fix any mistake in the code.",
+			fix_using_next_diagnostic = "", -- special handling
 			complete = "The code is unifinished, complete it as best as possible.",
 		},
 	},
@@ -52,6 +53,7 @@ end
 
 ---@param task? string one to the keys of `opts.prompt.tasks`
 ---@param customPrompt? string
+---@return nil
 local function rewrite(task, customPrompt)
 	local ctx = {
 		bufnr = vim.api.nvim_get_current_buf(),
@@ -99,8 +101,17 @@ local function rewrite(task, customPrompt)
 			.. "\n\nMust be one to the keys of `opts.prompt.tasks`."
 		notify(msg, "warn")
 		return
+	elseif task == "fix_using_next_diagnostic" then
+		local diag = vim.diagnostic.get_next()
+		if not diag then
+			notify("No next diagnostic found.", "warn")
+			return
+		end
+		local issue = diag.message .. (diag.source and " (" .. diag.source .. ")" or "")
+		taskPrompt = vim.trim("Fix the following issue:\n" .. issue)
+	else
+		taskPrompt = vim.trim("The task is: " .. taskPrompt)
 	end
-	taskPrompt = vim.trim("The task is: " .. taskPrompt)
 
 	-- PREPARE REQUEST
 	-- DOCS Responses API https://platform.openai.com/docs/api-reference/responses/get
@@ -124,13 +135,13 @@ local function rewrite(task, customPrompt)
 	}
 
 	-- START NOTIFICATION / SPINNER
-	local timer
+	local timerForSpinner
 	local progressMsg = ("[%s] %s"):format(task, model)
 	if package.loaded["snacks"] then
 		local spinners = { "⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏" }
 		local updateIntervalMs = 250
-		timer = assert(vim.uv.new_timer())
-		timer:start(
+		timerForSpinner = assert(vim.uv.new_timer())
+		timerForSpinner:start(
 			0,
 			updateIntervalMs,
 			vim.schedule_wrap(function()
@@ -164,12 +175,10 @@ local function rewrite(task, customPrompt)
 		curlArgs,
 		{ timeout = 1000 * config.provider.timeoutSecs },
 		vim.schedule_wrap(function(out)
-			-- STOP SPINNER & SIGNS
-			if timer then
-				timer:stop()
-				timer:close()
+			if timerForSpinner then
+				timerForSpinner:stop()
+				timerForSpinner:close()
 			end
-			vim.api.nvim_buf_clear_namespace(ctx.bufnr, ns, 0, -1) -- clear signs
 
 			-- GUARD
 			if out.code == 124 then return notify("OpenAI request timed out.", "warn") end
@@ -178,7 +187,9 @@ local function rewrite(task, customPrompt)
 			if resp.error then return notify(resp.error.message, "error") end
 
 			-- PROCESS RESPONSE
-			local code = resp.output[2].content[1].text
+			local finalOutput = vim.iter(resp.output)
+				:find(function(output) return output.status == "completed" end) ---@diagnostic disable-line: undefined-field
+			local code = finalOutput.content[1].text
 			local explanation, rewritten = code:match("^(.+)\n+```%w*\n(.+)\n```")
 			assert(explanation and rewritten, "Could not parse answer: " .. rewritten)
 			explanation = vim.trim(explanation:gsub("Changes made:%s*", ""))
@@ -235,7 +246,7 @@ local function rewrite(task, customPrompt)
 				end, formatDelay)
 			end
 
-			-- CURSORMOVED/BUFLEAVE: DISABLE WORD-DIFF AND REMOVE NOTIFICATION
+			-- CURSORMOVED/BUFLEAVE: DISABLE WORD-DIFF, REMOVE NOTIFICATION & SIGNS
 			local delay = (config.postSuccess.lspRangeFormat and formatDelay or 0) + 100
 			vim.defer_fn(function()
 				vim.api.nvim_create_autocmd({ "CursorMoved", "BufLeave" }, {
@@ -243,11 +254,13 @@ local function rewrite(task, customPrompt)
 					once = true,
 					callback = function()
 						if package.loaded["snacks"] then Snacks.notifier.hide() end
+
 						local ok, gitsigns = pcall(require, "gitsigns.config")
-						if not (ok and config.postSuccess.wordDiffViaGitsigns) then return end
-						gitsigns.config.linehl = false
-						gitsigns.config.word_diff = false
-						gitsigns.config.show_deleted = false
+						if ok and config.postSuccess.wordDiffViaGitsigns then
+							gitsigns.config.linehl = false
+							gitsigns.config.word_diff = false
+							gitsigns.config.show_deleted = false
+						end
 					end,
 				})
 			end, delay)
