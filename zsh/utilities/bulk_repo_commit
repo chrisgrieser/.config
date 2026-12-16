@@ -10,11 +10,11 @@ repo_names="alfred|shimmering-obsidian|gitfred"
 # repo_names="shimmering-focus|finder-vim-mode|zsh-magic-dashboard|nvim|alfred|shimmering-obsidian|gitfred|obsidian-quadro|pseudometa-obsidian-plugin-template|grappling-hook|obsidian-proofreader"
 
 function actions_in_repo {
-	git apply ~/Desktop/diff.patch
+	git apply ~/Desktop/patch
 }
 
 github_username="chrisgrieser"
-commit_msg="chore: request screenshot of workflow canvas changes in PR template"
+commit_msg="build: exclude \`.rumdl.toml\` from workflow release"
 amend="false" # no-edit|only-message|false
 
 #-------------------------------------------------------------------------------

@@ -42,6 +42,7 @@ enabled = true  # opt-in rule
 enabled = true  # opt-in rule
 style = "title-case"  # sentence case problematic with German
 ignore-words = [
+	"vs",
 	# names
 	"nvim",
 	"Obsidian",
