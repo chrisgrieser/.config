@@ -4,7 +4,7 @@ local M = {}
 local config = {
 	provider = {
 		endpoint = "https://api.openai.com/v1/responses", -- only supports OpenAI-compatible
-		model = "gpt-6.1-terra", -- https://developers.openai.com/api/docs/models/gpt-5.4-mini
+		model = "gpt-6.1-terra", -- https://developers.openai.com/api/docs/models
 		reasoningEffort = "low",
 		costPerMilTokens = { input = 1, output = 5 }, -- just for cost notification
 		apiKey = vim.env.OPENAI_API_KEY,
@@ -18,7 +18,7 @@ local config = {
 	},
 	prompt = {
 		system = [[
-			You are an export {{filetype}} developer.
+			You are an expert {{filetype}} developer.
 			I will give you an instruction as well as some code.
 			Follow the instruction and rewrite the code.
 
@@ -28,13 +28,13 @@ local config = {
 		tasks = {
 			simplify = "Simplify the code without diminishing its readability.",
 			fix = "Fix any mistake in the code.",
-			complete = "Complete the code.",
+			complete = "The code is unifinished, complete it as best as possible.",
 		},
 	},
 	postSuccess = {
 		showCostIfHigherThan = 0.001,
 		sound = true, -- macOS only
-		wordDiffViaGitsigns = true, -- requires `gitsigns.nvim`
+		wordDiffViaGitsigns = false, -- requires `gitsigns.nvim`
 	},
 }
 
@@ -52,7 +52,6 @@ end
 
 ---@param task? string one to the keys of `opts.prompt.tasks`
 ---@param customPrompt? string
----@return nil
 local function rewrite(task, customPrompt)
 	local ctx = {
 		bufnr = vim.api.nvim_get_current_buf(),
@@ -261,7 +260,7 @@ function M.task(task)
 	if task then
 		rewrite(task, nil)
 	else
-		local label = vim.trim(config.appearance.icon .. " Prompt:") .. " "
+		local label = vim.trim(config.appearance.icon .. " Task:") .. " "
 		vim.ui.input({ prompt = label }, function(customPrompt)
 			if not customPrompt then return end
 			rewrite(nil, customPrompt)

@@ -73,7 +73,7 @@
     "prefix": "get extension"
   },
   "filename": {
-    "body": "file_name=$(basename \"$${1:file_path}\")",
+    "body": "file_name=\\$(basename \"\\$${1:file_path}\")",
     "prefix": "filename"
   },
   "filename w/o ext": {

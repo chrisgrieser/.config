@@ -54,7 +54,7 @@ M.setConsoleColors(U.isDarkMode() and "dark" or "light")
 cons.titleVisibility("hidden")
 cons.toolbar(nil)
 cons.consoleFont(baseFont)
-hs.consoleOnTop(true) -- buggy?
+hs.consoleOnTop(false)
 
 -- suppress unnecessary log messages
 hs.hotkey.setLogLevel(0) ---@diagnostic disable-line: undefined-field https://github.com/Hammerspoon/hammerspoon/issues/3491

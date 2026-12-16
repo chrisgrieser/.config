@@ -1,0 +1,10 @@
+#!/usr/bin/env zsh
+
+here="$(dirname "$0")"
+backup_scripts="$here/backup small things"
+
+for filepath in "$backup_scripts/"*.*; do
+	filename=$(basename "$filepath")
+	echo "$filename"
+	"$filepath"
+done

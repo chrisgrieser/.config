@@ -102,25 +102,29 @@ func fail(_ msg: String) {
 // -----------------------------------------------------------------------------
 
 Task {  // wrapping in `Task` because `await` is not allowed in `main`
-	guard await requestRemindersAccess() else {
-		fail("Access to Reminder.app not granted.")
-		return
+	do {
+		guard await requestRemindersAccess() else {
+			fail("Access to Reminder.app not granted.")
+			return
+		}
+		guard await requestEventsAccess() else {
+			fail("Access to Calender.app not granted.")
+			return
+		}
+
+		let reminders = await fetchFutureReminders()
+		let events = fetchFutureEvents()
+		let md = buildMarkdown(reminders: reminders, events: events)
+
+		let outputFile = (backupFolder as NSString).expandingTildeInPath + "/Reminders & Events.md"
+		let outputURL = URL(fileURLWithPath: outputFile)
+		try md.write(to: outputURL, atomically: true, encoding: .utf8)
+
+		print("✅ Backup written to \(outputURL.path)")
+		semaphore.signal()
+	} catch {
+		fail("Backup failed: \(error)")
 	}
-	guard await requestEventsAccess() else {
-		fail("Access to Calender.app not granted.")
-		return
-	}
-
-	let reminders = await fetchFutureReminders()
-	let events = fetchFutureEvents()
-	let md = buildMarkdown(reminders: reminders, events: events)
-
-	let outputFile = (backupFolder as NSString).expandingTildeInPath + "/Reminders & Events.md"
-	let outputURL = URL(fileURLWithPath: outputFile)
-	try md.write(to: outputURL, atomically: true, encoding: .utf8)
-
-	print("✅ Backup written to \(outputURL.path)")
-	semaphore.signal()
 }
 
 _ = semaphore.wait(timeout: .distantFuture)

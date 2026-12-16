@@ -21,49 +21,16 @@ M.timer_clock = timerEverySecs(60, function()
 	end
 end):start()
 
--- MAINTENANCE------------------------------------------------------------------
-do
-	local cronjobDir = "./system/cronjobs" -- CONFIG
-
-	local function runEveryFileIn(dir)
-		for file in hs.fs.dir(dir) do
-			if file == "." or file == ".." then goto continue end -- special UNIX locations
-			local ext = file:match("%.%w+$")
-			if ext ~= ".sh" and ext ~= ".applescript" then goto continue end
-			local jobfile = dir .. "/" .. file
-			if not U.isExecutableFile(jobfile) then
-				print("⚠️ " .. jobfile .. " is not executable.")
-				goto continue
-			end
-			local task = hs.task.new
-			print("🪚 jobfile: " .. hs.inspect(jobfile))
-			M["cronjob_" .. file] = task(jobfile, function(code, stdout, stderr)
-				local output = U.trim(stdout .. "\n" .. stderr)
-				local fileShort = file:gsub("%.%w+$", "")
-				local msg = "🕑 " .. fileShort .. (output ~= "" and ": " .. output or "")
-				if code ~= 0 then return U.notify("❌ " .. msg) end
-				if dir ~= cronjobDir .. "/hourly" then print(msg) end
-			end):start()
-			::continue::
-		end
-	end
-
-	M.debug = function() runEveryFileIn(cronjobDir .. "/biweekly") end
-
-	M.timer_hourlyCronjobs = timerEverySecs(
-		3600,
-		function() runEveryFileIn(cronjobDir .. "/hourly") end
-	):start()
-
-	M.timer_biweeklyCronjobs = timerAt("01:00", "01d", function()
-		if os.date("%w") % 3 == 0 then runEveryFileIn(cronjobDir .. "/biweekly") end
-	end, true):start()
-end
-
----LUA TYPINGS FOR HAMMERSPOON--------------------------------------------------
-
--- URI for Justfile
-hs.urlevent.bind("update-emmylua-types", function() hs.loadSpoon("EmmyLua") end)
+-- EMOJIFY REMINDERS------------------------------------------------------------
+M.timer_reminderEmojis = timerEverySecs(3600, function()
+	local task = hs.task.new
+	local jobfile = "./system/cronjobs/emojify-reminders.applescript"
+	M.task_reminderEmojis = task(jobfile, function(code, stdout, stderr)
+		if code == 0 then return end
+		local msg = U.trim(stdout .. "\n" .. stderr)
+		U.notify("❌ emojify reminder failed: " .. msg)
+	end):start()
+end):start()
 
 ---UPTIME CHECK-----------------------------------------------------------------
 local maxUptimeDays = 30 -- CONFIG

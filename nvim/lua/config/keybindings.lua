@@ -199,7 +199,7 @@ Keymap { "{", function() require("personal-plugins.md-qol").wrap("{", "}") end, 
 do
 	if vim.g.whichkeyAddSpec then vim.g.whichkeyAddSpec { "<leader>a", group = "󰚩 AI" } end
 	-- stylua: ignore start
-	Keymap{ "<leader>aa", function() require("personal-plugins.ai-rewrite").task() end, mode = { "n", "x" }, desc = "󰘎 Prompt" }
+	Keymap{ "<leader>aa", function() require("personal-plugins.ai-rewrite").task() end, mode = { "n", "x" }, desc = "󰘎 Custom Task" }
 	Keymap{ "<leader>as", function() require("personal-plugins.ai-rewrite").task("simplify") end, mode = { "n", "x" }, desc = "󰚩 Simplify" }
 	Keymap{ "<leader>af", function() require("personal-plugins.ai-rewrite").task("fix") end, mode = { "n", "x" }, desc = "󰚩 Fix" }
 	Keymap{ "<leader>ac", function() require("personal-plugins.ai-rewrite").task("complete") end, mode = { "n", "x" }, desc = "󰚩 Complete" }

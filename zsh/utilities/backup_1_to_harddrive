@@ -15,7 +15,7 @@ function do_backup {
 		repo_path=$(echo "$line" | cut -d, -f1 | sed "s|^~|$HOME|")
 		basename="$(basename "$repo_path")"
 		backup "$repo_path/" "./perma-repos/$basename"
-	done < "$HOME/.config/perma-repos.csv"
+	done <"$HOME/.config/perma-repos.csv"
 }
 
 #───────────────────────────────────────────────────────────────────────────────
@@ -24,8 +24,8 @@ function do_backup {
 
 function _pretty_header() {
 	light_fg="\e[1;38;5;255m" # force white
-	dark_fg="\e[1;38;5;232m" # force black
-	fg=$(defaults read -g AppleInterfaceStyle &> /dev/null && echo "$dark_fg" || echo "$light_fg")
+	dark_fg="\e[1;38;5;232m"  # force black
+	fg=$(defaults read -g AppleInterfaceStyle &>/dev/null && echo "$dark_fg" || echo "$light_fg")
 	bg="\e[1;44m"
 	[[ "$2" == "special" ]] && bg="\e[1;45m"
 	print "$fg$bg $1 \e[0m"
@@ -56,7 +56,7 @@ function backup() {
 
 spinner="⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏"
 for i in {1..200}; do
-	volume=$(df | grep ' /Volumes/' | grep --invert-match '/Volumes/Recovery' | 
+	volume=$(df | grep ' /Volumes/' | grep --invert-match '/Volumes/Recovery' |
 		grep --only-matching '/Volumes/.*')
 	if [[ $(echo "$volume" | wc -l) -gt 1 ]]; then
 		print "\e[1;33mMore than one volume connected.\e[0m"
@@ -85,7 +85,7 @@ backup_dest="$volume/Backup_$device_name"
 mkdir -p "$backup_dest"
 cd "$backup_dest" || return 1
 
-echo -n "Backup: $(date '+%Y-%m-%d %H:%M'), $volume -- " >> "$logpath_on_mac"
+echo -n "Backup: $(date '+%Y-%m-%d %H:%M'), $volume -- " >>"$logpath_on_mac"
 
 # if exiting non-zero or aborting, add the missing line break
 trap '[[ "$?" -ne 0 ]] && echo "not completed" >> "$logpath_on_mac"' EXIT
@@ -118,7 +118,7 @@ else
 	archive_name="Backup_${device_name}_$iso_today" # exactly 2 underscores needed
 
 	# copy via macOS Finder to leverage speed of APFS cloning
-	osascript <<- EOD &> /dev/null
+	osascript <<-EOD &>/dev/null
 		set currentBackup to (POSIX file "$backup_dest" as alias)
 		set archive to (POSIX file "$archive" as alias)
 
@@ -151,11 +151,11 @@ if [[ -z "$errors" ]]; then
 	print "✅ Backup completed: $volume"
 	osascript -e 'display notification "✅ completed" with title "Backup" sound name "Blow"'
 
-	echo "completed: $(date '+%H:%M')" >> "$logpath_on_mac"
-	echo "Backup: $(date '+%Y-%m-%d %H:%M')" >> "$backup_dest/last_backup.log"
+	echo "completed: $(date '+%H:%M')" >>"$logpath_on_mac"
+	echo "Backup: $(date '+%Y-%m-%d %H:%M')" >>"$backup_dest/last_backup.log"
 else
 	print "\e[1;31m$errors\e[0m"
 	osascript -e 'display notification "⚠️ Errors occurred." with title "Backup" sound name "Basso"'
 
-	echo "had errors: $(date '+%H:%M')" >> "$logpath_on_mac"
+	echo "had errors: $(date '+%H:%M')" >>"$logpath_on_mac"
 fi
