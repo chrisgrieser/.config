@@ -37,8 +37,7 @@ local ensureInstalled = {
 	"emmet-language-server", -- css/html snippets
 
 	"stylua", -- lua formatter
-	"lua-language-server", -- lua LSP
-	-- "emmylua_ls", -- modern lua LSP, still buggy
+	"emmylua_ls", -- modern lua LSP
 
 	"shuck", -- modern zsh/bash server
 

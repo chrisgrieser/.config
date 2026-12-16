@@ -46,7 +46,7 @@
     "BTTSavedMousePosition" : "{-827.37890625, 543.6171875}",
     "BSTDontShowSnapAreasWhileModMoving" : 0,
     "BTTDrawingAreaHeight" : 626,
-    "BTTNumberOfStarts" : 1701,
+    "BTTNumberOfStarts" : 1708,
     "BTTTouchBarHapticFeedback" : 0,
     "BTTStageManagerLeftSnappingAreaIncreasePercentage" : 0.125,
     "showKeyboardTab" : true,
@@ -89,14 +89,15 @@
     "BTTTiltWheelDelay" : 0.44999998807907104,
     "BTTNotchBarNotchWidgetModeShowOriginalStatusIcons" : false,
     "BTTNotchBarNotchMenubarModeHideLeftScrollable" : true,
+    "BTTIgnoreTapsAfterTyping" : false,
     "BTTNotchBarNotchWidgetModeHideRightFixed" : false,
     "showSiriRemoteTab" : true,
     "BTTNotchBarStandardMenubarModeHideRightScrollable" : false,
     "BTTIMGURDefault" : true,
     "batteryWarning" : false,
     "BTTNotchBarNotchMenubarModeHideLeftFixed" : true,
-    "BTTNotchBarShowOnStandardScreens" : true,
     "BTTNotchBarStandardWidgetModeHideLeftScrollable" : false,
+    "BTTNotchBarShowOnStandardScreens" : true,
     "BTTDismissIfNothingToShow" : true,
     "BTTTouchBarMouseModeClickBlock" : true,
     "snapTopLeft" : true,
@@ -165,7 +166,7 @@
     "BTTDrawingsRestoreMousePosition" : true,
     "singleFingerTapRight" : 0.060430882295276392,
     "singleFingerTapLeft" : 0.44758972434497818,
-    "BTTDidRegisterForUpdateStats" : "6.1211",
+    "BTTDidRegisterForUpdateStats" : "6.1230",
     "BTTHandleThumbsRestingOnTopEdgeAndCorners" : true,
     "BTTLastScreenshotOptions" : "-m;;-c;;-t;;png;;-u;;BTTAdditionallyCopyToClipboard;;/Users/chrisgrieser/Pictures/0_Screenshot_{datetime}.png;;/Users/chrisgrieser/Pictures/1_Screenshot_{datetime}.png;;",
     "BSTBrokenAPICheckEnabled" : false,
@@ -182,6 +183,7 @@
     "BSTSnapAreaDefaultBackgroundColor" : "129.991390, 201.122858, 227.012328, 104.550000",
     "BTTScreenshotOpenImgurInBrowser" : true,
     "BTTForceForceClickPressure5F" : 600,
+    "BTTIgnoreTapsAfterTypingDelay" : 0.5,
     "BTTStageManagerLeftGap" : 190,
     "BSTSnapAreaDefaultShowPictogram" : false,
     "BTTFavoriteActions" : {
@@ -194,7 +196,7 @@
     },
     "BSTSnapAreaDefaultPictoDistanceFromBottom" : 0.10000000149011612
   },
-  "BTTPresetUUID" : "DFD3B7E3-65A3-49A8-926B-70E6A0CC1C26",
+  "BTTPresetUUID" : "9118BF99-8DC2-4950-ACA1-2DBF0FA7D59D",
   "BTTPresetContent" : [
     {
       "BTTAppBundleIdentifier" : "BT.G",
@@ -357,20 +359,20 @@
           }
         },
         {
-          "BTTLastUpdatedAt" : 1796861181.075155,
-          "BTTTriggerType" : 116,
-          "BTTTriggerTypeDescriptionReadOnly" : "Pinch Out",
+          "BTTLastUpdatedAt" : 1797432883.0952129,
+          "BTTTriggerType" : 158,
+          "BTTTriggerTypeDescriptionReadOnly" : "Corner Click Bottom Right",
           "BTTTriggerTypeDescription" : "📙 Skip Intro",
           "BTTTriggerClass" : "BTTTriggerTypeTouchpadAll",
-          "BTTUUID" : "C2D1E969-EFD8-4F2F-8751-DC9FA57B04F2",
+          "BTTUUID" : "03C2DAB8-71B2-41ED-B909-C7CF1ABA631D",
           "BTTAdditionalConfiguration" : "0.5",
           "BTTOrder" : 6,
           "BTTActionsToExecute" : [
             {
-              "BTTLastUpdatedAt" : 1796407648.07988,
-              "BTTTriggerParentUUID" : "C2D1E969-EFD8-4F2F-8751-DC9FA57B04F2",
+              "BTTLastUpdatedAt" : 1797432883.0957031,
+              "BTTTriggerParentUUID" : "03C2DAB8-71B2-41ED-B909-C7CF1ABA631D",
               "BTTIsPureAction" : true,
-              "BTTUUID" : "85FD25A9-A280-48EA-97CA-B237CF54F7FC",
+              "BTTUUID" : "698980D5-1B96-40E0-A96C-025F661384B7",
               "BTTPredefinedActionType" : 264,
               "BTTPredefinedActionName" : "",
               "BTTLayoutIndependentActionChar" : "s",
@@ -430,27 +432,36 @@
           }
         },
         {
-          "BTTLastUpdatedAt" : 1796861181.07517,
+          "BTTLastUpdatedAt" : 1797432415.635623,
           "BTTTriggerType" : 111,
           "BTTTriggerTypeDescriptionReadOnly" : "5 Finger Tap",
-          "BTTTriggerTypeDescription" : "🌐 Google selection",
+          "BTTTriggerTypeDescription" : "🌐 Search selection",
           "BTTTriggerClass" : "BTTTriggerTypeTouchpadAll",
           "BTTUUID" : "5441B4FB-3386-4FB8-8732-6BBEF2EB7E0E",
           "BTTOrder" : 9,
           "BTTActionsToExecute" : [
             {
-              "BTTLastUpdatedAt" : 1727207580.785816,
+              "BTTLastUpdatedAt" : 1797432667.8354681,
               "BTTTriggerParentUUID" : "5441B4FB-3386-4FB8-8732-6BBEF2EB7E0E",
               "BTTIsPureAction" : true,
               "BTTUUID" : "DA2BC55B-6673-40E7-9298-C34C53A5D2CF",
-              "BTTPredefinedActionType" : 58,
-              "BTTPredefinedActionName" : "Search Selected Text With Google",
+              "BTTPredefinedActionType" : 59,
+              "BTTPredefinedActionName" : "Open URL  or  Open URL With Selection",
+              "BTTAdditionalActionData" : {
+                "BTTOpenURLExistingTab" : "new",
+                "BTTOpenURLExistingTabAction" : "show"
+              },
+              "BTTOpenURL" : "https://duckduckgo.com/?q=%@",
+              "BTTOpenURLBrowser" : "Default",
               "BTTOrder" : 4
             }
           ],
-          "BTTGestureNotes" : "🌐 Google selection",
+          "BTTGestureNotes" : "🌐 Search selection",
           "BTTTriggerCheatSheetConfig" : {
-            "BTTCheatSheetActionLabel" : "🌐 Google selection"
+            "BTTCheatSheetActionLabel" : "🌐 Search selection"
+          },
+          "BTTTriggerLauncherConfig" : {
+            "BTTLauncherShowInLauncher" : 0
           }
         },
         {
@@ -628,9 +639,9 @@
       "BTTAppAutoInvertIcon" : 1,
       "BTTTriggers" : [
         {
-          "BTTLastUpdatedAt" : 1785868237.7746029,
-          "BTTTriggerType" : 108,
-          "BTTTriggerTypeDescriptionReadOnly" : "4 Finger Swipe Up",
+          "BTTLastUpdatedAt" : 1797433865.1722031,
+          "BTTTriggerType" : 230,
+          "BTTTriggerTypeDescriptionReadOnly" : "1 Finger Swipe Up on Right Edge",
           "BTTTriggerTypeDescription" : "🆙 Up",
           "BTTTriggerClass" : "BTTTriggerTypeTouchpadAll",
           "BTTUUID" : "FEE9DB9D-6D89-4B31-B664-B6A36516A09E",
@@ -652,6 +663,9 @@
           "BTTTriggerCheatSheetConfig" : {
             "BTTCheatSheetActionLabel" : "🆙 Up",
             "BTTCheatSheetTriggerLabel" : ""
+          },
+          "BTTTriggerLauncherConfig" : {
+            "BTTLauncherShowInLauncher" : 0
           }
         },
         {
@@ -724,40 +738,14 @@
       "BTTAppProcessName" : "YouTube",
       "BTTTriggers" : [
         {
-          "BTTLastUpdatedAt" : 1796408231.6120429,
-          "BTTTriggerType" : 107,
-          "BTTTriggerTypeDescriptionReadOnly" : "4 Finger Swipe Down",
-          "BTTTriggerTypeDescription" : "🎞️ Watch later",
-          "BTTTriggerClass" : "BTTTriggerTypeTouchpadAll",
-          "BTTUUID" : "39BAB12B-82E4-4D03-A86B-FE1B3CE55F6F",
-          "BTTOrder" : 0,
-          "BTTActionsToExecute" : [
-            {
-              "BTTLastUpdatedAt" : 1727207580.7822719,
-              "BTTTriggerParentUUID" : "39BAB12B-82E4-4D03-A86B-FE1B3CE55F6F",
-              "BTTIsPureAction" : true,
-              "BTTUUID" : "6B3DA912-B8B1-4C5C-B92D-8D9926EEC410",
-              "BTTPredefinedActionType" : 59,
-              "BTTPredefinedActionName" : "Open URL  or  Open URL With Selection",
-              "BTTOpenURL" : "alfred://runtrigger/de.chris-grieser.youtube-dl/watch-later",
-              "BTTOpenURLBrowser" : "Default",
-              "BTTOrder" : 40
-            }
-          ],
-          "BTTGestureNotes" : "🎞️ Watch later",
-          "BTTTriggerCheatSheetConfig" : {
-            "BTTCheatSheetActionLabel" : "🎞️ Watch later"
-          }
-        },
-        {
-          "BTTLastUpdatedAt" : 1796408231.612083,
+          "BTTLastUpdatedAt" : 1797433812.8690209,
           "BTTTriggerType" : 183,
           "BTTTriggerTypeDescriptionReadOnly" : "Corner Click Top Right",
           "BTTTriggerTypeDescription" : "📗 Next Chapter",
           "BTTTriggerClass" : "BTTTriggerTypeTouchpadAll",
           "BTTUUID" : "30A5C0B6-4AC9-4DF0-BC81-FEB7A0A07C74",
           "BTTAdditionalConfiguration" : "0.8999999761581421",
-          "BTTOrder" : 1,
+          "BTTOrder" : 0,
           "BTTActionsToExecute" : [
             {
               "BTTLastUpdatedAt" : 1796408231.6120281,
@@ -780,14 +768,14 @@
           }
         },
         {
-          "BTTLastUpdatedAt" : 1796408231.61201,
+          "BTTLastUpdatedAt" : 1797433812.8689971,
           "BTTTriggerType" : 182,
           "BTTTriggerTypeDescriptionReadOnly" : "Corner Click Top Left",
           "BTTTriggerTypeDescription" : "📗 Previous Chapter",
           "BTTTriggerClass" : "BTTTriggerTypeTouchpadAll",
           "BTTUUID" : "9A283DD5-477D-43B1-B0E4-5A87E31A21D1",
           "BTTAdditionalConfiguration" : "0.8999999761581421",
-          "BTTOrder" : 2,
+          "BTTOrder" : 1,
           "BTTActionsToExecute" : [
             {
               "BTTLastUpdatedAt" : 1796408238.7748189,
@@ -807,6 +795,35 @@
           "BTTGestureNotes" : "📗 Previous Chapter",
           "BTTTriggerCheatSheetConfig" : {
             "BTTCheatSheetActionLabel" : "📗 Previous Chapter"
+          },
+          "BTTTriggerLauncherConfig" : {
+            "BTTLauncherShowInLauncher" : 0
+          }
+        },
+        {
+          "BTTLastUpdatedAt" : 1797433812.869045,
+          "BTTTriggerType" : 231,
+          "BTTTriggerTypeDescriptionReadOnly" : "1 Finger Swipe Down on Right Edge",
+          "BTTTriggerTypeDescription" : "🎞️ Watch Later",
+          "BTTTriggerClass" : "BTTTriggerTypeTouchpadAll",
+          "BTTUUID" : "39BAB12B-82E4-4D03-A86B-FE1B3CE55F6F",
+          "BTTOrder" : 3,
+          "BTTActionsToExecute" : [
+            {
+              "BTTLastUpdatedAt" : 1727207580.7822719,
+              "BTTTriggerParentUUID" : "39BAB12B-82E4-4D03-A86B-FE1B3CE55F6F",
+              "BTTIsPureAction" : true,
+              "BTTUUID" : "6B3DA912-B8B1-4C5C-B92D-8D9926EEC410",
+              "BTTPredefinedActionType" : 59,
+              "BTTPredefinedActionName" : "Open URL  or  Open URL With Selection",
+              "BTTOpenURL" : "alfred://runtrigger/de.chris-grieser.youtube-dl/watch-later",
+              "BTTOpenURLBrowser" : "Default",
+              "BTTOrder" : 40
+            }
+          ],
+          "BTTGestureNotes" : "🎞️ Watch Later",
+          "BTTTriggerCheatSheetConfig" : {
+            "BTTCheatSheetActionLabel" : "🎞️ Watch Later"
           },
           "BTTTriggerLauncherConfig" : {
             "BTTLauncherShowInLauncher" : 0

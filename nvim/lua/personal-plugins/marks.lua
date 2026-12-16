@@ -62,21 +62,6 @@ local function setSignForMark(mark)
 	end
 end
 
----if cursor is at a mark, delete it, otherwise set it
----@param mark string
-local function setUnsetMark(mark)
-	local mrow, _, bufnr, _ = unpack(vim.api.nvim_get_mark(mark, {}))
-	if mrow > 0 then vim.api.nvim_buf_clear_namespace(bufnr, ns, mrow - 1, mrow) end -- delete old sign
-
-	if cursorIsAtMark(mark) then
-		vim.api.nvim_del_mark(mark)
-	else
-		local row, col = unpack(vim.api.nvim_win_get_cursor(0))
-		vim.api.nvim_buf_set_mark(0, mark, row, col, {})
-		setSignForMark(mark)
-	end
-end
-
 --------------------------------------------------------------------------------
 
 function M.cycleMarks()
@@ -118,9 +103,25 @@ function M.cycleMarks()
 	end
 end
 
-for _, mark in ipairs(config.marks) do
-	M["setUnset" .. mark] = function() setUnsetMark(mark) end
+---if cursor is at a mark, delete it, otherwise set it
+---@param mark string
+function M.setUnsetMark(mark)
+	if not vim.tbl_contains(config.marks, mark) then 
+		notify(("[%s] not configured as mark"):format(mark), "warn")
+		return
+	end
+	local mrow, _, bufnr, _ = unpack(vim.api.nvim_get_mark(mark, {}))
+	if mrow > 0 then vim.api.nvim_buf_clear_namespace(bufnr, ns, mrow - 1, mrow) end -- delete old sign
+
+	if cursorIsAtMark(mark) then
+		vim.api.nvim_del_mark(mark)
+	else
+		local row, col = unpack(vim.api.nvim_win_get_cursor(0))
+		vim.api.nvim_buf_set_mark(0, mark, row, col, {})
+		setSignForMark(mark)
+	end
 end
+
 
 function M.loadSigns()
 	vim.defer_fn(function() -- scheduled to ensure shadafile is loaded
