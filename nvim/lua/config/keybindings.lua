@@ -104,14 +104,14 @@ Keymap {
 -- stylua: ignore
 Keymap {
 	"<",
-	function () require("personal-plugins.misc").toggleTitleCase() end,
+	function() require("personal-plugins.misc").toggleTitleCase() end,
 	desc = "󰬴 Toggle lower/Title case"
 }
 Keymap { ">", "gUiw", desc = "󰬴 Uppercase cword" }
 
 -- Toggles
 -- stylua: ignore
-Keymap { "+", function () require("personal-plugins.misc").toggleOrIncrement() end, desc = "󰐖 Increment/toggle" }
+Keymap { "+", function() require("personal-plugins.misc").toggleOrIncrement() end, desc = "󰐖 Increment/toggle" }
 Keymap { "ü", "<C-x>", desc = "󰍵 Decrement" }
 Keymap { "~", "v~", desc = "󰬴 Toggle char case (w/o moving)" }
 
