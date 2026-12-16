@@ -28,7 +28,7 @@ local function connectProjector(status, callback)
 	if env.hasProjector() == status then return end
 
 	local setTo = status and "on" or "off"
-	if not (U.app("BetterDisplay")) then
+	if not U.app("BetterDisplay") then
 		local app = hs.application.open("BetterDisplay")
 		if not app then
 			U.alertAndLog("Could not find BetterDisplay.")
@@ -37,7 +37,7 @@ local function connectProjector(status, callback)
 	end
 
 	-----------------------------------------------------------------------------
-	hs.caffeinate.declareUserActivity() -- ensure mac is awake for BetterDisplay
+	hs.caffeinate.declareUserActivity() -- ensure mac is awake for `BetterDisplay`
 
 	U.defer({ 1, 3 }, function()
 		-- DOCS https://github.com/waydabber/BetterDisplay/wiki/Integration-features,-CLI#cli-access-by-installing-betterdisplaycli
@@ -116,8 +116,10 @@ local function movieLayout()
 	local projector = hs.screen.find(env.projectorName)
 	if projector then
 		local frame = projector:fullFrame()
-		local centerPos = { x = frame.w / 2, y = frame.h / 2 }
-		hs.mouse.setRelativePosition(centerPos, projector)
+		if frame.w and frame.h then
+			local centerPos = { x = frame.w / 2, y = frame.h / 2 }
+			hs.mouse.setRelativePosition(centerPos, projector)
+		end
 	end
 
 	-- move potential browser windows to projector
@@ -218,7 +220,7 @@ M.sleepTimer = doEvery(config.checkIntervalMins * 60, function()
 	end)
 
 	-- close if still idle, abort otherwise
-	U.defer(config.timeToReactSecs, function()
+	U.defer(timeToReactSecs, function()
 		if userIsActive() then return end
 		U.notifyOnPhone("💤 Sleep timer", "triggered at " .. os.date("%H:%M"))
 		workLayout("dark")

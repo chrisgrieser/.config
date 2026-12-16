@@ -1,7 +1,6 @@
 -- DOCS https://github.com/EmmyLuaLs/emmylua-analyzer-rust/blob/main/docs/config/emmyrc_json_EN.md
 --------------------------------------------------------------------------------
 
-
 ---@type vim.lsp.Config
 return {
 	-- Disable formatting in favor of `stylua`
@@ -16,7 +15,9 @@ return {
 	settings = {
 		emmylua = {
 			diagnostics = {
-				disable = {},
+				disable = {
+					"unnecessary-if", -- BUG almost only false positives…
+				},
 				globals = { "vim" }, -- when working on nvim plugins that lack a `.luarc.json`
 			},
 			completion = {

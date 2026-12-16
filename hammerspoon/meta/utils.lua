@@ -158,7 +158,7 @@ end
 ---@param mins number
 ---@return boolean
 ---@nodiscard
-function U.userIdleForMins(mins) return (hs.host.idleTime() / 60) > mins end
+function U.userIdleForMins(mins) return ((hs.host.idleTime() or 0) / 60) > mins end
 
 ---@param msg string
 function U.notify(msg)
