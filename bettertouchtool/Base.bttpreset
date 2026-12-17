@@ -46,7 +46,7 @@
     "BTTSavedMousePosition" : "{-827.37890625, 543.6171875}",
     "BSTDontShowSnapAreasWhileModMoving" : 0,
     "BTTDrawingAreaHeight" : 626,
-    "BTTNumberOfStarts" : 1708,
+    "BTTNumberOfStarts" : 1709,
     "BTTTouchBarHapticFeedback" : 0,
     "BTTStageManagerLeftSnappingAreaIncreasePercentage" : 0.125,
     "showKeyboardTab" : true,
@@ -166,7 +166,7 @@
     "BTTDrawingsRestoreMousePosition" : true,
     "singleFingerTapRight" : 0.060430882295276392,
     "singleFingerTapLeft" : 0.44758972434497818,
-    "BTTDidRegisterForUpdateStats" : "6.1230",
+    "BTTDidRegisterForUpdateStats" : "6.1235",
     "BTTHandleThumbsRestingOnTopEdgeAndCorners" : true,
     "BTTLastScreenshotOptions" : "-m;;-c;;-t;;png;;-u;;BTTAdditionallyCopyToClipboard;;/Users/chrisgrieser/Pictures/0_Screenshot_{datetime}.png;;/Users/chrisgrieser/Pictures/1_Screenshot_{datetime}.png;;",
     "BSTBrokenAPICheckEnabled" : false,
@@ -196,7 +196,7 @@
     },
     "BSTSnapAreaDefaultPictoDistanceFromBottom" : 0.10000000149011612
   },
-  "BTTPresetUUID" : "9118BF99-8DC2-4950-ACA1-2DBF0FA7D59D",
+  "BTTPresetUUID" : "C21E4AF6-4867-42A1-B5C0-A3E9E79AAF38",
   "BTTPresetContent" : [
     {
       "BTTAppBundleIdentifier" : "BT.G",
@@ -639,9 +639,9 @@
       "BTTAppAutoInvertIcon" : 1,
       "BTTTriggers" : [
         {
-          "BTTLastUpdatedAt" : 1797433865.1722031,
-          "BTTTriggerType" : 230,
-          "BTTTriggerTypeDescriptionReadOnly" : "1 Finger Swipe Up on Right Edge",
+          "BTTLastUpdatedAt" : 1797498264.7844129,
+          "BTTTriggerType" : 108,
+          "BTTTriggerTypeDescriptionReadOnly" : "4 Finger Swipe Up",
           "BTTTriggerTypeDescription" : "🆙 Up",
           "BTTTriggerClass" : "BTTTriggerTypeTouchpadAll",
           "BTTUUID" : "FEE9DB9D-6D89-4B31-B664-B6A36516A09E",
@@ -801,9 +801,9 @@
           }
         },
         {
-          "BTTLastUpdatedAt" : 1797433812.869045,
-          "BTTTriggerType" : 231,
-          "BTTTriggerTypeDescriptionReadOnly" : "1 Finger Swipe Down on Right Edge",
+          "BTTLastUpdatedAt" : 1797498283.3801231,
+          "BTTTriggerType" : 107,
+          "BTTTriggerTypeDescriptionReadOnly" : "4 Finger Swipe Down",
           "BTTTriggerTypeDescription" : "🎞️ Watch Later",
           "BTTTriggerClass" : "BTTTriggerTypeTouchpadAll",
           "BTTUUID" : "39BAB12B-82E4-4D03-A86B-FE1B3CE55F6F",
