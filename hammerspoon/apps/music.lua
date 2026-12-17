@@ -4,7 +4,7 @@ local env = require("meta.environment")
 local aw = hs.application.watcher
 --------------------------------------------------------------------------------
 
----@param action "pause"|"play"|"stop-music-and-lights-off"
+---@param action "music-pause"|"music-play"|"stop-music-and-lights-off"
 ---@param noNotification? "no-notification"
 M.music_trigger = function(action, noNotification)
 	local alexaTrigger = os.getenv("HOME")
@@ -27,6 +27,11 @@ M.aw_music = aw.new(function(appName, event, app)
 	local steamGames = (app:path() or ""):find("/Application Support/Steam/steamapps/common/")
 	local otherGames = (app:path() or ""):find("/Applications/StarCraft II/")
 	if not (audioApp or steamGames or otherGames) then return end
+
+	for _, name in pairs(U.videoAndAudioApps) do
+		local appIsRunning = U.app(name)
+		if appIsRunning then return end
+	end
 
 	local action = event == aw.launched and "pause" or "play"
 	M.music_trigger("music-" .. action)
