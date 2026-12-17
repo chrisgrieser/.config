@@ -196,7 +196,7 @@
     },
     "BSTSnapAreaDefaultPictoDistanceFromBottom" : 0.10000000149011612
   },
-  "BTTPresetUUID" : "C21E4AF6-4867-42A1-B5C0-A3E9E79AAF38",
+  "BTTPresetUUID" : "AFE4C886-9808-49AC-9609-C6AF08C223F2",
   "BTTPresetContent" : [
     {
       "BTTAppBundleIdentifier" : "BT.G",
@@ -356,36 +356,6 @@
           "BTTGestureNotes" : "❎ Close",
           "BTTTriggerCheatSheetConfig" : {
             "BTTCheatSheetActionLabel" : "❎ Close"
-          }
-        },
-        {
-          "BTTLastUpdatedAt" : 1797432883.0952129,
-          "BTTTriggerType" : 158,
-          "BTTTriggerTypeDescriptionReadOnly" : "Corner Click Bottom Right",
-          "BTTTriggerTypeDescription" : "📙 Skip Intro",
-          "BTTTriggerClass" : "BTTTriggerTypeTouchpadAll",
-          "BTTUUID" : "03C2DAB8-71B2-41ED-B909-C7CF1ABA631D",
-          "BTTAdditionalConfiguration" : "0.5",
-          "BTTOrder" : 6,
-          "BTTActionsToExecute" : [
-            {
-              "BTTLastUpdatedAt" : 1797432883.0957031,
-              "BTTTriggerParentUUID" : "03C2DAB8-71B2-41ED-B909-C7CF1ABA631D",
-              "BTTIsPureAction" : true,
-              "BTTUUID" : "698980D5-1B96-40E0-A96C-025F661384B7",
-              "BTTPredefinedActionType" : 264,
-              "BTTPredefinedActionName" : "",
-              "BTTLayoutIndependentActionChar" : "s",
-              "BTTShortcutToSend" : "1",
-              "BTTOrder" : 62
-            }
-          ],
-          "BTTGestureNotes" : "📙 Skip Intro",
-          "BTTTriggerCheatSheetConfig" : {
-            "BTTCheatSheetActionLabel" : "📙 Skip Intro"
-          },
-          "BTTTriggerLauncherConfig" : {
-            "BTTLauncherShowInLauncher" : 0
           }
         },
         {
@@ -738,14 +708,14 @@
       "BTTAppProcessName" : "YouTube",
       "BTTTriggers" : [
         {
-          "BTTLastUpdatedAt" : 1797433812.8690209,
+          "BTTLastUpdatedAt" : 1797504898.8999891,
           "BTTTriggerType" : 183,
           "BTTTriggerTypeDescriptionReadOnly" : "Corner Click Top Right",
           "BTTTriggerTypeDescription" : "📗 Next Chapter",
           "BTTTriggerClass" : "BTTTriggerTypeTouchpadAll",
           "BTTUUID" : "30A5C0B6-4AC9-4DF0-BC81-FEB7A0A07C74",
           "BTTAdditionalConfiguration" : "0.8999999761581421",
-          "BTTOrder" : 0,
+          "BTTOrder" : 1,
           "BTTActionsToExecute" : [
             {
               "BTTLastUpdatedAt" : 1796408231.6120281,
@@ -768,14 +738,14 @@
           }
         },
         {
-          "BTTLastUpdatedAt" : 1797433812.8689971,
+          "BTTLastUpdatedAt" : 1797504898.899951,
           "BTTTriggerType" : 182,
           "BTTTriggerTypeDescriptionReadOnly" : "Corner Click Top Left",
           "BTTTriggerTypeDescription" : "📗 Previous Chapter",
           "BTTTriggerClass" : "BTTTriggerTypeTouchpadAll",
           "BTTUUID" : "9A283DD5-477D-43B1-B0E4-5A87E31A21D1",
           "BTTAdditionalConfiguration" : "0.8999999761581421",
-          "BTTOrder" : 1,
+          "BTTOrder" : 2,
           "BTTActionsToExecute" : [
             {
               "BTTLastUpdatedAt" : 1796408238.7748189,
@@ -801,7 +771,7 @@
           }
         },
         {
-          "BTTLastUpdatedAt" : 1797498283.3801231,
+          "BTTLastUpdatedAt" : 1797504898.8998032,
           "BTTTriggerType" : 107,
           "BTTTriggerTypeDescriptionReadOnly" : "4 Finger Swipe Down",
           "BTTTriggerTypeDescription" : "🎞️ Watch Later",
@@ -824,6 +794,92 @@
           "BTTGestureNotes" : "🎞️ Watch Later",
           "BTTTriggerCheatSheetConfig" : {
             "BTTCheatSheetActionLabel" : "🎞️ Watch Later"
+          },
+          "BTTTriggerLauncherConfig" : {
+            "BTTLauncherShowInLauncher" : 0
+          }
+        },
+        {
+          "BTTLastUpdatedAt" : 1797505573.3611441,
+          "BTTTriggerType" : 158,
+          "BTTTriggerTypeDescriptionReadOnly" : "Corner Click Bottom Right",
+          "BTTTriggerTypeDescription" : "👍 Like Video",
+          "BTTTriggerClass" : "BTTTriggerTypeTouchpadAll",
+          "BTTUUID" : "B12BDE66-475D-4BCC-BB97-C76B250ABB64",
+          "BTTAdditionalConfiguration" : "0.5",
+          "BTTOrder" : 4,
+          "BTTActionsToExecute" : [
+            {
+              "BTTLastUpdatedAt" : 1797505365.8721771,
+              "BTTTriggerParentUUID" : "B12BDE66-475D-4BCC-BB97-C76B250ABB64",
+              "BTTIsPureAction" : true,
+              "BTTUUID" : "8BF15827-3133-447B-94DC-ADF8F771E339",
+              "BTTPredefinedActionType" : 153,
+              "BTTPredefinedActionName" : "Move Mouse To Position",
+              "BTTAdditionalActionData" : {
+                "BTTMouseMoveAnchor" : 0,
+                "BTTMouseMoveWithoutPressedModifierKeys" : false,
+                "BTTMouseMoveUnitX" : 2,
+                "BTTMouseMoveDuration" : 0.20000000298023224,
+                "BTTMouseMoveUnitY" : 2,
+                "BTTMouseMoveX" : 82.5,
+                "BTTMouseMoveContinueDrag" : false,
+                "BTTMouseMoveY" : -86
+              },
+              "BTTOrder" : 0
+            },
+            {
+              "BTTLastUpdatedAt" : 1797505075.17191,
+              "BTTTriggerParentUUID" : "B12BDE66-475D-4BCC-BB97-C76B250ABB64",
+              "BTTIsPureAction" : true,
+              "BTTUUID" : "519F7269-2090-4F06-8A5E-55FE4FA6582C",
+              "BTTPredefinedActionType" : 3,
+              "BTTPredefinedActionName" : "Left Click (At Current Mouse Position)",
+              "BTTOrder" : 73
+            }
+          ],
+          "BTTGestureNotes" : "👍 Like Video",
+          "BTTTriggerCheatSheetConfig" : {
+            "BTTCheatSheetActionLabel" : "👍 Like Video"
+          },
+          "BTTTriggerLauncherConfig" : {
+            "BTTLauncherShowInLauncher" : 0
+          }
+        }
+      ]
+    },
+    {
+      "BTTAppBundleIdentifier" : "com.brave.Browser.app.eppojlglocelodeimnohnlnionkobfln",
+      "BTTAppName" : "Netflix",
+      "BTTAppAutoInvertIcon" : 1,
+      "BTTAppProcessMatchMode" : 2,
+      "BTTAppProcessName" : "Netflix",
+      "BTTTriggers" : [
+        {
+          "BTTLastUpdatedAt" : 1797504921.412111,
+          "BTTTriggerType" : 158,
+          "BTTTriggerTypeDescriptionReadOnly" : "Corner Click Bottom Right",
+          "BTTTriggerTypeDescription" : "📙 Skip Intro",
+          "BTTTriggerClass" : "BTTTriggerTypeTouchpadAll",
+          "BTTUUID" : "1C5C49D9-9F3C-470C-A19C-9B1C011FA963",
+          "BTTAdditionalConfiguration" : "0.5",
+          "BTTOrder" : 6,
+          "BTTActionsToExecute" : [
+            {
+              "BTTLastUpdatedAt" : 1797504921.413336,
+              "BTTTriggerParentUUID" : "1C5C49D9-9F3C-470C-A19C-9B1C011FA963",
+              "BTTIsPureAction" : true,
+              "BTTUUID" : "764F573A-2AC3-4D51-A8FE-26462E6D7F46",
+              "BTTPredefinedActionType" : 264,
+              "BTTPredefinedActionName" : "",
+              "BTTLayoutIndependentActionChar" : "s",
+              "BTTShortcutToSend" : "1",
+              "BTTOrder" : 62
+            }
+          ],
+          "BTTGestureNotes" : "📙 Skip Intro",
+          "BTTTriggerCheatSheetConfig" : {
+            "BTTCheatSheetActionLabel" : "📙 Skip Intro"
           },
           "BTTTriggerLauncherConfig" : {
             "BTTLauncherShowInLauncher" : 0
@@ -862,6 +918,36 @@
           "BTTGestureNotes" : "⏮️ Start of video (needs Improved Crunchyroll mapping \"0\" to \"1800s back\", since this key is currently buggy at Crunchyroll)",
           "BTTTriggerCheatSheetConfig" : {
             "BTTCheatSheetActionLabel" : "⏮️ Start of video"
+          },
+          "BTTTriggerLauncherConfig" : {
+            "BTTLauncherShowInLauncher" : 0
+          }
+        },
+        {
+          "BTTLastUpdatedAt" : 1797504898.8962741,
+          "BTTTriggerType" : 158,
+          "BTTTriggerTypeDescriptionReadOnly" : "Corner Click Bottom Right",
+          "BTTTriggerTypeDescription" : "📙 Skip Intro",
+          "BTTTriggerClass" : "BTTTriggerTypeTouchpadAll",
+          "BTTUUID" : "F6D69E35-27F7-4E4B-ADD0-00BF6FC6F1F2",
+          "BTTAdditionalConfiguration" : "0.5",
+          "BTTOrder" : 6,
+          "BTTActionsToExecute" : [
+            {
+              "BTTLastUpdatedAt" : 1797504898.8974771,
+              "BTTTriggerParentUUID" : "F6D69E35-27F7-4E4B-ADD0-00BF6FC6F1F2",
+              "BTTIsPureAction" : true,
+              "BTTUUID" : "FE3ED6A8-0D81-47E2-B11A-1DA95B370F60",
+              "BTTPredefinedActionType" : 264,
+              "BTTPredefinedActionName" : "",
+              "BTTLayoutIndependentActionChar" : "s",
+              "BTTShortcutToSend" : "1",
+              "BTTOrder" : 62
+            }
+          ],
+          "BTTGestureNotes" : "📙 Skip Intro",
+          "BTTTriggerCheatSheetConfig" : {
+            "BTTCheatSheetActionLabel" : "📙 Skip Intro"
           },
           "BTTTriggerLauncherConfig" : {
             "BTTLauncherShowInLauncher" : 0
