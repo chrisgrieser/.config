@@ -28,12 +28,14 @@ M.aw_music = aw.new(function(appName, event, app)
 	local otherGames = (app:path() or ""):find("/Applications/StarCraft II/")
 	if not (audioApp or steamGames or otherGames) then return end
 
+	local action = event == aw.launched and "pause" or "play"
+
+	-- don't restart playing if there is still another audio app running
 	for _, name in pairs(U.videoAndAudioApps) do
-		local appIsRunning = U.app(name)
-		if appIsRunning then return end
+		local otherAudioAppRunning = name ~= appName and U.app(name)
+		if otherAudioAppRunning then return end
 	end
 
-	local action = event == aw.launched and "pause" or "play"
 	M.music_trigger("music-" .. action)
 end)
 
