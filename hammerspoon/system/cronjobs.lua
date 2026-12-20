@@ -17,7 +17,7 @@ M.timer_clock = timerEverySecs(60, function()
 	local isFullHour = os.date("%M") == "00"
 	if isFullHour and not env.hasProjector() then
 		local hour = tostring(os.date("%H:%M"))
-		hs.alert(hour, 3)
+		hs.alert(hour, 3) ---@diagnostic disable-line: call-non-callable
 	end
 end):start()
 

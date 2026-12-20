@@ -11,8 +11,8 @@ let config = [
 	"apiKeyFilepath":  // fallback if no OPENAI_API_KEY provided
 		"~/Library/Mobile Documents/com~apple~CloudDocs/Tech/api-keys/openai-api-key.txt",
 
-	"openaiModel": "gpt-5-nano",
-	"reasoningEffort": "minimal",
+	"openaiModel": "gpt-6-luna",  // https://developers.openai.com/api/docs/models
+	"reasoningEffort": "none",
 	"systemPrompt": """
 		Replace item in the following text with exactly one emoji that thematically
 		fits the item. Respond with one emoji per line. Try to use different emojis
@@ -92,14 +92,14 @@ func openaiRequest(_ input: String) async throws -> String? {
 	}
 
 	let output = json["output"] as! [[String: Any]]
-	let content = output[1]["content"] as! [[String: Any]]
+	let content = output[0]["content"] as! [[String: Any]]
 	let text = (content[0]["text"] as! String).trimmingCharacters(in: .whitespacesAndNewlines)
 	return text
 }
 
 // -----------------------------------------------------------------------------
 
-Task {  // wrapping in `Task` because top-level `await` is not allowed
+_ = Task {  // wrapping in `Task` because top-level `await` is not allowed
 
 	// Get open reminders without emoji
 	guard await requestRemindersAccess() else {

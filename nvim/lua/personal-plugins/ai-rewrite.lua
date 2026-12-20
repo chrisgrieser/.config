@@ -66,7 +66,7 @@ local function rewrite(task, customPrompt)
 	if not openaiApiKey then
 		local out = vim.system(config.provider.apiKeyCmd):wait()
 		assert(out.code == 0, "Could not get OpenAI API key: " .. out.stderr)
-		openaiApiKey = vim.trim(out.stdout)
+		openaiApiKey = vim.trim(out.stdout or "")
 	end
 
 	-- SELECTION
@@ -237,7 +237,7 @@ local function rewrite(task, customPrompt)
 			end
 			if config.postSuccess.wordDiffViaGitsigns then
 				local ok, gitsigns = pcall(require, "gitsigns.config")
-				if not ok then return end
+				if not (ok and gitsigns) then return end
 				gitsigns.config.linehl = true
 				gitsigns.config.word_diff = true
 				gitsigns.config.show_deleted = true
@@ -266,7 +266,7 @@ local function rewrite(task, customPrompt)
 						if package.loaded["snacks"] then Snacks.notifier.hide() end
 
 						local ok, gitsigns = pcall(require, "gitsigns.config")
-						if ok and config.postSuccess.wordDiffViaGitsigns then
+						if (ok and gitsigns) and config.postSuccess.wordDiffViaGitsigns then
 							gitsigns.config.linehl = false
 							gitsigns.config.word_diff = false
 							gitsigns.config.show_deleted = false

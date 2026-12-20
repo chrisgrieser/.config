@@ -23,5 +23,5 @@ filecontent=$(
 EOF
 )
 
-echo "$filecontent" > "$filepath"
+echo "$filecontent" | sed 's/&amp;/&/g' > "$filepath"
 open -R "$filepath" # reveal in Finder
