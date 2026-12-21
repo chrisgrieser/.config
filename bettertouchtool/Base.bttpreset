@@ -196,7 +196,7 @@
     },
     "BSTSnapAreaDefaultPictoDistanceFromBottom" : 0.10000000149011612
   },
-  "BTTPresetUUID" : "A5AEE50D-892C-4FE7-86FE-6167DAE858C4",
+  "BTTPresetUUID" : "A1034CF1-6004-4F2A-B7B4-1F64534CF1B7",
   "BTTPresetContent" : [
     {
       "BTTAppBundleIdentifier" : "BT.G",
@@ -838,7 +838,7 @@
               "BTTOrder" : 73
             },
             {
-              "BTTLastUpdatedAt" : 1797845523.2430439,
+              "BTTLastUpdatedAt" : 1797850784.3458018,
               "BTTTriggerParentUUID" : "B12BDE66-475D-4BCC-BB97-C76B250ABB64",
               "BTTIsPureAction" : true,
               "BTTUUID" : "7E6FDE97-902D-4097-93D3-B5C9505A2A3E",
@@ -847,7 +847,7 @@
               "BTTAdditionalActionData" : {
                 "BTTMouseMoveAnchor" : 0,
                 "BTTMouseMoveWithoutPressedModifierKeys" : false,
-                "BTTMouseMoveY" : 86.5,
+                "BTTMouseMoveY" : -86.5,
                 "BTTMouseMoveUnitY" : 2,
                 "BTTMouseMoveDuration" : 0,
                 "BTTMouseMoveX" : 75,
