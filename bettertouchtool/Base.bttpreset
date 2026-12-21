@@ -46,7 +46,7 @@
     "BTTSavedMousePosition" : "{-827.37890625, 543.6171875}",
     "BSTDontShowSnapAreasWhileModMoving" : 0,
     "BTTDrawingAreaHeight" : 626,
-    "BTTNumberOfStarts" : 1709,
+    "BTTNumberOfStarts" : 1710,
     "BTTTouchBarHapticFeedback" : 0,
     "BTTStageManagerLeftSnappingAreaIncreasePercentage" : 0.125,
     "showKeyboardTab" : true,
@@ -166,7 +166,7 @@
     "BTTDrawingsRestoreMousePosition" : true,
     "singleFingerTapRight" : 0.060430882295276392,
     "singleFingerTapLeft" : 0.44758972434497818,
-    "BTTDidRegisterForUpdateStats" : "6.1235",
+    "BTTDidRegisterForUpdateStats" : "6.1239",
     "BTTHandleThumbsRestingOnTopEdgeAndCorners" : true,
     "BTTLastScreenshotOptions" : "-m;;-c;;-t;;png;;-u;;BTTAdditionallyCopyToClipboard;;/Users/chrisgrieser/Pictures/0_Screenshot_{datetime}.png;;/Users/chrisgrieser/Pictures/1_Screenshot_{datetime}.png;;",
     "BSTBrokenAPICheckEnabled" : false,
@@ -196,7 +196,7 @@
     },
     "BSTSnapAreaDefaultPictoDistanceFromBottom" : 0.10000000149011612
   },
-  "BTTPresetUUID" : "C1F6AF08-3113-4C60-87A9-E8A589F311C4",
+  "BTTPresetUUID" : "A5AEE50D-892C-4FE7-86FE-6167DAE858C4",
   "BTTPresetContent" : [
     {
       "BTTAppBundleIdentifier" : "BT.G",
@@ -800,7 +800,7 @@
           }
         },
         {
-          "BTTLastUpdatedAt" : 1797505573.3611441,
+          "BTTLastUpdatedAt" : 1797845439.4819698,
           "BTTTriggerType" : 158,
           "BTTTriggerTypeDescriptionReadOnly" : "Corner Click Bottom Right",
           "BTTTriggerTypeDescription" : "👍 Like Video",
@@ -810,7 +810,7 @@
           "BTTOrder" : 4,
           "BTTActionsToExecute" : [
             {
-              "BTTLastUpdatedAt" : 1797603582.340657,
+              "BTTLastUpdatedAt" : 1797845489.978729,
               "BTTTriggerParentUUID" : "B12BDE66-475D-4BCC-BB97-C76B250ABB64",
               "BTTIsPureAction" : true,
               "BTTUUID" : "8BF15827-3133-447B-94DC-ADF8F771E339",
@@ -819,10 +819,10 @@
               "BTTAdditionalActionData" : {
                 "BTTMouseMoveAnchor" : 0,
                 "BTTMouseMoveWithoutPressedModifierKeys" : false,
-                "BTTMouseMoveY" : -86,
+                "BTTMouseMoveY" : -86.5,
                 "BTTMouseMoveUnitY" : 2,
-                "BTTMouseMoveDuration" : 0.20000000298023224,
-                "BTTMouseMoveX" : 78.5,
+                "BTTMouseMoveDuration" : 0,
+                "BTTMouseMoveX" : 78.800003051757812,
                 "BTTMouseMoveContinueDrag" : false,
                 "BTTMouseMoveUnitX" : 2
               },
@@ -836,6 +836,25 @@
               "BTTPredefinedActionType" : 3,
               "BTTPredefinedActionName" : "Left Click (At Current Mouse Position)",
               "BTTOrder" : 73
+            },
+            {
+              "BTTLastUpdatedAt" : 1797845523.2430439,
+              "BTTTriggerParentUUID" : "B12BDE66-475D-4BCC-BB97-C76B250ABB64",
+              "BTTIsPureAction" : true,
+              "BTTUUID" : "7E6FDE97-902D-4097-93D3-B5C9505A2A3E",
+              "BTTPredefinedActionType" : 153,
+              "BTTPredefinedActionName" : "Move Mouse To Position",
+              "BTTAdditionalActionData" : {
+                "BTTMouseMoveAnchor" : 0,
+                "BTTMouseMoveWithoutPressedModifierKeys" : false,
+                "BTTMouseMoveY" : 86.5,
+                "BTTMouseMoveUnitY" : 2,
+                "BTTMouseMoveDuration" : 0,
+                "BTTMouseMoveX" : 75,
+                "BTTMouseMoveContinueDrag" : false,
+                "BTTMouseMoveUnitX" : 2
+              },
+              "BTTOrder" : 74
             }
           ],
           "BTTGestureNotes" : "👍 Like Video",
