@@ -196,7 +196,7 @@
     },
     "BSTSnapAreaDefaultPictoDistanceFromBottom" : 0.10000000149011612
   },
-  "BTTPresetUUID" : "A1034CF1-6004-4F2A-B7B4-1F64534CF1B7",
+  "BTTPresetUUID" : "46E02CE7-7820-4889-8FBD-B4D5723D9BA0",
   "BTTPresetContent" : [
     {
       "BTTAppBundleIdentifier" : "BT.G",
@@ -810,14 +810,14 @@
           "BTTOrder" : 4,
           "BTTActionsToExecute" : [
             {
-              "BTTLastUpdatedAt" : 1797845489.978729,
+              "BTTLastUpdatedAt" : 1797851889.836134,
               "BTTTriggerParentUUID" : "B12BDE66-475D-4BCC-BB97-C76B250ABB64",
               "BTTIsPureAction" : true,
               "BTTUUID" : "8BF15827-3133-447B-94DC-ADF8F771E339",
               "BTTPredefinedActionType" : 153,
               "BTTPredefinedActionName" : "Move Mouse To Position",
               "BTTAdditionalActionData" : {
-                "BTTMouseMoveAnchor" : 0,
+                "BTTMouseMoveAnchor" : 1004,
                 "BTTMouseMoveWithoutPressedModifierKeys" : false,
                 "BTTMouseMoveY" : -86.5,
                 "BTTMouseMoveUnitY" : 2,
@@ -829,32 +829,52 @@
               "BTTOrder" : 0
             },
             {
-              "BTTLastUpdatedAt" : 1797505075.17191,
+              "BTTLastUpdatedAt" : 1797851944.551389,
+              "BTTTriggerParentUUID" : "B12BDE66-475D-4BCC-BB97-C76B250ABB64",
+              "BTTIsPureAction" : true,
+              "BTTUUID" : "4F3CE3AF-7B47-4FE2-BD44-A253A9DD776A",
+              "BTTPredefinedActionType" : 345,
+              "BTTPredefinedActionName" : "Pause Execution  or  Delay Next Action (async  or  not blocking)",
+              "BTTDelayNextActionBy" : "0.1",
+              "BTTOrder" : 1
+            },
+            {
+              "BTTLastUpdatedAt" : 1797851889.8361111,
               "BTTTriggerParentUUID" : "B12BDE66-475D-4BCC-BB97-C76B250ABB64",
               "BTTIsPureAction" : true,
               "BTTUUID" : "519F7269-2090-4F06-8A5E-55FE4FA6582C",
               "BTTPredefinedActionType" : 3,
               "BTTPredefinedActionName" : "Left Click (At Current Mouse Position)",
-              "BTTOrder" : 73
+              "BTTOrder" : 2
             },
             {
-              "BTTLastUpdatedAt" : 1797850784.3458018,
+              "BTTLastUpdatedAt" : 1797852001.2650251,
+              "BTTTriggerParentUUID" : "B12BDE66-475D-4BCC-BB97-C76B250ABB64",
+              "BTTIsPureAction" : true,
+              "BTTUUID" : "FB3D4C83-2016-49E1-AE7F-3DB58E44C1E5",
+              "BTTPredefinedActionType" : 345,
+              "BTTPredefinedActionName" : "Pause Execution  or  Delay Next Action (async  or  not blocking)",
+              "BTTDelayNextActionBy" : "0.1",
+              "BTTOrder" : 3
+            },
+            {
+              "BTTLastUpdatedAt" : 1797851958.1817589,
               "BTTTriggerParentUUID" : "B12BDE66-475D-4BCC-BB97-C76B250ABB64",
               "BTTIsPureAction" : true,
               "BTTUUID" : "7E6FDE97-902D-4097-93D3-B5C9505A2A3E",
               "BTTPredefinedActionType" : 153,
               "BTTPredefinedActionName" : "Move Mouse To Position",
               "BTTAdditionalActionData" : {
-                "BTTMouseMoveAnchor" : 0,
+                "BTTMouseMoveAnchor" : 1004,
                 "BTTMouseMoveWithoutPressedModifierKeys" : false,
-                "BTTMouseMoveY" : -86.5,
+                "BTTMouseMoveY" : -80,
                 "BTTMouseMoveUnitY" : 2,
-                "BTTMouseMoveDuration" : 0,
-                "BTTMouseMoveX" : 75,
+                "BTTMouseMoveDuration" : 0.099042341113090515,
+                "BTTMouseMoveX" : 78.800003051757812,
                 "BTTMouseMoveContinueDrag" : false,
                 "BTTMouseMoveUnitX" : 2
               },
-              "BTTOrder" : 74
+              "BTTOrder" : 4
             }
           ],
           "BTTGestureNotes" : "👍 Like Video",
