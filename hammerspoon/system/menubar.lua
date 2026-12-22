@@ -17,10 +17,7 @@ local function updateReminderCount()
 		M.reminderCount:removeFromMenuBar()
 		return
 	end
-	if M.updateReminders and M.updateReminders:isRunning() then
-		M.updateReminders:terminate()
-		M.updateReminders = nil
-	end
+	if M.updateReminders and M.updateReminders:isRunning() then return end
 
 	M.updateReminders = hs.task
 		.new("./system/menubar/count-reminders.sh", function(code, stdout, stderr)
@@ -59,10 +56,7 @@ local function updateGithubNotifCount()
 		M.githubNotifCount:removeFromMenuBar()
 		return
 	end
-	if M.updateGithubNotifCount and M.updateGithubNotifCount:isRunning() then
-		M.updateGithubNotifCount:terminate()
-		M.updateGithubNotifCount = nil
-	end
+	if M.updateGithubNotifCount and M.updateGithubNotifCount:isRunning() then return end
 
 	-- running `curl` request in a shell script, since hammerspoons's
 	-- `hs.http` seems to be buggy and automatically caches request results with
