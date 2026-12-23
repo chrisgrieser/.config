@@ -22,8 +22,7 @@ local function isWorkWeek()
 end
 
 ---@param status boolean
----@param callback? function
-local function connectProjector(status, callback)
+local function connectProjector(status)
 	if not (env.isAtHome or env.isAtMother) then return end
 	if env.hasProjector() == status then return end
 
@@ -46,10 +45,7 @@ local function connectProjector(status, callback)
 		U.openUrlInBg(uri)
 	end)
 
-	U.defer(4, function()
-		require("appearance.hole-cover").update()
-		if callback then callback() end
-	end)
+	U.defer(4, require("appearance.hole-cover").update)
 end
 
 ---LAYOUTS---------------------------------------------------------------------
@@ -64,8 +60,12 @@ local function workLayout(setDisplay)
 	M.currentLayout = "work"
 	dockSwitcher("work")
 
+	-- exit potential fullscreen
+	local curWin = hs.window.frontmostWindow()
+	if curWin:isFullScreen() then curWin:setFullScreen(false) end
+
 	-- screen
-	connectProjector(false, U.quitFullscreenSpaces)
+	connectProjector(false)
 	display.autoSwitch()
 	if setDisplay == "dark" then
 		display.darkenImacDisplay()

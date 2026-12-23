@@ -34,6 +34,8 @@ vim.iter(vim.fs.dir(pluginSpecPath)):each(function(fileName, type)
 	local localName = localPlugins[pluginName]
 
 	if localName then
+		vim.notify("BUG local plugin is not loaded since nvim 0.13, rework my workaround", vim.log.levels.WARN)
+
 		-- HACK to load plugin config without triggering `vim.pack.add`
 		local orig, noop = vim.pack.add, function() end
 		vim.pack.add = noop

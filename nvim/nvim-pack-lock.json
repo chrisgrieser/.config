@@ -38,7 +38,7 @@
       "src": "https://github.com/nvim-mini/mini.operators"
     },
     "minuet-ai.nvim": {
-      "rev": "3f925afd14575322af5ac48eb3039e294d153807",
+      "rev": "49ca355ce7e8f31d45c2f38075f497ff26982694",
       "src": "https://github.com/milanglacier/minuet-ai.nvim"
     },
     "nightfox.nvim": {
@@ -74,7 +74,7 @@
       "src": "https://github.com/chrisgrieser/nvim-rip-substitute"
     },
     "nvim-rulebook": {
-      "rev": "0572382adde2eb03bde68da23c2aaac3577f503a",
+      "rev": "4f9521e9096e803605f17351c700bfd7e1032838",
       "src": "https://github.com/chrisgrieser/nvim-rulebook"
     },
     "nvim-scissors": {
@@ -94,11 +94,11 @@
       "src": "https://github.com/chrisgrieser/nvim-tinygit"
     },
     "nvim-treesitter": {
-      "rev": "ac130d8d0b6bbcd7e1bb77c350790739557b224b",
+      "rev": "0ea9b65612c28ea189430686c57c37df9b0b9551",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter"
     },
     "nvim-treesitter-textobjects": {
-      "rev": "5c7b0263797dfd1bd6202f2b219f3b53a80b2187",
+      "rev": "34c0fd669f59b4e4f3d5d0e35989007cce9d7a4c",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter-textobjects"
     },
     "nvim-various-textobjs": {
@@ -106,7 +106,7 @@
       "src": "https://github.com/chrisgrieser/nvim-various-textobjs"
     },
     "refactoring.nvim": {
-      "rev": "179db16c5e8a7fff09065cf5780ba68798125fea",
+      "rev": "6eb1eaf0401a3c51a906a78f546aac4a41378b4c",
       "src": "https://github.com/theprimeagen/refactoring.nvim"
     },
     "render-markdown.nvim": {

@@ -89,7 +89,7 @@ end
 ---@param volume? number
 function U.sound(name, volume)
 	volume = volume or 0.75
-	hs.sound.getByName(name):volume(volume):play() ---@diagnostic disable-line: undefined-field
+	hs.sound.getByName(name):volume(volume):play() ---@diagnostic disable-line: need-check-nil, call-non-callable
 end
 
 ---@param title string
@@ -287,37 +287,4 @@ function U.closeAllFinderWins()
 		end
 	end)
 	require("win-management.auto-tile").resetWinCount("Finder")
-end
-
-function U.quitFullscreenSpaces()
-	-- close fullscreen spaces
-	local success, err = pcall(function()
-		local spacesPerScreen = hs.spaces.allSpaces() --[[@as hs.canvas]]
-		if not spacesPerScreen then
-			print("⚠️ Could not close fullscreens: No spaces found.")
-			return
-		end
-		for _screen, spaceIdsOfScreen in pairs(spacesPerScreen) do
-			local unfocussedSpace = hs.fnutils.find(spaceIdsOfScreen, function(id)
-				local isNormalSpace = hs.spaces.spaceType(id) == "user"
-				local notFocused = hs.spaces.focusedSpace() ~= id
-				return isNormalSpace and notFocused
-			end)
-			for _, id in ipairs(spaceIdsOfScreen) do
-				local isFullScreen = hs.spaces.spaceType(id) ~= "user" -- "fullscreen" or nil
-				if isFullScreen then
-					if hs.spaces.focusedSpace() == id then -- focussed spaces cannot be closed
-						local success, err = hs.spaces.gotoSpace(unfocussedSpace)
-						if not success then print("⚠️Could goto next space: " .. err) end
-					end
-					local success, err = hs.spaces.removeSpace(id)
-					print(
-						success and "🧹 Closed fullscreen spaces"
-							or "❌ Could not close fullscreen: " .. err
-					)
-				end
-			end
-		end
-	end)
-	if not success then print("❌ Exiting fullscreen spaces failed:" .. err, 5) end
 end

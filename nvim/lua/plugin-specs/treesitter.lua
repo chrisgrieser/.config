@@ -67,7 +67,7 @@ local ensureInstalled = {
 
 -- auto-install parsers (no-op if already installed)
 if vim.fn.executable("tree-sitter") == 1 then
-	vim.defer_fn(function() require("nvim-treesitter").install(ensureInstalled) end, 2000)
+	vim.defer_fn(function() require("nvim-treesitter").install(ensureInstalled) end, 2000) ---@diagnostic disable-line: unresolved-require
 else
 	local msg = "`tree-sitter-cli` not found. Skipping auto-install of parsers."
 	vim.notify(msg, vim.log.levels.WARN, { title = "Treesitter" })
