@@ -9,6 +9,10 @@ sudo -v # ask for permissions upfront
 
 #-SYSTEM PREFS------------------------------------------------------------------
 
+# permission menu bar icon in black
+# https://www.reddit.com/r/MacOS/s/ytJ8unN6P6
+defaults write com.apple.liveactivitiesd AppAuthorizationRecords -dict-add com.apple.accessibility.AXVisualSupportAgent -int 0
+
 # Cloudflare
 dns_address_1="1.1.1.1"
 dns_address_2="1.0.0.1"
