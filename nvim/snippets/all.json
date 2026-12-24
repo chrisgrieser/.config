@@ -19,10 +19,6 @@
     "body": "$LINE_COMMENT PENDING $0$CLIPBOARD",
     "prefix": "PENDING (+url)"
   },
-  "REQUIREMENTS": {
-    "body": "$LINE_COMMENT REQUIRED $0",
-    "prefix": "REQUIRED"
-  },
   "SOURCE (+ url)": {
     "body": "$LINE_COMMENT SOURCE $0$CLIPBOARD",
     "prefix": "SOURCE (+url)"

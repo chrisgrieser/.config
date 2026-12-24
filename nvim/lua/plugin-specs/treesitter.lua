@@ -10,12 +10,7 @@ vim.api.nvim_create_autocmd("PackChanged", {
 })
 
 --------------------------------------------------------------------------------
-vim.pack.add {
-	{
-		src = "https://github.com/nvim-treesitter/nvim-treesitter",
-		version = "0ea9b65612c28ea189430686c57c37df9b0b9551",
-	},
-}
+vim.pack.add { "https://github.com/nvim-treesitter/nvim-treesitter" }
 --------------------------------------------------------------------------------
 
 local ensureInstalled = {

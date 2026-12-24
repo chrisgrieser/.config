@@ -95,8 +95,7 @@
     },
     "nvim-treesitter": {
       "rev": "0ea9b65612c28ea189430686c57c37df9b0b9551",
-      "src": "https://github.com/nvim-treesitter/nvim-treesitter",
-      "version": "'0ea9b65612c28ea189430686c57c37df9b0b9551'"
+      "src": "https://github.com/nvim-treesitter/nvim-treesitter"
     },
     "nvim-treesitter-textobjects": {
       "rev": "34c0fd669f59b4e4f3d5d0e35989007cce9d7a4c",

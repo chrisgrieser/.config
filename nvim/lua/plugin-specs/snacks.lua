@@ -291,7 +291,7 @@ opts.picker = {
 			layout = "big_preview",
 			-- confirm: inspect LSP config
 			confirm = function(picker, item)
-				if not item.enabled then
+				if not (item and item.enabled) then
 					vim.notify("LSP server not enabled", vim.log.levels.WARN)
 					return
 				end
@@ -677,6 +677,7 @@ Keymap { "<leader>iv", function() Snacks.picker.help() end, desc = "󰋖 Vim hel
 Keymap { "<leader>ih", function() Snacks.picker.highlights() end, desc = " Highlight groups" }
 Keymap { "<leader>is", function() Snacks.picker.pickers() end, desc = "󰗲 Snacks pickers" }
 Keymap { "<leader>ik", function() Snacks.picker.keymaps() end, desc = "󰌌 Keymaps (global)" }
+Keymap { "?", function() Snacks.picker.keymaps() end, desc = "󰌌 Show Keymaps" }
 -- stylua: ignore
 Keymap { "<leader>iK", function() Snacks.picker.keymaps { global = false, title = "󰌌 Keymaps (buffer)" } end, desc = "󰌌 Keymaps (buffer)" }
 Keymap { "<leader>il", function() Snacks.picker.lsp_config() end, desc = " LSP servers" }
