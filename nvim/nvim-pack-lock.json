@@ -62,7 +62,7 @@
       "src": "https://github.com/chrisgrieser/nvim-lsp-endhints"
     },
     "nvim-lspconfig": {
-      "rev": "69e09c3172550c5c345ebdde6e57e9967733c0d9",
+      "rev": "7a253809d86cb404ca0d9047882fef8f5254350e",
       "src": "https://github.com/neovim/nvim-lspconfig"
     },
     "nvim-origami": {
@@ -72,10 +72,6 @@
     "nvim-rip-substitute": {
       "rev": "e3e1696bf934af7ae9130daabcafa07d9176d195",
       "src": "https://github.com/chrisgrieser/nvim-rip-substitute"
-    },
-    "nvim-rulebook": {
-      "rev": "4f9521e9096e803605f17351c700bfd7e1032838",
-      "src": "https://github.com/chrisgrieser/nvim-rulebook"
     },
     "nvim-scissors": {
       "rev": "52de279bc53e849a413c675238abd3ed4a55cc64",
@@ -94,7 +90,7 @@
       "src": "https://github.com/chrisgrieser/nvim-tinygit"
     },
     "nvim-treesitter": {
-      "rev": "0ea9b65612c28ea189430686c57c37df9b0b9551",
+      "rev": "e5761b293d91875585ff3d96b60fb9d7d778d30a",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter"
     },
     "nvim-treesitter-textobjects": {

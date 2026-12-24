@@ -19,7 +19,7 @@ Keymap {
 }
 
 Keymap {
-	"<D-C-r>",
+	"<D-C-r>", -- `hyper` gets registered by Neovide as `cmd+ctrl` (`<D-C-`)
 	vim.cmd.restart,
 	desc = " Restart",
 	mode = { "n", "x", "i" },

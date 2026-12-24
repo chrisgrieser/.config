@@ -28,13 +28,20 @@ end
 local pluginSpecDir = "plugin-specs"
 local pluginSpecPath = vim.fn.stdpath("config") .. "/lua/" .. pluginSpecDir
 vim.iter(vim.fs.dir(pluginSpecPath)):each(function(fileName, type)
-	assert(not fileName:find("%..*%.lua"), "Filename must not contain dots due to `require`: " .. fileName)
+	assert(fileName)
+	assert(
+		not fileName:find("%..*%.lua"),
+		"Filename must not contain dots due to `require`: " .. fileName
+	)
 	if type ~= "file" or not vim.endswith(fileName, ".lua") then return end
 	local pluginName = fileName:gsub("%.lua$", "")
 	local localName = localPlugins[pluginName]
 
 	if localName then
-		vim.notify("BUG local plugin is not loaded since nvim 0.13, rework my workaround", vim.log.levels.WARN)
+		vim.schedule(function()
+			local msg = "BUG local plugin is not loaded since nvim 0.13, rework my workaround"
+			vim.notify(msg, vim.log.levels.WARN)
+		end)
 
 		-- HACK to load plugin config without triggering `vim.pack.add`
 		local orig, noop = vim.pack.add, function() end
@@ -101,10 +108,10 @@ local function openCommitOrIssue()
 	end
 
 	local row = vim.api.nvim_win_get_cursor(0)[1]
-	local repoLine
+	local repoLine ---@type string?
 	while row > 1 do
 		repoLine = vim.api.nvim_buf_get_lines(0, row - 2, row - 1, false)[1]
-		if vim.startswith(repoLine, "Source: ") then break end
+		if repoLine and vim.startswith(repoLine, "Source: ") then break end
 		row = row - 1
 	end
 	assert(repoLine, "No source line found.")

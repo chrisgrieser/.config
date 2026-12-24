@@ -2,11 +2,11 @@ _G.U = {} -- globally accessible for convenience
 
 ---SETTINGS---------------------------------------------------------------------
 
--- bound to capslock via Karabiner elements
+-- mapped to Capslock via Karabiner elements
 U.hyper = { "cmd", "alt", "ctrl" }
 
 -- Add path for `hs.execute()`.
--- (On system start, hammerspoon sometimes does not correctly inherit PATH.)
+-- (on system start, hammerspoon sometimes does not correctly inherit PATH)
 U.exportPath = "export PATH=/usr/local/lib:/usr/local/bin:/opt/homebrew/bin/:$PATH ; "
 
 U.videoAndAudioApps = {
@@ -18,6 +18,7 @@ U.videoAndAudioApps = {
 	"YouTube",
 	"Crunchyroll - Watch Popular Anime", -- for some reason PWA name stay in this long form
 	"Prime Video",
+	"Mediathek-Kino",
 }
 
 ---UTILS------------------------------------------------------------------------
