@@ -7,7 +7,9 @@ require("satellite").setup {
 		cursor = { enable = false },
 		marks = { enable = false }, -- buggy
 	},
-	winblend = 100, -- hide scrollbar since using neovide's scrollbar
+
+	-- hide scrollbar since using neovide's scrollbar
+	winblend = vim.g.neovide_system_scrollbar and 100 or 25,
 }
 
 vim.api.nvim_create_autocmd({ "ColorScheme", "VimEnter" }, {

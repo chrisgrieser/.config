@@ -38,7 +38,7 @@
       "src": "https://github.com/nvim-mini/mini.operators"
     },
     "minuet-ai.nvim": {
-      "rev": "49ca355ce7e8f31d45c2f38075f497ff26982694",
+      "rev": "c54445d81c9f92dbac2539325c98e014e9603b21",
       "src": "https://github.com/milanglacier/minuet-ai.nvim"
     },
     "nightfox.nvim": {
@@ -95,7 +95,8 @@
     },
     "nvim-treesitter": {
       "rev": "0ea9b65612c28ea189430686c57c37df9b0b9551",
-      "src": "https://github.com/nvim-treesitter/nvim-treesitter"
+      "src": "https://github.com/nvim-treesitter/nvim-treesitter",
+      "version": "'0ea9b65612c28ea189430686c57c37df9b0b9551'"
     },
     "nvim-treesitter-textobjects": {
       "rev": "34c0fd669f59b4e4f3d5d0e35989007cce9d7a4c",
@@ -118,7 +119,7 @@
       "src": "https://github.com/lewis6991/satellite.nvim"
     },
     "snacks.nvim": {
-      "rev": "c3c86b1f7bd0b5da81f04d6a36b137ae50f2f44e",
+      "rev": "f0b53692ffae53647b2cfd2627e8d9254994fa04",
       "src": "https://github.com/folke/snacks.nvim"
     },
     "tokyonight.nvim": {

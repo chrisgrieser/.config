@@ -53,7 +53,7 @@ vim.g.neovide_opacity = 1
 vim.g.neovide_underline_stroke_scale = 2.5 -- fix underline thickness
 vim.g.neovide_fill_bottom_background = true
 -- vim.g.neovide_highlight_matching_pair = true -- PENDING https://github.com/neovide/neovide/issues/3458
-vim.g.neovide_system_scrollbar = true
+vim.g.neovide_system_scrollbar = false -- currently buggy with snacks sidebar
 
 -- behavior
 vim.g.neovide_remember_window_size = true
