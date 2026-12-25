@@ -46,7 +46,7 @@
     "BTTSavedMousePosition" : "{-827.37890625, 543.6171875}",
     "BSTDontShowSnapAreasWhileModMoving" : 0,
     "BTTDrawingAreaHeight" : 626,
-    "BTTNumberOfStarts" : 1710,
+    "BTTNumberOfStarts" : 1711,
     "BTTTouchBarHapticFeedback" : 0,
     "BTTStageManagerLeftSnappingAreaIncreasePercentage" : 0.125,
     "showKeyboardTab" : true,
@@ -96,8 +96,8 @@
     "BTTIMGURDefault" : true,
     "batteryWarning" : false,
     "BTTNotchBarNotchMenubarModeHideLeftFixed" : true,
-    "BTTNotchBarStandardWidgetModeHideLeftScrollable" : false,
     "BTTNotchBarShowOnStandardScreens" : true,
+    "BTTNotchBarStandardWidgetModeHideLeftScrollable" : false,
     "BTTDismissIfNothingToShow" : true,
     "BTTTouchBarMouseModeClickBlock" : true,
     "snapTopLeft" : true,
@@ -113,7 +113,6 @@
     "BSTMoveTreshold" : 2,
     "BTTLastScreenshotDateFormat" : "yyyy-MM-dd HH.mm.ss",
     "BTTStageManagerIncreaseEvenIfHiding" : true,
-    "BTTLastClamshellState" : false,
     "BTTTwoFingerTipTapMinSpread" : 0.029999999999999999,
     "showTouchBarTab" : true,
     "BTTNotchBarNotchWidgetModeHideLeftScrollable" : false,
@@ -166,7 +165,7 @@
     "BTTDrawingsRestoreMousePosition" : true,
     "singleFingerTapRight" : 0.060430882295276392,
     "singleFingerTapLeft" : 0.44758972434497818,
-    "BTTDidRegisterForUpdateStats" : "6.1239",
+    "BTTDidRegisterForUpdateStats" : "6.1253",
     "BTTHandleThumbsRestingOnTopEdgeAndCorners" : true,
     "BTTLastScreenshotOptions" : "-m;;-c;;-t;;png;;-u;;BTTAdditionallyCopyToClipboard;;/Users/chrisgrieser/Pictures/0_Screenshot_{datetime}.png;;/Users/chrisgrieser/Pictures/1_Screenshot_{datetime}.png;;",
     "BSTBrokenAPICheckEnabled" : false,
@@ -196,7 +195,7 @@
     },
     "BSTSnapAreaDefaultPictoDistanceFromBottom" : 0.10000000149011612
   },
-  "BTTPresetUUID" : "46E02CE7-7820-4889-8FBD-B4D5723D9BA0",
+  "BTTPresetUUID" : "11EECFFB-AA96-40EA-B6EF-0AE380D1CE7B",
   "BTTPresetContent" : [
     {
       "BTTAppBundleIdentifier" : "BT.G",
@@ -858,7 +857,7 @@
               "BTTOrder" : 3
             },
             {
-              "BTTLastUpdatedAt" : 1797851958.1817589,
+              "BTTLastUpdatedAt" : 1798189875.4290509,
               "BTTTriggerParentUUID" : "B12BDE66-475D-4BCC-BB97-C76B250ABB64",
               "BTTIsPureAction" : true,
               "BTTUUID" : "7E6FDE97-902D-4097-93D3-B5C9505A2A3E",
@@ -867,7 +866,7 @@
               "BTTAdditionalActionData" : {
                 "BTTMouseMoveAnchor" : 1004,
                 "BTTMouseMoveWithoutPressedModifierKeys" : false,
-                "BTTMouseMoveY" : -80,
+                "BTTMouseMoveY" : -77,
                 "BTTMouseMoveUnitY" : 2,
                 "BTTMouseMoveDuration" : 0.099042341113090515,
                 "BTTMouseMoveX" : 78.800003051757812,
