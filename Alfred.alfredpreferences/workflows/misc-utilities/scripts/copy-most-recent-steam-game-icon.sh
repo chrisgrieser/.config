@@ -6,13 +6,15 @@ game_dir="$HOME/Library/Mobile Documents/com~apple~CloudDocs/Apps/Games/"
 
 #-------------------------------------------------------------------------------
 
-icon=$(find "$steam_dir" -path "*.app/Contents/Resources/*.icns" -mmin -60 | head -n1)
-if [[ ! -f "$icon" ]] ; then
+most_recent_icon=$(find "$steam_dir" -name "*.icns" -exec stat -f '%m %N' {} + |
+	sort -rn | cut -d" " -f2- | head -n1)
+if [[ ! -f "$most_recent_icon" ]]; then
 	echo "No icon found."
 	exit 1
 fi
-game_shortcut=$(find "$game_dir" -maxdepth 1 -name "*.app" -mmin -60 | head -n1)
-if [[ ! -d "$game_shortcut" ]] ; then # `-d`, since `.app` are actually directories
+most_recent_game_shortcut=$(find "$game_dir" -name "*.app" -exec stat -f '%m %N' {} + |
+	sort -rn | cut -d" " -f2- | head -n1)
+if [[ ! -d "$most_recent_game_shortcut" ]]; then # `-d`, since `.app` are actually directories
 	echo "No game shortcut found."
 	exit 1
 fi
@@ -20,10 +22,10 @@ fi
 #-------------------------------------------------------------------------------
 
 # copy icon
-osascript -e "tell application \"Finder\" to set the clipboard to (POSIX file \"$icon\")"
+osascript -e "tell application \"Finder\" to set the clipboard to (POSIX file \"$most_recent_icon\")"
 
 # paste icon
-open -R "$game_shortcut" # reveal in Finder
+open -R "$most_recent_game_shortcut" # reveal in Finder
 sleep 0.1
 osascript -e '
 	tell application "System Events" 

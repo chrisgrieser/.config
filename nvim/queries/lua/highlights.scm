@@ -5,6 +5,11 @@
   (#any-of? @namespace.builtin "vim" "hs")
   (#set! priority 130))
 
+; M is used per convention for exports; U and u usually for utility modules
+((identifier) @namespace.builtin
+  (#any-of? @namespace.builtin "M" "U" "u")
+  (#set! priority 130))
+
 ;-------------------------------------------------------------------------------
 ; `break` and `return` statements with custom highlight, higher priority than
 ; LSP semantic tokens, which use 125 https://neovim.io/doc/user/treesitter.html#treesitter-highlight-priority

@@ -89,7 +89,7 @@ local function workLayout(setDisplay)
 		if ivory then wu.moveResize(ivory:mainWindow(), wu.toTheSide) end
 		if slack then wu.moveResize(slack:mainWindow(), wu.pseudoMax) end
 		if gmail then wu.moveResize(gmail:mainWindow(), wu.pseudoMax) end
-		U.openApps { "Stats", "AlfredExtraPane" }
+		U.openApps("Stats")
 	end)
 end
 
