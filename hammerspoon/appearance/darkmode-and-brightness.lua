@@ -101,8 +101,13 @@ M.caff = c.new(function(event)
 		M.wokeRecently = true
 		U.defer(5, function() M.wokeRecently = false end) -- prevent loop w/ error notification waking screen
 		print("🖥️ Brightened screen after waking up")
-		U.defer(0.5, M.autoSwitch) -- wait for display turning on
-		U.defer(1, M.autoSetBrightness) -- wait for auto-switch
+		U.defer(0.5, function() -- wait for display turning on
+			-- in case waking & connecting 2nd display happen at same time
+			if env.hasProjector() then return end
+
+			M.autoSwitch()
+			U.defer(0.5, M.autoSetBrightness) -- wait for auto-switch
+		end)
 	end
 end):start()
 
