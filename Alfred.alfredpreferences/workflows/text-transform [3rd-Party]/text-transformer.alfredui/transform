@@ -59,6 +59,10 @@ class Transformer {
     return this.text.toLowerCase()
   }
 
+  get capitalise() {
+    return $(this.text).localizedCapitalizedString.js
+  }
+
   get sort() {
     return this.runCommand("/usr/bin/sort")
   }
@@ -91,6 +95,10 @@ class Transformer {
     return this.tokenise().join('-')
   }
 
+  get trimWhitespace() {
+    return this.text.trim()
+  }
+
   get base64Encode() {
 	  return this.runCommand("/usr/bin/base64")
   }
@@ -113,6 +121,18 @@ class Transformer {
 
   get rot13Encode() {
     return this.runCommand("/usr/bin/tr", "A-Za-z", "N-ZA-Mn-za-m")
+  }
+
+  get countWords() {
+    return this.runCommand("/usr/bin/wc", "-w").trim()
+  }
+
+  get countLines() {
+    return this.runCommand("/usr/bin/wc", "-l").trim()
+  }
+
+  get countCharacters() {
+    return this.runCommand("/usr/bin/wc", "-m").trim()
   }
 
   get jsonBeautify() {

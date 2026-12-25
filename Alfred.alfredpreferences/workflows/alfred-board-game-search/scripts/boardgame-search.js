@@ -19,7 +19,7 @@ const fileExists = (/** @type {string} */ filePath) => Application("Finder").exi
 
 /** @param {string} str */
 function alfredMatcher(str) {
-	const clean = str.replace(/[-'"_#/.:;,()[\]]/g, " ");
+	const clean = str.replace(/[-'"_#/.:;,()[\]]/g, "");
 	return [clean, str].join(" ") + " ";
 }
 

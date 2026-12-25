@@ -56,6 +56,10 @@
         "function": "lowercase"
       },
       {
+        "title.text": "Capitalise",
+        "function": "capitalise"
+      },
+      {
         "title.text": "Sort Lines",
         "function": "sort"
       },
@@ -84,6 +88,10 @@
         "function": "kebabCase"
       },
       {
+        "title.text": "Trim Whitespace",
+        "function": "trimWhitespace"
+      },
+      {
         "title.text": "Base64 Encode",
         "function": "base64Encode"
       },
@@ -106,6 +114,18 @@
       {
         "title.text": "ROT13 Encode",
         "function": "rot13Encode"
+      },
+      {
+        "title.text": "Count Words",
+        "function": "countWords"
+      },
+      {
+        "title.text": "Count Lines",
+        "function": "countLines"
+      },
+      {
+        "title.text": "Count Characters",
+        "function": "countCharacters"
       },
       {
         "title.text": "JSON Beautify",

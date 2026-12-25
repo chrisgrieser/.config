@@ -73,6 +73,10 @@
       "rev": "e3e1696bf934af7ae9130daabcafa07d9176d195",
       "src": "https://github.com/chrisgrieser/nvim-rip-substitute"
     },
+    "nvim-rulebook": {
+      "rev": "4f9521e9096e803605f17351c700bfd7e1032838",
+      "src": "https://github.com/chrisgrieser/nvim-rulebook"
+    },
     "nvim-scissors": {
       "rev": "52de279bc53e849a413c675238abd3ed4a55cc64",
       "src": "https://github.com/chrisgrieser/nvim-scissors"
