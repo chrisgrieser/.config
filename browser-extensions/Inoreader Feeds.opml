@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<opml version="1.0">
+  <head>
+    <title>Feeds of grieser.chris from Inoreader [https://www.inoreader.com]</title>
+  </head>
+  <body>
+    <outline text="News" title="News">
+      <outline text="Chaos Computer Club" title="Chaos Computer Club" type="rss" xmlUrl="http://ccc.de/de/rss/updates.rdf" htmlUrl="http://www.ccc.de/"/>
+      <outline text="Daring Fireball (Articles)" title="Daring Fireball (Articles)" type="rss" xmlUrl="https://daringfireball.net/feeds/articles" htmlUrl="https://daringfireball.net/"/>
+      <outline text="Digitale Gesellschaft" title="Digitale Gesellschaft" type="rss" xmlUrl="https://digitalegesellschaft.de/feed/" htmlUrl="https://digitalegesellschaft.de/"/>
+      <outline text="Digitalpolitik.de" title="Digitalpolitik.de" type="rss" xmlUrl="https://www.digitalpolitik.de/rss/" htmlUrl="https://www.digitalpolitik.de/"/>
+      <outline text="netzpolitik.org" title="netzpolitik.org" type="rss" xmlUrl="https://netzpolitik.org/feed/" htmlUrl="https://netzpolitik.org/"/>
+      <outline text="Stratechery" title="Stratechery" type="rss" xmlUrl="https://stratechery.com/feed/" htmlUrl="https://stratechery.com/"/>
+      <outline text="TLDR" title="TLDR" type="rss" xmlUrl="https://tldr.tech/api/rss/tech" htmlUrl="https://www.tldrnewsletter.com/"/>
+    </outline>
+    <outline text="Tech" title="Tech">
+      <outline text="Alfred Blog" title="Alfred Blog" type="rss" xmlUrl="https://www.alfredapp.com/blog/feed.xml" htmlUrl="https://blog.alfredapp.com/"/>
+      <outline text="Alfred Gallery New Workflows" title="Alfred Gallery New Workflows" type="rss" xmlUrl="https://alfred.app/feeds/workflows/new.json" htmlUrl="https://alfred.app/"/>
+      <outline text="Alfred Workflows" title="Alfred Workflows" type="rss" xmlUrl="https://www.alfredforum.com/forum/3-share-your-workflows.xml/" htmlUrl="https://www.alfredforum.com/forum/3-share-your-workflows/"/>
+      <outline text="AppAddict" title="AppAddict" type="rss" xmlUrl="https://appaddict.app/feed.atom" htmlUrl="https://appaddict.app/"/>
+      <outline text="Installer (The Verge)" title="Installer (The Verge)" type="rss" xmlUrl="https://kill-the-newsletter.com/feeds/541wpujthlh2t6a5v91g.xml" htmlUrl="https://kill-the-newsletter.com/feeds/541wpujthlh2t6a5v91g.xml"/>
+      <outline text="Obsidian Blog" title="Obsidian Blog" type="rss" xmlUrl="https://obsidian.md/feed.xml" htmlUrl="https://obsidian.md/"/>
+      <outline text="One Useful Thing" title="One Useful Thing" type="rss" xmlUrl="https://www.oneusefulthing.org/feed" htmlUrl="https://www.oneusefulthing.org/"/>
+      <outline text="seangoedecke.com" title="seangoedecke.com" type="rss" xmlUrl="https://www.seangoedecke.com/rss.xml" htmlUrl="https://seangoedecke.com/"/>
+      <outline text="Sindre Sorhus — Apps" title="Sindre Sorhus — Apps" type="rss" xmlUrl="https://sindresorhus.com/rss-apps.xml" htmlUrl="https://sindresorhus.com/"/>
+      <outline text="The Pragmatic Engineer" title="The Pragmatic Engineer" type="rss" xmlUrl="https://blog.pragmaticengineer.com/rss/" htmlUrl="https://blog.pragmaticengineer.com/"/>
+      <outline text="The Valuable Dev" title="The Valuable Dev" type="rss" xmlUrl="https://thevaluable.dev/index.xml" htmlUrl="https://web-techno.net/"/>
+      <outline text="The Verge -  Editorials" title="The Verge -  Editorials" type="rss" xmlUrl="https://www.theverge.com/rss/editorial/index.xml" htmlUrl="https://www.theverge.com/label/editorial"/>
+      <outline text="The Verge - Apps" title="The Verge - Apps" type="rss" xmlUrl="https://www.theverge.com/rss/apps/index.xml" htmlUrl="https://www.theverge.com/apps"/>
+      <outline text="The Verge - Culture" title="The Verge - Culture" type="rss" xmlUrl="https://www.theverge.com/rss/culture/index.xml" htmlUrl="https://www.theverge.com/culture"/>
+      <outline text="ThoughtAsylum" title="ThoughtAsylum" type="rss" xmlUrl="https://www.thoughtasylum.com/atom.xml" htmlUrl="https://www.thoughtasylum.com/"/>
+    </outline>
+  </body>
+</opml>
