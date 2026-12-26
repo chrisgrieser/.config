@@ -4,15 +4,12 @@ const app = Application.currentApplication();
 app.includeStandardAdditions = true;
 //------------------------------------------------------------------------------
 
-/** @param {string} path */
-function readFile(path) {
-	const fm = $.NSFileManager.defaultManager;
-	const data = fm.contentsAtPath($(path).stringByStandardizingPath);
-	// biome-ignore format: -
-	const encoding = $.NSString.stringEncodingForDataEncodingOptionsConvertedStringUsedLossyConversion(data, $.NSDictionary.dictionary, null, null);
-	if (encoding === 0) throw new Error("Unable to detect string encoding");
-	const str = $.NSString.alloc.initWithDataEncoding(data, encoding);
-	return ObjC.unwrap(str);
+/** @param {string} str */
+function camelCaseMatch(str) {
+	const subwords = str.replace(/[-_./]/g, " ");
+	const fullword = str.replace(/[-_./]/g, "");
+	const camelCaseSeparated = str.replace(/([A-Z])/g, " $1");
+	return [subwords, camelCaseSeparated, fullword, str].join(" ") + " ";
 }
 
 //------------------------------------------------------------------------------
@@ -29,17 +26,28 @@ function run() {
 	/** @type {AlfredItem[]|{}} */
 	const alfredItems = headersInDocsFiles.split("\r").map((grepLine) => {
 		// example: UIWebView.html:href="#evalJSResult"
-		const [, filename, header] = grepLine.match(/(.*)\.html:href="(.*)"/) || [];
+		const [, filename, header] = grepLine.match(/(.*)\.html:href="#(.*)"/) || [];
 
-		const fileUrl = encodeURI(`file://${docPath}${filename}.html`);
+		// needs to use the web-URL instead of the file:// Url, since the later
+		// has problems with supporting jumping to #-headers
+		const url = `https://www.hammerspoon.org/2/latest/js/${filename}.html#${header}`;
+		const fileUrl = `file://${docPath}${filename}.html#${header}`;
+		const copyText = filename.startsWith("hs.") ? `${filename}.${header}()` : filename;
+
 		return {
 			title: header,
 			subtitle: filename,
-			arg: fileUrl,
-			quicklookurl: fileUrl,
+			arg: url,
+			match: camelCaseMatch(filename) + camelCaseMatch(header),
+			quicklookurl: fileUrl, // quicker loading
+			mods: {
+				cmd: { arg: copyText },
+			},
 			uid: filename,
 		};
 	});
 
+	// no need for caching results, since the const search is more than quick
+	// enough. This avoids outdated data in case of hammerspoon updates
 	return JSON.stringify({ items: alfredItems });
 }

@@ -187,7 +187,7 @@ function M.smartDuplicate()
 		line = line:gsub("^(%s*)if( .*:)$", "%1elif%2")
 	elseif ft == "markdown" then -- increment numbered list
 		line = line:gsub("^(%s*)(%d+)%. ", function(indent, num)
-			local increment = tonumber(num) + 1
+			local increment = assert(tonumber(num)) + 1
 			return indent .. increment .. ". "
 		end)
 	end

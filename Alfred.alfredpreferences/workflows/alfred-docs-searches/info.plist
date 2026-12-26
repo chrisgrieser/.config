@@ -2273,6 +2273,7 @@ the directory `./devdocs/icons/{keyword}.png`. PRs are welcome.
 - `man`: man pages (and their options) at [mankier](https://www.mankier.com/)
 - `tldr`: tl;dr pages
 - `rumdl`: rumdl rules
+- `hs2`: Hammerspoon 2 API docs
 
 ### Utilities
 - `color`: named CSS colors
@@ -2495,7 +2496,7 @@ Workflow created by [Chris Grieser](https://chris-grieser.de/).</string>
 			<key>colorindex</key>
 			<integer>7</integer>
 			<key>xpos</key>
-			<real>405</real>
+			<real>30</real>
 			<key>ypos</key>
 			<real>1630</real>
 		</dict>
@@ -43022,7 +43023,7 @@ Workflow created by [Chris Grieser](https://chris-grieser.de/).</string>
 		</dict>
 	</array>
 	<key>version</key>
-	<string>1.24.2</string>
+	<string>1.25.0</string>
 	<key>webaddress</key>
 	<string>https://chris-grieser.de/</string>
 </dict>
