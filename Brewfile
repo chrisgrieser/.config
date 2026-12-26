@@ -32,7 +32,8 @@ cask "appcleaner"
 cask "betterzip"
 cask "brave-browser"
 cask "espanso"
-cask "hammerspoon", postinstall: 'defaults write org.hammerspoon.Hammerspoon MJConfigFile "$HOME/.config/hammerspoon/init.lua"'
+cask "hammerspoon" # TEMP until fully migrated to version 2
+hammerspoon/tap/hammerspoon2
 cask "karabiner-elements"
 cask "microsoft-word"
 cask "neovide-app"
