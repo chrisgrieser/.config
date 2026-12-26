@@ -2,7 +2,6 @@ const M = {
 	hyper: ["cmd", "alt", "ctrl"], // mapped to Capslock via Karabiner elements
 	videoAndAudioApps: [
 		"Zoom",
-		"zoom.us", // alternate app name for some zoom versions
 		"IINA",
 		"FaceTime",
 		"Netflix",
@@ -12,7 +11,6 @@ const M = {
 		"Mediathek-Kino",
 	],
 
-	//---------------------------------------------------------------------------
 
 	isSystemStart: () => hs.fs.isFile("/tmp/hs-is-reloading"),
 
@@ -42,6 +40,7 @@ const M = {
 
 	quitApps: (appNames: string | string[]) => {
 		const names = Array.isArray(appNames) ? appNames : [appNames];
+		//---------------------------------------------------------------------------
 		names.forEach((name) => {
 			M.app(name)?.kill();
 		});

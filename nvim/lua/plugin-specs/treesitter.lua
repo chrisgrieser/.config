@@ -10,7 +10,11 @@ vim.api.nvim_create_autocmd("PackChanged", {
 })
 
 --------------------------------------------------------------------------------
+
+-- INFO if treesitter acts up, also try disabling `.scm` files that potentially
+-- cause issues
 vim.pack.add { "https://github.com/nvim-treesitter/nvim-treesitter" }
+
 --------------------------------------------------------------------------------
 
 local ensureInstalled = {
