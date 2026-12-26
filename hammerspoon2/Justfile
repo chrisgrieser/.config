@@ -7,11 +7,11 @@ reload:
     open -g "hammerspoon2://hs-reload" # reload hs config
     echo " Reloading Hammerspoon 2…"
 
-initialize_typescript:
+initialize-typescript:
     #!/usr/bin/env zsh
     npm init --yes
     npm install --save-dev typescript
 
 [macos]
-docs:
-    open "file:///Applications/Hammerspoon%202.app/Contents/Resources/js/html/index.html"
+migration-quick-reference:
+    open "https://www.hammerspoon.org/2/latest/js/migration-guide.html#quick-reference"

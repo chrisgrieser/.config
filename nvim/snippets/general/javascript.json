@@ -48,7 +48,15 @@
     ]
   },
   "ec (export const)": {
-    "body": "export const ${1:CONSTANT}",
+    "body": [
+      "export default {",
+      "\t$0",
+      "}"
+    ],
+    "prefix": "ed (export default {})"
+  },
+  "ec (export const)-1": {
+    "body": "export const $0 = \"$1\"",
     "prefix": "ec (export const)"
   },
   "ef (export function)": {
@@ -58,6 +66,14 @@
       "}"
     ],
     "prefix": "ef (export function)"
+  },
+  "export nothing": {
+    "body": [
+      "$0",
+      "//------------------------------------------------------------------------------",
+      "export {}"
+    ],
+    "prefix": "export nothing"
   },
   "filter ( => )": {
     "body": "filter((${1:item}) => ${1:item}$0)",

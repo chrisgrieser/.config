@@ -9,10 +9,10 @@ hs.urlevent.bind("hs-reload", (_eventName, _params) => {
 
 if (u.isSystemStart()) {
 	hs.fs.deletePath(reloadFile);
-	hs.notify.show("Hammerspoon 2", "✅ Reloaded");
+	u.notify("✅ Reloaded");
 	console.log("-------------------------- RELOAD ---------------------------");
 } else {
-	hs.notify.show("Hammerspoon 2", "🔨 Config loaded.");
+	u.notify("🔨 Config loaded.");
 }
 
 //------------------------------------------------------------------------------
