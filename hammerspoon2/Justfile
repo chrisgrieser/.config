@@ -3,6 +3,7 @@ set quiet
 [macos]
 reload:
     #!/usr/bin/env zsh
+    rm -rf ./compile
     npx tsc # re-compile typescript
     open -g "hammerspoon2://hs-reload" # reload hs config
     echo " Reloading Hammerspoon 2…"
