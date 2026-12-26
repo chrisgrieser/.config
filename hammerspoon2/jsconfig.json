@@ -8,21 +8,6 @@
 		"target": "ES2025",
 		"module": "commonjs",
 		"lib": ["ES2025"],
-
-		// SOURCE strictest tsconfig 2.0.0 https://github.com/tsconfig/bases/blob/main/bases/strictest.json
-		"strict": true,
-		"allowUnusedLabels": false,
-		"allowUnreachableCode": false,
-		"exactOptionalPropertyTypes": true,
-		"noFallthroughCasesInSwitch": true,
-		"noImplicitOverride": true,
-		"noImplicitReturns": true,
-		"noUnusedLocals": true,
-		"noUnusedParameters": true,
-
-		// disabled
-		"noUncheckedIndexedAccess": false, // *too* strict since it complains about every [0]
-		"noPropertyAccessFromIndexSignature": false // not useful https://stackoverflow.com/a/70748402/22114136
 	},
 
 	"$schema": "https://json.schemastore.org/jsconfig"

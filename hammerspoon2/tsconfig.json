@@ -1,9 +1,6 @@
 {
 	// DOCS https://www.hammerspoon.org/2/latest/js/typescript-guide.html
-	"include": [
-		"src/**/*.ts", // source
-		"Spoons/*/init.d.ts" // type declarations of spoons
-	],
+	"include": ["src/**/*.ts", "Spoons/*/init.d.ts"],
 
 	// typings
 	"files": ["/Applications/Hammerspoon 2.app/Contents/Resources/hammerspoon.d.ts"],
@@ -39,12 +36,9 @@
 		"allowSyntheticDefaultImports": true,
 		"resolveJsonModule": true,
 
-		// Source maps for debugging
-		"sourceMap": false,
-
-		// Skip lib check for faster compilation
-		"skipLibCheck": true,
-		"forceConsistentCasingInFileNames": true,
+		"sourceMap": false, // Source maps for debugging
+		"skipLibCheck": true, // faster compilation
+		"forceConsistentCasingInFileNames": true
 	},
 	"$schema": "https://json.schemastore.org/tsconfig"
 }

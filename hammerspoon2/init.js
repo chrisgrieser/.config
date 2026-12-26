@@ -11,4 +11,5 @@
 // - https://www.hammerspoon.org/2/main/js/migration-guide.html
 
 //------------------------------------------------------------------------------
+
 require("./compiled/config");

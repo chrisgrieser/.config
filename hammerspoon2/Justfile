@@ -4,7 +4,7 @@ set quiet
 reload:
     #!/usr/bin/env zsh
     npx tsc # re-compile typescript
-    # open -g "hammerspoon2://hs-reload" # reload hs config
+    open -g "hammerspoon2://hs-reload" # reload hs config
     echo " Reloading Hammerspoon 2…"
 
 initialize_typescript:
