@@ -13,3 +13,8 @@
 //------------------------------------------------------------------------------
 
 require("./compiled/config");
+
+hs.urlevent.bind("hs-reload", (_eventName, _params) => {
+	console.log("---------------------- RELOAD --------------------------------");
+	hs.reload();
+});
