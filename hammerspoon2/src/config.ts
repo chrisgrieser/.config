@@ -1,6 +1,8 @@
 // Show an alert when Hammerspoon loads
 hs.ui.alert("Hammerspoon loaded!")
 
+hs.notify.show("Hammerspoon 2", "Config loaded successfully.");
+
 // Bind a hotkey with type checking
 hs.hotkey.bind(["cmd", "alt"], "r", () => {
     console.log("Reloading config...")

@@ -1,11 +1,13 @@
 {
 	// DOCS https://www.hammerspoon.org/2/latest/js/typescript-guide.html
-	// Include your TypeScript config files (and the hammerspoon.d.ts symlinked
-	// next to them), and the type declarations of any installed Spoons that ship
-	// them
-	"include": ["*.ts", "src/**/*.ts", "Spoons/*/init.d.ts"],
+	"include": [
+		"src/**/*.ts", // source
+		"Spoons/*/init.d.ts" // type declarations of spoons
+	],
 
-	// Exclude output and dependencies
+	// typings
+	"files": ["/Applications/Hammerspoon 2.app/Contents/Resources/hammerspoon.d.ts"],
+
 	"exclude": ["node_modules", "compiled"],
 	//---------------------------------------------------------------------------
 	"compilerOptions": {
@@ -14,10 +16,8 @@
 		"module": "commonjs",
 		"lib": ["ES2025"],
 
-		// Output directory for compiled JavaScript
+		"rootDir": "./src", // input dir
 		"outDir": "./compiled",
-
-		//------------------------------------------------------------------------
 
 		// Strict type checking
 		"strict": true,
@@ -27,7 +27,6 @@
 		"strictBindCallApply": true,
 		"strictPropertyInitialization": true,
 		"noImplicitThis": true,
-		"alwaysStrict": true,
 
 		// Additional checks
 		"noUnusedLocals": true,
@@ -41,13 +40,11 @@
 		"resolveJsonModule": true,
 
 		// Source maps for debugging
-		"sourceMap": true,
+		"sourceMap": false,
 
 		// Skip lib check for faster compilation
 		"skipLibCheck": true,
 		"forceConsistentCasingInFileNames": true,
-
-		// Include Hammerspoon type definitions
-		"types": []
-	}
+	},
+	"$schema": "https://json.schemastore.org/tsconfig"
 }

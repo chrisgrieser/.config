@@ -171,13 +171,6 @@ function gu { # GitHub URL: open & copy url
 	open "$git_url"
 }
 
-function sync_fork {
-	gh repo sync
-	default_branch=$(git symbolic-ref --quiet --short refs/remotes/origin/HEAD | cut -d/ -f2)
-	git rebase "$default_branch"
-	git push
-}
-
 function clone {
 	# WARN depth=1 is dangerous, as amending such a commit does result in a
 	# new commit without parent, effectively destroying git history (!!)

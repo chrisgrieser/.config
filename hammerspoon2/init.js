@@ -10,11 +10,5 @@
 // - https://www.hammerspoon.org/2/main/js/getting-started.html
 // - https://www.hammerspoon.org/2/main/js/migration-guide.html
 
-hs.notify.show("Hammerspoon 2", "Config loaded successfully.")
-
-// Example: bind cmd+alt+h to show a notification.
-// Uncomment the lines below and reload your config to try it out.
-//
-// const helloHotkey = hs.hotkey.bind(["cmd", "alt"], "h", () => {
-//   hs.notify.show("Hammerspoon 2", "Hello from your config!")
-// })
+//------------------------------------------------------------------------------
+require("./compiled/config");

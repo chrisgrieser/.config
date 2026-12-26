@@ -1,10 +1,13 @@
 set quiet
 
-initialize_typescript:
-    npm init -y
-    npm install --save-dev typescript
-
 [macos]
 reload:
-    open -g "hammerspoon2://hs-reload"
+    #!/usr/bin/env zsh
+    npx tsc # re-compile typescript
+    # open -g "hammerspoon2://hs-reload" # reload hs config
     echo " Reloading Hammerspoon 2…"
+
+initialize_typescript:
+    #!/usr/bin/env zsh
+    npm init --yes
+    npm install --save-dev typescript

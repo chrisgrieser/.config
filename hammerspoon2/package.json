@@ -12,5 +12,6 @@
   "type": "commonjs",
   "devDependencies": {
     "typescript": "^7.1.2"
-  }
+  },
+  "keywords": []
 }
