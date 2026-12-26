@@ -15,20 +15,28 @@ const M = {
 	//---------------------------------------------------------------------------
 
 	isSystemStart: () => hs.fs.isFile("/tmp/hs-is-reloading"),
-	notify: (msg: string) => {
+
+	notifyAndLog: (msg: string) => {
 		hs.notify.show("Hammerspoon 2", msg);
 		console.log("💬 " + msg);
 	},
+
 	userIdleFor: (mins: number): boolean => (hs.hostinfo.idleTime() || 0) / 60 > mins,
 
-	/** checks first for bundle ID, then for name */
+	defer: (delaySecs: number | number[], callback: () => void) => {
+		const delays = Array.isArray(delaySecs) ? delaySecs : [delaySecs];
+		delays.forEach((delay) => {
+			hs.timer.doAfter(delay, callback);
+		});
+	},
+
 	app: (idOrName: string) =>
 		hs.application.matchingBundleID(idOrName) || hs.application.matchingName(idOrName),
 
-	openApps: (appNames: string | string[]) => {
-		const names = Array.isArray(appNames) ? appNames : [appNames];
-		names.forEach((name) => {
-			hs.application.launchOrFocus(name);
+	openApps: (bundleIds: string | string[]) => {
+		const ids = Array.isArray(bundleIds) ? bundleIds : [bundleIds];
+		ids.forEach((id) => {
+			hs.application.launchOrFocus(id);
 		});
 	},
 
@@ -37,6 +45,69 @@ const M = {
 		names.forEach((name) => {
 			M.app(name)?.kill();
 		});
+	},
+
+	quitVideoApps: () => {
+		// prevent the automatic quitting of audio-apps from triggering a music start
+		// const appWatcherForMusic = require("apps.music").aw_music
+		// appWatcherForMusic:stop()
+
+		M.quitApps(M.videoAndAudioApps);
+
+		// M.defer(1, function() appWatcherForMusic:start() end)
+	},
+
+	closeAllFinderWins: () => {
+		M.app("Finder")?.allWindows.forEach((win) => {
+			win.close();
+		});
+		// require("win-management.auto-tile").resetWinCount("Finder");
+	},
+
+	sound: (name: string) => {
+		const sound = hs.sound.named(name);
+		if (!sound) {
+			console.error(`Failed to play system sound "${name}".`);
+			return;
+		}
+		sound.play();
+	},
+
+	closeBrowserTabsWith: (urlPart: "all" | string, except?: string[]) => {
+		const browser = "Brave Browser";
+		if (!M.app(browser)) return;
+
+		except = except || [];
+		if (urlPart === "all") urlPart = ".";
+
+		const script = `
+			tell application "${browser}"
+				repeat with win in (every window)
+					set tabsToClose to {}
+
+					repeat with theTab in every tab in win
+						set tabURL to URL of theTab
+						if tabURL contains "${urlPart}" then
+							set shouldClose to true
+
+							repeat with exclusion in {${except.map((s) => `"${s}"`).join(", ") || '"__NEVER__"'}}
+								if tabURL contains exclusion then
+									set shouldClose to false
+								end if
+							end repeat
+
+							if shouldClose then set end of tabsToClose to theTab
+						end if
+					end repeat
+
+					repeat with theTab in tabsToClose
+						close theTab
+					end repeat
+				end repeat
+			end tell
+		`;
+
+		hs.osascript.applescript(script);
 	},
 };
 

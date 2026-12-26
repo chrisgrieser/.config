@@ -11,10 +11,10 @@ hs.urlevent.bind("hs-reload", (_eventName, _params) => {
 });
 if (utils_1.default.isSystemStart()) {
     hs.fs.deletePath(reloadFile);
-    utils_1.default.notify("✅ Reloaded");
-    console.log("-------------------------- RELOAD ---------------------------");
+    utils_1.default.notifyAndLog("✅ Reloaded");
+    console.error("-------------------------- RELOAD ---------------------------");
 }
 else {
-    utils_1.default.notify("🔨 Config loaded.");
+    utils_1.default.notifyAndLog("🔨 Config loaded.");
 }
 //------------------------------------------------------------------------------
