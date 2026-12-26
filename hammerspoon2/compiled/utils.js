@@ -4,7 +4,6 @@ const M = {
     hyper: ["cmd", "alt", "ctrl"], // mapped to Capslock via Karabiner elements
     videoAndAudioApps: [
         "Zoom",
-        "zoom.us", // alternate app name for some zoom versions
         "IINA",
         "FaceTime",
         "Netflix",
@@ -13,7 +12,6 @@ const M = {
         "Prime Video",
         "Mediathek-Kino",
     ],
-    //---------------------------------------------------------------------------
     isSystemStart: () => hs.fs.isFile("/tmp/hs-is-reloading"),
     notifyAndLog: (msg) => {
         hs.notify.show("Hammerspoon 2", msg);
@@ -35,15 +33,37 @@ const M = {
     },
     quitApps: (appNames) => {
         const names = Array.isArray(appNames) ? appNames : [appNames];
+        //---------------------------------------------------------------------------
         names.forEach((name) => {
             M.app(name)?.kill();
         });
     },
+    quitVideoApps: () => {
+        // prevent the automatic quitting of audio-apps from triggering a music start
+        // const appWatcherForMusic = require("apps.music").aw_music
+        // appWatcherForMusic:stop()
+        M.quitApps(M.videoAndAudioApps);
+        // M.defer(1, function() appWatcherForMusic:start() end)
+    },
+    closeAllFinderWins: () => {
+        M.app("Finder")?.allWindows.forEach((win) => {
+            win.close();
+        });
+        // require("win-management.auto-tile").resetWinCount("Finder");
+    },
+    sound: (name) => {
+        const sound = hs.sound.named(name);
+        if (!sound) {
+            console.error(`Failed to play system sound "${name}".`);
+            return;
+        }
+        sound.play();
+    },
     closeBrowserTabsWith: (urlPart, except) => {
-        except = except || [];
         const browser = "Brave Browser";
         if (!M.app(browser))
             return;
+        except = except || [];
         if (urlPart === "all")
             urlPart = ".";
         const script = `
@@ -73,27 +93,6 @@ const M = {
 			end tell
 		`;
         hs.osascript.applescript(script);
-    },
-    quitVideoApps: () => {
-        // prevent the automatic quitting of audio-apps from triggering a music start
-        // const appWatcherForMusic = require("apps.music").aw_music
-        // appWatcherForMusic:stop()
-        M.quitApps(M.videoAndAudioApps);
-        // M.defer(1, function() appWatcherForMusic:start() end)
-    },
-    closeAllFinderWins: () => {
-        M.app("Finder")?.allWindows.forEach((win) => {
-            win.close();
-        });
-        // require("win-management.auto-tile").resetWinCount("Finder");
-    },
-    sound: (name) => {
-        const sound = hs.sound.named(name);
-        if (!sound) {
-            console.warn(`Failed to play system sound "${name}".`);
-            return;
-        }
-        sound.play();
     },
 };
 //------------------------------------------------------------------------------
