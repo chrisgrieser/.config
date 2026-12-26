@@ -698,7 +698,7 @@
                                     }
                                 ],
                                 "to": [
-                                    { "shell_command": "open -a 'Hammerspoon'" },
+                                    { "shell_command": "open -a 'Hammerspoon 2'" },
                                     {
                                         "set_variable": {
                                             "name": "LEADER_ACTIVE",
@@ -2313,7 +2313,7 @@
                             },
                             {
                                 "type": "basic",
-                                "from": { "key_code": "tab" },
+                                "from": { "key_code": "delete_or_backspace" },
                                 "to_if_alone": [
                                     { "shell_command": "osascript -e '\n  tell application \"System Events\" to tell process \"Finder\"\n    click menu item \"Cycle Through Windows\" of menu \"Window\" of menu bar 1\n  end tell'\n" },
                                     {

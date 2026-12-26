@@ -302,9 +302,9 @@ rules:
                   end repeat
                 end tell'
         conditions: [*finder-app, *not-insert-mode, *not-find-mode, *no-menu-open]
-      # <Tab> = next window (:bnext)
+      # <BS> = next window (:bnext)
       - type: basic
-        from: { key_code: tab }
+        from: { key_code: delete_or_backspace }
         to_if_alone:
           - shell_command: |
               osascript -e '

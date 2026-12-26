@@ -30,6 +30,9 @@ function -() { builtin cd - || return; } # `-` to trigger `cd -` (workaround sin
 # files with `recent-dirs-prune` does not work for me.
 # The directory stack is saved by `zsh-autocomplete`, see also https://github.com/marlonrichert/zsh-autocomplete/issues/837
 
+setopt AUTO_PUSHD # push to directory stack on `cd`, needed fors `dirs`
+export DIRSTACKSIZE=10
+
 function gr {
 	local goto=${1:-"$OLDPWD"}
 	cd "$goto" || return 1

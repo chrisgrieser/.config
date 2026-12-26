@@ -33,7 +33,7 @@ cask "betterzip"
 cask "brave-browser"
 cask "espanso"
 cask "hammerspoon" # TEMP until fully migrated to version 2
-hammerspoon/tap/hammerspoon2
+cask "hammerspoon/tap/hammerspoon2"
 cask "karabiner-elements"
 cask "microsoft-word"
 cask "neovide-app"

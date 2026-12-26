@@ -1,0 +1,16 @@
+{
+  "name": "hammerspoon2-config",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Third-party JS libraries for Hammerspoon 2.\nRun `npm run bundle` after adding packages with `npm install <package>`.",
+  "scripts": {
+    "bundle": "node bundle.js"
+  },
+  "main": "bundle.js",
+  "author": "Chris Grieser",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "typescript": "^7.1.2"
+  }
+}

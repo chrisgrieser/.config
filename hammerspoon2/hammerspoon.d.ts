@@ -1,0 +1,1 @@
+/Applications/Hammerspoon 2.app/Contents/Resources/hammerspoon.d.ts
