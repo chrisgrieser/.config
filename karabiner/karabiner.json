@@ -687,7 +687,7 @@
                                 ]
                             },
                             {
-                                "description": "[h]ammerspoon console",
+                                "description": "[h]ammerspoon 2 console",
                                 "type": "basic",
                                 "from": { "key_code": "h" },
                                 "conditions": [
@@ -699,6 +699,36 @@
                                 ],
                                 "to": [
                                     { "shell_command": "open -a 'Hammerspoon 2'" },
+                                    {
+                                        "set_variable": {
+                                            "name": "LEADER_ACTIVE",
+                                            "value": false
+                                        }
+                                    },
+                                    {
+                                        "set_notification_message": {
+                                            "id": "leader-notice",
+                                            "text": ""
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "description": "[H]ammerspoon console",
+                                "type": "basic",
+                                "from": {
+                                    "key_code": "h",
+                                    "modifiers": { "mandatory": ["shift"] }
+                                },
+                                "conditions": [
+                                    {
+                                        "type": "variable_if",
+                                        "name": "LEADER_ACTIVE",
+                                        "value": true
+                                    }
+                                ],
+                                "to": [
+                                    { "shell_command": "open -a 'Hammerspoon'" },
                                     {
                                         "set_variable": {
                                             "name": "LEADER_ACTIVE",
