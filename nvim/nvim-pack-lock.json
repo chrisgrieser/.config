@@ -62,7 +62,7 @@
       "src": "https://github.com/chrisgrieser/nvim-lsp-endhints"
     },
     "nvim-lspconfig": {
-      "rev": "f8af3741eff36b4034edcf7f624e461ce3e0d055",
+      "rev": "d74c816c4917a3b752adb68b24f82c3900088705",
       "src": "https://github.com/neovim/nvim-lspconfig"
     },
     "nvim-origami": {
@@ -106,7 +106,7 @@
       "src": "https://github.com/chrisgrieser/nvim-various-textobjs"
     },
     "refactoring.nvim": {
-      "rev": "6eb1eaf0401a3c51a906a78f546aac4a41378b4c",
+      "rev": "2b0ad21e40f8daa2b52b4c71f327e345b63906c9",
       "src": "https://github.com/theprimeagen/refactoring.nvim"
     },
     "render-markdown.nvim": {
