@@ -62,7 +62,7 @@ local function workLayout(setDisplay)
 
 	-- exit potential fullscreen
 	local curWin = hs.window.frontmostWindow()
-	if curWin:isFullScreen() then curWin:setFullScreen(false) end
+	if curWin and curWin:isFullScreen() then curWin:setFullScreen(false) end
 
 	-- screen
 	connectProjector(false)
