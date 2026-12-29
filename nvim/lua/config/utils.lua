@@ -13,9 +13,9 @@ _G.Keymap = function(map)
 	opts.ft, opts.mode, opts[1], opts[2] = nil, nil, nil, nil
 
 	local caller = debug.getinfo(2, "Sl") -- S: source, l: currentline
-	local source = vim.fs.basename(caller.source) .. ":" .. caller.currentline
+	local source = caller and (vim.fs.basename(caller.source) .. ":" .. caller.currentline) or "???"
 
-	if map[3] then
+	if map[3] then -- GUARD against wrong structure
 		vim.defer_fn(function()
 			local msg = ("%s  **%s**"):format(lhs, source)
 			vim.notify(msg, vim.log.levels.WARN, { title = "Keymap with 3 args", timeout = false })
@@ -32,11 +32,12 @@ _G.Keymap = function(map)
 		if opts.unique == nil and opts.buf == nil then opts.unique = true end
 
 		-- violating `unique=true` throws error; using `pcall` to still load remaining maps
-		local success, _ = pcall(vim.keymap.set, mode, lhs, rhs, opts)
+		local success, errmsg = pcall(vim.keymap.set, mode, lhs, rhs, opts)
 		if not success then
 			local modes = type(mode) == "table" and table.concat(mode, ", ") or mode
 			local msg = ("`(%s)`  %s  **%s**"):format(modes, lhs, source)
 			vim.defer_fn(function() -- defer for notification plugin
+				vim.notify(errmsg, vim.log.levels.WARN, { title = "Keymap", timeout = false })
 				vim.notify(msg, vim.log.levels.WARN, { title = "Duplicate keymap", timeout = false })
 			end, 1000)
 		end
