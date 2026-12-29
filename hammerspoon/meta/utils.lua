@@ -274,6 +274,7 @@ function U.closeBrowserTabsWith(urlPart, except1, except2, except3)
 			end repeat
 		end tell
 	]]):format(browser, urlPart, except1, except2, except3)
+	hs.pasteboard.setContents(script)
 	hs.osascript.applescript(script)
 
 	require("win-management.auto-tile").resetWinCount(browser)
