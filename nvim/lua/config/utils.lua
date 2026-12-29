@@ -33,14 +33,15 @@ _G.Keymap = function(map)
 
 		-- violating `unique=true` throws error; using `pcall` to still load remaining maps
 		local success, errmsg = pcall(vim.keymap.set, mode, lhs, rhs, opts)
-		if not success then
-			local modes = type(mode) == "table" and table.concat(mode, ", ") or mode
-			local msg = ("`(%s)`  %s  **%s**"):format(modes, lhs, source)
-			vim.defer_fn(function() -- defer for notification plugin
-				vim.notify(errmsg, vim.log.levels.WARN, { title = "Keymap", timeout = false })
-				vim.notify(msg, vim.log.levels.WARN, { title = "Duplicate keymap", timeout = false })
-			end, 1000)
-		end
+		if success then return end
+
+		local modes = type(mode) == "table" and table.concat(mode, ", ") or mode
+		local msg = errmsg:find("E227: Mapping already exists")
+				and ("Duplicate for: `(%s)`  %s  **%s**"):format(modes, lhs, source)
+			or errmsg
+		vim.defer_fn(function() -- defer for notification plugin
+			vim.notify(msg, vim.log.levels.WARN, { title = "Keymap", timeout = false })
+		end, 1000)
 	else
 		-- FILETYPE keymap
 		vim.api.nvim_create_autocmd("FileType", {

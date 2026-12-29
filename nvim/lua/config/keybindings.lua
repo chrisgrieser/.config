@@ -403,7 +403,7 @@ Keymap { "<Left>", [["zdh"zph]], desc = "⬅ Move char left" }
 Keymap { "<Down>", [[:move '>+1<CR>gv=gv]], mode = "x", desc = "󰜮 Move selection down", silent = true }
 Keymap { "<Up>", [[:move '<-2<CR>gv=gv]], mode = "x", desc = "󰜷 Move selection up", silent = true }
 Keymap { "<Right>", [["zx"zpgvlolo]], mode = "x", desc = "➡️ Move selection right" }
-Keymap { "<left>", [["zxhh"zpgvhoho]], mode = "x", desc = "⬅ Move selection left" }
+Keymap { "<Left>", [["zxhh"zpgvhoho]], mode = "x", desc = "⬅ Move selection left" }
 
 ---LSP--------------------------------------------------------------------------
 Keymap { "<leader>ca", vim.lsp.buf.code_action, mode = { "n", "x" }, desc = "󱐋 Code action" }

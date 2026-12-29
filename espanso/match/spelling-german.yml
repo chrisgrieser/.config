@@ -42,3 +42,4 @@ matches:
   - { trigger: udn, replace: und, word: true }
   - { trigger: weider, replace: wieder }
   - { trigger: iwr, replace: wir, propagate_case: true, word: true }
+  - { trigger: irh, replace: ihr, propagate_case: true, word: true }
