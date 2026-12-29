@@ -75,7 +75,7 @@ local function workLayout(setDisplay)
 
 	-- close things
 	U.closeAllFinderWins()
-	U.closeBrowserTabsWith("all", "mail.google.com") -- exception to not close Gmail PWA
+	U.defer({ 0, 5 }, function() U.closeBrowserTabsWith("all", "mail.google.com") end)
 	U.quitVideoApps()
 
 	-- open things
