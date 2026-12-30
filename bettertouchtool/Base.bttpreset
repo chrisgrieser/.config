@@ -46,7 +46,7 @@
     "BTTSavedMousePosition" : "{-827.37890625, 543.6171875}",
     "BSTDontShowSnapAreasWhileModMoving" : 0,
     "BTTDrawingAreaHeight" : 626,
-    "BTTNumberOfStarts" : 1711,
+    "BTTNumberOfStarts" : 1713,
     "BTTTouchBarHapticFeedback" : 0,
     "BTTStageManagerLeftSnappingAreaIncreasePercentage" : 0.125,
     "showKeyboardTab" : true,
@@ -195,7 +195,7 @@
     },
     "BSTSnapAreaDefaultPictoDistanceFromBottom" : 0.10000000149011612
   },
-  "BTTPresetUUID" : "11EECFFB-AA96-40EA-B6EF-0AE380D1CE7B",
+  "BTTPresetUUID" : "889FA7D3-4484-4089-8672-DEDAF39A8D7C",
   "BTTPresetContent" : [
     {
       "BTTAppBundleIdentifier" : "BT.G",
@@ -857,7 +857,7 @@
               "BTTOrder" : 3
             },
             {
-              "BTTLastUpdatedAt" : 1798189875.4290509,
+              "BTTLastUpdatedAt" : 1798631103.1705019,
               "BTTTriggerParentUUID" : "B12BDE66-475D-4BCC-BB97-C76B250ABB64",
               "BTTIsPureAction" : true,
               "BTTUUID" : "7E6FDE97-902D-4097-93D3-B5C9505A2A3E",
@@ -866,7 +866,7 @@
               "BTTAdditionalActionData" : {
                 "BTTMouseMoveAnchor" : 1004,
                 "BTTMouseMoveWithoutPressedModifierKeys" : false,
-                "BTTMouseMoveY" : -77,
+                "BTTMouseMoveY" : -70,
                 "BTTMouseMoveUnitY" : 2,
                 "BTTMouseMoveDuration" : 0.099042341113090515,
                 "BTTMouseMoveX" : 78.800003051757812,
