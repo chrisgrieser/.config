@@ -4,7 +4,7 @@
 if [[ -z "$1" ]]; then
 	# last screenshot
 	screenshot_filename=$(ls -t "$screenshot_folder" | head -n1) # shuck: ignore=C006 # Alfred variable
-	if [[ -z "$screenshot_file" ]]; then
+	if [[ -z "$screenshot_filename" ]]; then
 		echo "⚠️ No screenshots found."
 		return 1
 	fi
