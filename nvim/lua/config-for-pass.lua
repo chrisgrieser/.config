@@ -13,6 +13,12 @@ vim.keymap.set("n", "S", "v$hP", { desc = "Substitute to EoL" })
 vim.keymap.set("n", "<Space>", '"_ciw')
 vim.keymap.set("n", "<S-Space>", '"_daw')
 
+vim.keymap.set("n", "<Right>", [["zx"zp]], { desc = "➡️ Move char right" })
+vim.keymap.set("n", "<Left>", [["zdh"zph]], { desc = "⬅ Move char left" })
+
+vim.keymap.set("n", "=", "[<Space>", { desc = " Blank above", remap = true }) -- remap, since nvim default
+vim.keymap.set("n", "_", "]<Space>", { desc = " Blank below", remap = true })
+
 --------------------------------------------------------------------------------
 
 vim.opt.clipboard = "unnamedplus"
