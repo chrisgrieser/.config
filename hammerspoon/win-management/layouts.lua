@@ -2,7 +2,6 @@ local M = {} -- persist from garbage collector
 
 local display = require("appearance.darkmode-and-brightness")
 local env = require("meta.environment")
-local music = require("apps.music")
 local wu = require("win-management.window-utils")
 
 ---HELPERS----------------------------------------------------------------------
@@ -22,8 +21,8 @@ end
 
 ---LAYOUTS---------------------------------------------------------------------
 
----@param setDisplay? "dark"
-local function workLayout(setDisplay)
+---@param shouldDarkenDisplay? boolean
+local function workLayout(shouldDarkenDisplay)
 	if M.isLayouting then return end
 	M.isLayouting = true
 	U.defer(1, function() M.isLayouting = false end)
@@ -37,7 +36,7 @@ local function workLayout(setDisplay)
 
 	-- screen
 	display.autoSwitch()
-	if setDisplay == "dark" then
+	if shouldDarkenDisplay then
 		display.darkenImacDisplay()
 	else
 		U.defer(1, function() display.autoSetBrightness() end) -- await auto-switch
@@ -71,7 +70,6 @@ local function movieLayout()
 
 	print("🔲 Layout: movie")
 	dockSwitcher("movie")
-	music.music_trigger("stop-music-and-lights-off", "no-notification")
 
 	-- turn off showing hidden files
 	hs.execute("defaults write com.apple.finder AppleShowAllFiles -bool false && killall Finder")
@@ -133,26 +131,33 @@ end
 
 ---WHEN TO SET LAYOUT-----------------------------------------------------------
 
--- 1. Hotkeys
-hs.hotkey.bind({}, "home", workLayout)
-hs.hotkey.bind({}, "end", movieLayout)
-
--- 2. URI (for Touchpad via BetterTouchTool)
+-- 1. URI (for Touchpad via BetterTouchTool)
 hs.urlevent.bind("movie-layout", movieLayout)
 
--- 3. Systemstart
+-- 2. Systemstart 
 if U.isSystemStart() then workLayout() end
 
--- 4. Display Count Change
-local prevScreenCount
-M.displayCountWatcher = hs.screen.watcher
-	.new(function()
-		local currentScreenCount = #hs.screen.allScreens()
-		if prevScreenCount == currentScreenCount then return end -- Dock changes also trigger the screenwatcher
-		prevScreenCount = currentScreenCount
-		autoSetLayout("display-count-change")
-	end)
-	:start()
+-- 3. Display count change: auto-set layout
+local screenWatcher = hs.screen.watcher.new
+M.displayCountWatcher = screenWatcher(function()
+	-- guard count Dock changes also trigger this screenwatcher
+	local currentScreenCount = #hs.screen.allScreens()
+	if M.prevScreenCount == currentScreenCount then return end
+	M.prevScreenCount = currentScreenCount
+
+	if env.hasProjector() then
+		movieLayout()
+	else
+		-- when turning projector off at night, then the display should be dark so
+		-- not to get up to just turn down brightness
+		local shouldDarkenDisplay = U.betweenTime(22, 6)
+		workLayout(shouldDarkenDisplay)
+	end
+end):start()
+
+-- 4. Hotkeys (DEPRECATION check if still needed later)
+hs.hotkey.bind({}, "home", workLayout)
+hs.hotkey.bind({}, "end", movieLayout)
 
 --------------------------------------------------------------------------------
 return M

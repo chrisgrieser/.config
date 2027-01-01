@@ -11,6 +11,7 @@ local spellfixes = {
 	cant = "can't",
 	choer = "chore",
 	chroe = "chore",
+	coutn = "count",
 	cleint = "client",
 	cleitn = "client",
 	curosr = "cursor",

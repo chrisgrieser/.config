@@ -33,8 +33,8 @@ M.timer_reminderEmojis = timerEverySecs(3600, function()
 end):start()
 
 ---UPTIME CHECK-----------------------------------------------------------------
-local maxUptimeDays = 30 -- CONFIG
 M.timer_uptime = timerAt("01:30", "01d", function()
+	local maxUptimeDays = 30 -- CONFIG
 	local stdout = hs.execute("uptime") or ""
 	local uptimeDays = tonumber(stdout:match("up (%d+) days,") or 0)
 	if uptimeDays > maxUptimeDays then
@@ -76,7 +76,12 @@ M.sleepTimer = doEvery(config.checkIntervalMins * 60, function()
 		U.notifyOnPhone("💤 Sleep timer", "triggered at " .. os.date("%H:%M"))
 
 		U.closeBrowserTabsWith("all")
-		U.closeVideoApps()
+
+		-- prevent the automatic quitting of audio-apps from triggering a music start
+		local musicWatcher = require("apps.music").aw_music
+		musicWatcher:stop()
+		U.quitApps(U.videoAndAudioApps)
+		U.defer(1, function() musicWatcher:start() end)
 	end)
 end):start()
 --------------------------------------------------------------------------------

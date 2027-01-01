@@ -4,7 +4,7 @@ local env = require("meta.environment")
 local aw = hs.application.watcher
 --------------------------------------------------------------------------------
 
----@param action "music-pause"|"music-play"|"stop-music-and-lights-off"
+---@param action "music-pause"|"music-play"
 ---@param noNotification? "no-notification"
 M.music_trigger = function(action, noNotification)
 	local alexaTrigger = os.getenv("HOME")

@@ -1,4 +1,5 @@
 --- META-------------------------------------------------------------------------
+
 -- save before quitting (non-unique, since also set by Neovide)
 Keymap { "<D-q>", vim.cmd.wqall, desc = " Save & quit", unique = false }
 
@@ -34,6 +35,7 @@ Keymap {
 Keymap { "<leader>pD", function() vim.ui.open(vim.fn.stdpath("log")) end, desc = "󰝰 Log dir" }
 
 ---NAVIGATION-------------------------------------------------------------------
+
 -- make mappings work on wrapped lines as well
 Keymap { "j", "gj", mode = { "n", "x" } }
 Keymap { "k", "gk", mode = { "n", "x" } }

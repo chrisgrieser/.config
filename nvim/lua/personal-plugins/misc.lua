@@ -139,7 +139,7 @@ function M.startOrStopRecording(toggleKey, reg)
 
 	local prevMacro = vim.fn.getreg(reg)
 	vim.cmd.normal { "q", bang = true }
-	local macro = vim.fn.getreg(reg):sub(1, -(#toggleKey + 1)) -- since the key itself is also recorded
+	local macro = (vim.fn.getreg(reg) --[[@as string]]):sub(1, -(#toggleKey + 1)) -- since the key itself is also recorded
 	if macro ~= "" then
 		vim.fn.setreg(reg, macro)
 		local msg = vim.fn.keytrans(macro)
@@ -205,7 +205,7 @@ end
 function M.openWorkflowInAlfredPrefs()
 	local workflowUid =
 		vim.api.nvim_buf_get_name(0):match("Alfred%.alfredpreferences/workflows/(.-)/")
-	assert(workflowUid, "Not in an Alfred directory.")
+	if not workflowUid then return vim.notify("Not in an Alfred directory.", vim.log.levels.WARN) end
 
 	-- https://www.alfredforum.com/topic/18390-get-currently-edited-workflow-uri/
 	local jxa = "Application('com.runningwithcrayons.Alfred')"
@@ -221,7 +221,7 @@ function M.inspectBuffer()
 		:fold(0, function(acc, client) return math.max(acc, #client.name) end)
 	local lsps = vim.tbl_map(function(client)
 		local pad = (" "):rep(math.min(longestName - #client.name)) .. " "
-		local root = client.root_dir and client.root_dir:gsub(vim.env.HOME, pseudoTilde)
+		local root = client.root_dir and client.root_dir:gsub(tostring(vim.env.HOME), pseudoTilde)
 			or "*Single file mode*"
 		return ("[%s]%s%s"):format(client.name, pad, root)
 	end, clients)
@@ -242,7 +242,7 @@ function M.inspectBuffer()
 		"[indent]      " .. ("%s (%d)"):format(indentType, indentAmount),
 		"[folds]       " .. ("%s (level %d)"):format(foldprovider, vim.wo.foldlevel),
 		"[indentexpr]  " .. indentExpr,
-		"[cwd]         " .. (vim.uv.cwd() or "nil"):gsub(vim.env.HOME, pseudoTilde),
+		"[cwd]         " .. (vim.uv.cwd() or "nil"):gsub(tostring(vim.env.HOME), pseudoTilde),
 		"",
 	}
 	if #lsps > 0 then
@@ -289,9 +289,9 @@ function M.sumOfAllNumbersInBuf()
 	local sum = 0
 	for digits in text:gmatch("%-?%d+[,.]?%d*") do
 		local num = digits:gsub(",", ".") -- `tonumber` expects `.` as decimal separator
-		sum = sum + tonumber(num)
+		sum = sum + (tonumber(num) or 0)
 	end
-	vim.notify(sum, nil, { title = "Sum", icon = "∑" })
+	vim.notify(tostring(sum), nil, { title = "Sum", icon = "∑" })
 	vim.fn.setreg("+", sum)
 end
 
