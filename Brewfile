@@ -78,5 +78,4 @@ if device.include?("Home") or device.include?("Mother")
 	cask "iina"
 	cask "steam"
 	cask "transmission"
-	cask "betterdisplay"
 end

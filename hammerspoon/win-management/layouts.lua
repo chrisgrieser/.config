@@ -4,7 +4,6 @@ local display = require("appearance.darkmode-and-brightness")
 local env = require("meta.environment")
 local music = require("apps.music")
 local wu = require("win-management.window-utils")
-local doEvery = hs.timer.doEvery
 
 ---HELPERS----------------------------------------------------------------------
 
@@ -21,33 +20,6 @@ local function isWorkWeek()
 	return weekday ~= "Sat" and weekday ~= "Sun"
 end
 
----@param status boolean
-local function connectProjector(status)
-	if not (env.isAtHome or env.isAtMother) then return end
-	if env.hasProjector() == status then return end
-
-	local setTo = status and "on" or "off"
-	if not U.app("BetterDisplay") then
-		local app = hs.application.open("BetterDisplay")
-		if not app then
-			U.alertAndLog("Could not find BetterDisplay.")
-			return
-		end
-	end
-
-	-----------------------------------------------------------------------------
-	hs.caffeinate.declareUserActivity() -- ensure mac is awake for `BetterDisplay`
-
-	U.defer({ 1, 3 }, function()
-		-- DOCS https://github.com/waydabber/BetterDisplay/wiki/Integration-features,-CLI#cli-access-by-installing-betterdisplaycli
-		-- https://github.com/waydabber/BetterDisplay/wiki/Integration-features,-CLI#syntax-for-custom-url-scheme-integration
-		local uri = ("BetterDisplay://set?name=%s&connected=%s"):format(env.projectorName, setTo)
-		U.openUrlInBg(uri)
-	end)
-
-	U.defer(4, require("appearance.hole-cover").update)
-end
-
 ---LAYOUTS---------------------------------------------------------------------
 
 ---@param setDisplay? "dark"
@@ -57,7 +29,6 @@ local function workLayout(setDisplay)
 	U.defer(1, function() M.isLayouting = false end)
 
 	print("🔲 Layout: work")
-	M.currentLayout = "work"
 	dockSwitcher("work")
 
 	-- exit potential fullscreen
@@ -65,7 +36,6 @@ local function workLayout(setDisplay)
 	if curWin and curWin:isFullScreen() then curWin:setFullScreen(false) end
 
 	-- screen
-	connectProjector(false)
 	display.autoSwitch()
 	if setDisplay == "dark" then
 		display.darkenImacDisplay()
@@ -100,7 +70,6 @@ local function movieLayout()
 	U.defer(2.5, function() M.isLayouting = false end)
 
 	print("🔲 Layout: movie")
-	M.currentLayout = "movie"
 	dockSwitcher("movie")
 	music.music_trigger("stop-music-and-lights-off", "no-notification")
 
@@ -108,12 +77,11 @@ local function movieLayout()
 	hs.execute("defaults write com.apple.finder AppleShowAllFiles -bool false && killall Finder")
 
 	-- screen
-	connectProjector(true)
 	display.setDarkMode("dark")
 	U.defer({ 1, 3 }, display.darkenImacDisplay)
 
 	-- move mouse to center of projector
-	local projector = hs.screen.find(env.projectorName)
+	local projector = hs.screen.find("SGD SX8")
 	if projector then
 		local frame = projector:fullFrame()
 		if frame.w and frame.h then
@@ -132,11 +100,9 @@ local function movieLayout()
 	end
 
 	-- for when resetting movie layout
-	if M.currentLayout == "movie" then
-		U.closeBrowserTabsWith("all", "youtube", "netflix", "crunchyroll")
-		U.quitApps("IINA")
-		U.closeAllFinderWins()
-	end
+	U.closeBrowserTabsWith("all", "youtube", "netflix", "crunchyroll")
+	U.quitApps("IINA")
+	U.closeAllFinderWins()
 
 	-- open / quit apps
 	U.openApps("YouTube")
@@ -171,61 +137,22 @@ end
 hs.hotkey.bind({}, "home", workLayout)
 hs.hotkey.bind({}, "end", movieLayout)
 
--- 2. URI (for Touchpad via BetterTouchTool or Voice via Siri)
-hs.urlevent.bind("movie-layout", function()
-	U.sound("Bottle") -- indicate that Touchpad/Voice was triggered
-	movieLayout()
-end)
+-- 2. URI (for Touchpad via BetterTouchTool)
+hs.urlevent.bind("movie-layout", movieLayout)
 
 -- 3. Systemstart
 if U.isSystemStart() then workLayout() end
 
---------------------------------------------------------------------------------
-
-local config = {
-	checkIntervalMins = 10,
-	timeToReactSecs = 20,
-	sleeptimerAfterMins = 60,
-	longIdleAfterMins = 120,
-}
-
--- 4. Long idle
-M.longIdleTimer = doEvery(config.checkIntervalMins * 60, function()
-	local userIsLongIdle = U.userIdleForMins(config.longIdleAfterMins)
-	if userIsLongIdle and M.currentLayout == "movie" then
-		print("⌛ Long idle")
-		workLayout("dark")
-		U.defer(10, hs.caffeinate.lockScreen)
-	end
-end):start()
-
--- 5. Sleep timer
--- When video app is running, check every x min if device has been idle for y
--- mins and reset to work layout.
-M.sleepTimer = doEvery(config.checkIntervalMins * 60, function()
-	local userIsActive = function() return not U.userIdleForMins(config.sleeptimerAfterMins) end
-	local noVideoAppRunning = not (hs.fnutils.some(U.videoAndAudioApps, U.app))
-	if userIsActive() or noVideoAppRunning then return end
-
-	-- inform user about upcoming sleep
-	local timeToReactSecs = config.timeToReactSecs
-	local alertMsg = ("💤 Will sleep in %ds if idle."):format(timeToReactSecs)
-	U.alertAndLog(alertMsg, timeToReactSecs)
-	U.sound("Submarine")
-
-	-- remove alert earlier if user reacted
-	local halfTime = math.ceil(timeToReactSecs / 2)
-	U.defer(halfTime, function()
-		if userIsActive() then hs.alert.closeAll() end
+-- 4. Display Count Change
+local prevScreenCount
+M.displayCountWatcher = hs.screen.watcher
+	.new(function()
+		local currentScreenCount = #hs.screen.allScreens()
+		if prevScreenCount == currentScreenCount then return end -- Dock changes also trigger the screenwatcher
+		prevScreenCount = currentScreenCount
+		autoSetLayout("display-count-change")
 	end)
-
-	-- close if still idle, abort otherwise
-	U.defer(timeToReactSecs, function()
-		if userIsActive() then return end
-		U.notifyOnPhone("💤 Sleep timer", "triggered at " .. os.date("%H:%M"))
-		workLayout("dark")
-	end)
-end):start()
+	:start()
 
 --------------------------------------------------------------------------------
 return M

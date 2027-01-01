@@ -42,5 +42,42 @@ M.timer_uptime = timerAt("01:30", "01d", function()
 	end
 end):start()
 
+---SLEEP TIMER------------------------------------------------------------------
+
+local config = {
+	checkIntervalMins = 10,
+	timeToReactSecs = 20,
+	sleeptimerAfterMins = 60,
+}
+
+-- When video app is running, check every x min if device has been idle for y
+-- mins and reset to work layout.
+local doEvery = hs.timer.doEvery
+M.sleepTimer = doEvery(config.checkIntervalMins * 60, function()
+	local userIsActive = function() return not U.userIdleForMins(config.sleeptimerAfterMins) end
+	local noVideoAppRunning = not hs.fnutils.some(U.videoAndAudioApps, U.app)
+	if userIsActive() or noVideoAppRunning or not env.hasProjector() then return end
+
+	-- inform user about upcoming sleep
+	local timeToReactSecs = config.timeToReactSecs
+	local alertMsg = ("💤 Will sleep in %ds if idle."):format(timeToReactSecs)
+	U.alertAndLog(alertMsg, timeToReactSecs)
+	U.sound("Submarine")
+
+	-- remove alert earlier if user reacted
+	local halfTime = math.ceil(timeToReactSecs / 2)
+	U.defer(halfTime, function()
+		if userIsActive() then hs.alert.closeAll() end
+	end)
+
+	-- close if still idle, abort otherwise
+	U.defer(timeToReactSecs, function()
+		if userIsActive() then return end
+		U.notifyOnPhone("💤 Sleep timer", "triggered at " .. os.date("%H:%M"))
+
+		U.closeBrowserTabsWith("all")
+		U.closeVideoApps()
+	end)
+end):start()
 --------------------------------------------------------------------------------
 return M
