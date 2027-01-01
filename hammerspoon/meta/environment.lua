@@ -6,7 +6,7 @@ M.isAtOffice = (device:find("[Mm]ini") or device:find("eduroam") or device:find(
 M.isAtMother = device:find("Mother") ~= nil
 
 M.isAtHome = (device:find("iMac") and device:find("Home")) ~= nil
-M.projectorName = "P62_Pro"
+M.projectorName = "SGD SX8" -- get via: hs.screen.allScreens()[1]:name()
 
 ---not static variable, since projector connection can change during runtime
 ---@nodiscard
