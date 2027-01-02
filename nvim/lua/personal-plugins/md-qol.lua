@@ -44,6 +44,7 @@ function M.wrap(startWrap, endWrap)
 	local prevOpt = vim.opt.iskeyword:get()
 	local shouldUndo = false
 	if mode == "n" then
+		---@diagnostic disable-next-line: param-type-mismatch wrong annotation
 		vim.opt.iskeyword:append { startWrap:sub(1, 1), endWrap:sub(1, 1) }
 		local cword = useBigWord and vim.fn.expand("<cWORD>") or vim.fn.expand("<cword>")
 		shouldUndo = (not useBigWord and cword == insert)
@@ -93,7 +94,9 @@ function M.autoBullet(key)
 		local blockquote = line:match("^%s*(>+ )")
 		local num = line:match("^%s*(%d+%. )")
 		continued = list or task or num or blockquote or ""
-		if num then continued = num:gsub("%d+", function(n) return tostring(tonumber(n) + 1) end) end
+		if num then
+			continued = num:gsub("%d+", function(n) return tostring(assert(tonumber(n)) + 1) end)
+		end
 	until continued ~= "" or indent == "" -- loop to consider bullets on hard-wrapped lines
 	if continued ~= "" then continued = indent .. continued end
 
@@ -190,7 +193,8 @@ function M.followMdlinkOrWikilink()
 			break
 		end
 		if not (mdlinkEnd or wikiEnd or urlEnd) then break end -- no link found in line
-		idx = idx + math.min(mdlinkEnd or math.huge, wikiEnd or math.huge, urlEnd or math.huge)
+		---@diagnostic disable-next-line: assign-type-mismatch -- `or math.hugh` and `math.min` ensure it's integer
+		idx = idx + (math.min(mdlinkEnd or math.huge, wikiEnd or math.huge, urlEnd or math.huge))
 	end
 
 	-- look forward in upcoming lines
@@ -369,7 +373,7 @@ local function getTitleForUrl(url)
 			if title == "" then vim.notify("No title found.") end
 
 			local lines = vim.api.nvim_buf_get_lines(bufnr, 0, -1, false)
-			local row =0
+			local row = 0
 			local col
 			for lnum, line in ipairs(lines) do
 				col = line:find(placeholder, nil, true)
@@ -378,7 +382,7 @@ local function getTitleForUrl(url)
 			end
 			---@cast col integer?
 			assert(col, "Placeholder not found, it has likely been changed.")
-			local updatedLine = lines[row]:gsub(vim.pesc(placeholder), vim.pesc(title))
+			local updatedLine = assert(lines[row]):gsub(vim.pesc(placeholder), vim.pesc(title))
 			vim.api.nvim_buf_set_lines(bufnr, row - 1, row, false, { updatedLine })
 			if title == "" and vim.api.nvim_get_current_buf() == bufnr then
 				vim.api.nvim_win_set_cursor(0, { row, col - 1 })
@@ -390,26 +394,29 @@ local function getTitleForUrl(url)
 	return placeholder
 end
 
+---@async
 function M.addTitleToUrl()
 	assert(vim.bo.ft == "markdown", "Only for Markdown files.")
 
 	local line = vim.api.nvim_get_current_line()
-	local url = line:match([[<?%l+://%S+>?]])
+	local url = assert(line:match([[<?%l+://%S+>?]]))
 	if vim.endswith(url, ")") then return vim.notify("Already Markdown link.") end
 	local innerUrl = url:gsub(">$", ""):gsub("^<", "") -- bare URL enclosed in `<>` due to MD034
 	local placeholder = getTitleForUrl(innerUrl)
 	if not placeholder then return end
 
-	local urlStart, urlEnd = line:find(url, nil, true) -- `find` has literal search, `gsub` does not
+	local urlStart, urlEnd = assert(line:find(url, nil, true)) -- `find` has literal search, `gsub` does not
+
 	local updatedLine = line:sub(1, urlStart - 1)
 		.. ("[%s](%s)"):format(placeholder, innerUrl)
-		.. line:sub(urlEnd + 1)
+		.. line:sub(assert(urlEnd) + 1)
 	vim.api.nvim_set_current_line(updatedLine)
 end
 
 ---updates any url in the register to a mdlink if in a Markdown buffer
 ---@param reg '"'|"+"|string
 ---@return nil
+---@async
 function M.addTitleToUrlIfMarkdown(reg)
 	-- GUARD silently instead of assert, since it could be used for all paste commands
 	if vim.bo.ft ~= "markdown" or vim.bo.buftype ~= "" then return end
@@ -421,7 +428,7 @@ function M.addTitleToUrlIfMarkdown(reg)
 	local charUnderCursor = vim.api.nvim_get_current_line():sub(col + 1, col + 1)
 	if charUnderCursor:find("[()<>]") then return end -- inserting into mdlink / bare link
 
-	local clipb = vim.fn.getreg(reg)
+	local clipb = vim.fn.getreg(reg) --[[@as string]]
 	local url = clipb:match("^%l+://%S+$") -- not ending with `)` to not match mdlinks
 	if not url then return end
 

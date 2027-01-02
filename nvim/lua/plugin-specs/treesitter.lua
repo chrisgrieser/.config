@@ -99,7 +99,7 @@ vim.api.nvim_create_autocmd({ "ColorScheme", "VimEnter" }, {
 		-- FIX todo-comments in languages where LSP overwrites their highlight
 		-- https://github.com/stsewd/tree-sitter-comment/issues/22
 		-- https://github.com/LuaLS/lua-language-server/issues/1809
-		vim.api.nvim_set_hl(0, "@lsp.type.comment", {})
+		vim.api.nvim_set_hl(0, "@lsp.type.comment.lua", {})
 
 		-- Define `@comment.bold` for `queries/comment/highlights.scm`
 		vim.api.nvim_set_hl(0, "@comment.bold", { bold = true })

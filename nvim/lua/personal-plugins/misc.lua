@@ -59,6 +59,7 @@ function M.toggleOrIncrement()
 
 	-- get cursor word
 	local iskeywordPrev = vim.opt.iskeyword:get()
+	---@diagnostic disable-next-line: param-type-mismatch wrong annotation
 	vim.opt.iskeyword:remove { "_", "-" } -- so parts of words are picked up
 	-- cword does not include punctuation-only words, so checking `cWORD` for that
 	local cword = vim.fn.expand("<cWORD>"):find("^%p+$") and vim.fn.expand("<cWORD>")
