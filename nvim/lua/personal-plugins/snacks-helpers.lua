@@ -124,7 +124,7 @@ function M.openNotif(idx)
 			end,
 		},
 	}
-	vim.api.nvim_win_call(win.win --[[@as string]], function()
+	vim.api.nvim_win_call(win.win --[[@as integer]], function()
 		-- emphasize filenames in errors
 		vim.fn.matchadd("DiagnosticInfo", [[[^/]\+\.lua:\d\+\ze:]])
 	end)
@@ -142,7 +142,7 @@ function M.importLuaModule()
 		search = [[local (\w+) ?= ?require\(["'](.*?)["']\)(\.[\w.]*)?]],
 		ft = "lua",
 
-		layout = { preset = "small_no_preview", layout = { width = 0.75 } },
+		layout = { preset = "small_no_preview", layout = { width = 0.75 } }, ---@diagnostic disable-line: missing-fields not needed due to `preset`
 		transform = function(item, ctx) -- ensure items are unique
 			ctx.meta.done = ctx.meta.done or {}
 			local import = item.text:gsub(".-:", "") -- different occurrences of same import
@@ -205,6 +205,7 @@ end
 function M.browseProject()
 	local projectsFolder = vim.g.localRepos -- CONFIG
 
+	---@diagnostic disable-next-line: redundant-parameter wrong annotation
 	local projects = vim.iter(vim.fs.dir(projectsFolder)):fold({}, function(acc, item, type)
 		if type == "directory" then table.insert(acc, item) end
 		return acc

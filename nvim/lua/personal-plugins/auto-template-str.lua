@@ -10,7 +10,7 @@ end
 ---@param insertAtCursor string text to insert at cursor location
 ---@param textTransformer fun(nodeText: string): string
 ---@param cursorMove "nodeEnd"|nil where to move the cursor before applying `cursorOffset`
----@param cursorOffset number number of columns to move to the right
+---@param cursorOffset integer number of columns to move to the right
 local function updateNode(strNode, insertAtCursor, textTransformer, cursorMove, cursorOffset)
 	if not strNode then return end
 	local nodeText = vim.treesitter.get_node_text(strNode, 0)
@@ -46,7 +46,7 @@ function filetypeFuncs.lua(node)
 	elseif node:type():find("string_content") then
 		strNode = node:parent()
 	elseif node:type() == "escape_sequence" then
-		strNode = node:parent():parent()
+		strNode = assert(node:parent()):parent()
 	end
 	local transformer = function(nodeText) return "(" .. nodeText .. "):format()" end
 	updateNode(strNode, "%s", transformer, "nodeEnd", 12)
@@ -60,7 +60,7 @@ function filetypeFuncs.python(node)
 	elseif node:type():find("^string_") then
 		strNode = node:parent()
 	elseif node:type() == "escape_sequence" then
-		strNode = node:parent():parent()
+		strNode = assert(node:parent()):parent()
 	end
 	local transformer = function(nodeText) return "f" .. nodeText end
 	updateNode(strNode, "{}", transformer, nil, 2)

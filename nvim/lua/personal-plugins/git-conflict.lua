@@ -60,7 +60,7 @@ end
 --------------------------------------------------------------------------------
 
 ---@param out vim.SystemCompleted
----@param bufnr number
+---@param bufnr integer
 local function setupConflictMarkers(out, bufnr)
 	if not vim.api.nvim_buf_is_valid(bufnr) then return end
 
@@ -69,12 +69,12 @@ local function setupConflictMarkers(out, bufnr)
 
 	-- GUARD
 	local noConflicts = out.code == 0
-	local notGitRepo = vim.startswith(out.stdout, "warning: Not a git repository")
+	local notGitRepo = vim.startswith(out.stdout or "", "warning: Not a git repository")
 	if noConflicts or notGitRepo then return end
 
 	-- get conflict line numbers
-	local conflictLnums = {}
-	for conflictLnum in out.stdout:gmatch("(%d+): leftover conflict marker") do
+	local conflictLnums = {} --[[@as integer[] ]]
+	for conflictLnum in (out.stdout or ""):gmatch("(%d+): leftover conflict marker") do
 		table.insert(conflictLnums, tonumber(conflictLnum))
 	end
 	if #conflictLnums == 0 then return end
@@ -87,7 +87,7 @@ local function setupConflictMarkers(out, bufnr)
 	for i = 1, #conflictLnums do
 		local type = ({ "upstream", "base", "stashed" })[i % 4]
 		local lnum = conflictLnums[i] - 1
-		local nextLnum = type and conflictLnums[i + 1] - 1
+		local nextLnum = type and (conflictLnums[i + 1] or 0) - 1 or 0
 
 		-- borders
 		local gitMarkerLength = 7
@@ -122,7 +122,7 @@ local function setupConflictMarkers(out, bufnr)
 
 	-- toggle options
 	local toggles, info = {}, {}
-	if config.whenConflict.moveToFirst then
+	if config.whenConflict.moveToFirst and conflictLnums[1] then
 		vim.api.nvim_win_set_cursor(0, { conflictLnums[1], 0 })
 	end
 	if config.whenConflict.disableDiagnostics then
@@ -133,7 +133,7 @@ local function setupConflictMarkers(out, bufnr)
 		-- defer, to ensure gitsigns is attached before we detach it
 		vim.defer_fn(function()
 			local ok, gitsigns = pcall(require, "gitsigns")
-			if not ok then return end
+			if not (ok and gitsigns) then return end
 			gitsigns.detach(bufnr)
 		end, 200)
 		table.insert(toggles, "Gitsigns")

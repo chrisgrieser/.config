@@ -26,14 +26,14 @@ function M.wrap(startWrap, endWrap)
 		text = startWrap == "`" and vim.fn.expand("<cWORD>") or vim.fn.expand("<cword>")
 	elseif mode == "v" then
 		vim.cmd.normal { '"zy', bang = true }
-		text = vim.fn.getreg("z")
+		text = vim.fn.getreg("z") --[[@as string]]
 	end
 
 	-- wrap text
 	local insert = startWrap .. text .. endWrap
 	local clipboardUrl
 	if startWrap == "mdlink" then
-		local clipb = vim.fn.getreg("+")
+		local clipb = vim.fn.getreg("+") --[[@as string]] -- wrong annotation
 		clipboardUrl = clipb:match("^#[%w-]+$") -- heading-link
 			or clipb:match([[^%l%l%l+://[^%s)%]}"'`>]+]]) -- url
 			or ""
@@ -76,20 +76,18 @@ function M.wrap(startWrap, endWrap)
 	if text == "" or clipboardUrl == "" then vim.cmd.startinsert() end
 end
 
----@param key "o"|"O"|"<CR>"
+---@param key "o"|"O"|"<CR>"|string
 function M.autoBullet(key)
-	assert(
-		key == "o" or key == "O" or key == "<CR>",
-		"`autoBullet()` only accepts `o`, `O`, or `<CR>`"
-	)
+	local validInput = key == "o" or key == "O" or key == "<CR>"
+	assert(validInput, "`autoBullet()` only accepts `o`, `O`, or `<CR>`")
 	local row, col = unpack(vim.api.nvim_win_get_cursor(0))
 	local indent, continued = "", ""
 	local ln = row
 	repeat
-		local line = vim.api.nvim_buf_get_lines(0, ln - 1, ln, false)[1]
+		local line = vim.api.nvim_buf_get_lines(0, ln - 1, ln, false)[1] or ""
 		ln = ln - 1
 		if ln == 0 then break end
-		indent = line:match("^%s*")
+		indent = line:match("^%s*") or ""
 		local task = line:match("^%s*([-*+] %[[x ]%] )")
 		local list = not task and line:match("^%s*([-*+] )")
 		local blockquote = line:match("^%s*(>+ )")
@@ -133,9 +131,10 @@ function M.insertFrontmatter(linesToInsert)
 	end
 end
 
----@param dir 1|-1
+---@param dir 1|-1|integer
 function M.incrementHeading(dir)
-	assert(dir == 1 or dir == -1, "`incrementHeading()` only accepts `1` or `-1`")
+	local validInput = dir == 1 or dir == -1
+	assert(validInput, "`incrementHeading()` only accepts `1` or `-1`")
 	local lnum, col = unpack(vim.api.nvim_win_get_cursor(0))
 	local curLine = vim.api.nvim_get_current_line()
 
@@ -181,13 +180,13 @@ function M.followMdlinkOrWikilink()
 			and (mdlinkEnd < (wikiEnd or math.huge))
 			and (mdlinkEnd < (urlEnd or math.huge))
 		then
-			mdlink = partialLine:match(mdlinkPattern)
+			mdlink = partialLine:match(mdlinkPattern) or ""
 			break
 		elseif wikiEnd and (col <= idx + wikiEnd) and (wikiEnd < (urlEnd or math.huge)) then
-			wikilink = partialLine:match(wikilinkPattern)
+			wikilink = partialLine:match(wikilinkPattern) or ""
 			break
 		elseif urlEnd and (col <= idx + urlEnd) then
-			url = partialLine:match(urlPattern)
+			url = partialLine:match(urlPattern) or ""
 			break
 		end
 		if not (mdlinkEnd or wikiEnd or urlEnd) then break end -- no link found in line
@@ -204,28 +203,30 @@ function M.followMdlinkOrWikilink()
 			vim.notify(msg, vim.log.levels.WARN)
 			return
 		end
-		line = vim.api.nvim_buf_get_lines(0, ln - 1, ln, false)[1]
+		line = vim.api.nvim_buf_get_lines(0, ln - 1, ln, false)[1] or ""
 		local mdlinkStart = line:find(mdlinkPattern)
 		local wikiStart = line:find(wikilinkPattern)
 		local urlStart = line:find(urlPattern)
 		local closest =
 			math.min(mdlinkStart or math.huge, wikiStart or math.huge, urlStart or math.huge)
-		if closest == mdlinkStart then mdlink = line:match(mdlinkPattern) end
-		if closest == wikiStart then wikilink = line:match(wikilinkPattern) end
-		if closest == urlStart then url = line:match(urlPattern) end
+		if closest == mdlinkStart then mdlink = line:match(mdlinkPattern) or "" end
+		if closest == wikiStart then wikilink = line:match(wikilinkPattern) or "" end
+		if closest == urlStart then url = line:match(urlPattern) or "" end
 	end
+	local isFileLink = vim.startswith(mdlink or "", "http")
 
-	if mdlink or url then
-		local isFileLink = not url and not vim.startswith(mdlink, "http")
-		if isFileLink then return vim.cmd.edit(vim.uri.decode(mdlink)) end
-
+	if url then
+		vim.ui.open(url)
+	elseif mdlink and isFileLink then
+		vim.cmd.edit(vim.uri.decode(mdlink))
+	elseif mdlink and not isFileLink then
 		-- move cursor to start of mdlink or url
-		local targetCol = mdlink and line:find(mdlinkPattern) or line:find(urlPattern)
+		local targetCol = (mdlink and line:find(mdlinkPattern) or line:find(urlPattern)) or 0
 		vim.api.nvim_win_set_cursor(0, { ln, targetCol - 1 })
-		vim.ui.open(mdlink or url)
+		vim.ui.open(mdlink)
 	elseif wikilink then
 		-- `vim.lsp.buf.definition` requires that cursor is on the link
-		local targetCol = line:find(wikilink, nil, true)
+		local targetCol = line:find(wikilink, nil, true) or 0
 		vim.api.nvim_win_set_cursor(0, { ln, targetCol - 1 })
 		local hasDefinitionProvider =
 			vim.lsp.get_clients({ bufnr = 0, method = "textDocument/definition" })[1]
@@ -281,7 +282,7 @@ end
 function M.previewViaPandoc()
 	assert(vim.bo.ft == "markdown", "Only for Markdown files.")
 	assert(vim.fn.executable("pandoc") == 1, "`pandoc` not found")
-	local pathOfThisLuaFile = debug.getinfo(1, "S").source:sub(2)
+	local pathOfThisLuaFile = assert(debug.getinfo(1, "S")).source:sub(2)
 	local css = vim.fs.dirname(pathOfThisLuaFile) .. "/github-markdown.css"
 	assert(vim.uv.fs_stat(css), "Missing CSS file: " .. css)
 	vim.cmd("silent! update")
@@ -297,11 +298,11 @@ function M.previewViaPandoc()
 		"--css=" .. css,
 		"--title-prefix=" .. filename, -- used as browser tab title
 	}):wait()
-	assert(out.code == 0, vim.trim(out.stderr))
+	assert(out.code == 0, vim.trim(out.stderr or "Unknown error"))
 
 	-- Convert pandoc's output for callouts to the one GitHub uses
 	local callouts = { "note", "warning", "tip", "important", "caution" }
-	local html = out.stdout
+	local html = assert(out.stdout)
 		:gsub('div class="(%a-)"', function(kind)
 			if not vim.list_contains(callouts, kind:lower()) then return end
 			return ('div class="markdown-alert markdown-alert-%s"'):format(kind)
@@ -325,7 +326,7 @@ end
 function M.codeBlockFromClipboard()
 	assert(vim.bo.ft == "markdown", "Only for Markdown files.")
 	-- dedent clipboard content
-	local code = vim.fn.getreg("+"):gsub("%s*$", ""):gsub("^%s*\n", "") -- trim, but not 1st indent
+	local code = (vim.fn.getreg("+") --[[@as string]]):gsub("%s*$", ""):gsub("^%s*\n", "") -- trim, but not 1st indent
 	local dedented = vim.text.indent(0, code)
 	local lines = vim.split(dedented, "\n")
 
@@ -368,12 +369,14 @@ local function getTitleForUrl(url)
 			if title == "" then vim.notify("No title found.") end
 
 			local lines = vim.api.nvim_buf_get_lines(bufnr, 0, -1, false)
-			local row, col
+			local row =0
+			local col
 			for lnum, line in ipairs(lines) do
 				col = line:find(placeholder, nil, true)
 				row = lnum
 				if col then break end
 			end
+			---@cast col integer?
 			assert(col, "Placeholder not found, it has likely been changed.")
 			local updatedLine = lines[row]:gsub(vim.pesc(placeholder), vim.pesc(title))
 			vim.api.nvim_buf_set_lines(bufnr, row - 1, row, false, { updatedLine })

@@ -48,7 +48,7 @@ function M.commentHr(replaceModeLabel)
 	local ln = startLn
 	local line, indent
 	repeat
-		line = vim.api.nvim_buf_get_lines(0, ln - 1, ln, true)[1]
+		line = vim.api.nvim_buf_get_lines(0, ln - 1, ln, true)[1] or ""
 		indent = line:match("^%s*")
 		ln = ln - 1
 	until line ~= "" or ln == 0
@@ -119,7 +119,7 @@ function M.addComment(where)
 		while vim.fn.getline(i) == "" and i < lastLine do
 			i = i + 1
 		end
-		indent = vim.fn.getline(i):match("^%s*")
+		indent = vim.fn.getline(i):match("^%s*") or ""
 	end
 	local spacing = vim.list_contains(config.formatterWantsPadding, vim.bo.ft) and "  " or " "
 	local newLine = emptyLine and indent or line .. spacing
@@ -133,7 +133,7 @@ function M.addComment(where)
 	if placeHolderAtEnd then
 		vim.cmd.startinsert { bang = true }
 	else
-		local placeholderPos = vim.bo.commentstring:find("%%s") - 1
+		local placeholderPos = (vim.bo.commentstring:find("%%s") - 1) --[[@as integer]]
 		local newCursorPos = { lnum, #newLine + placeholderPos }
 		vim.api.nvim_win_set_cursor(0, newCursorPos)
 		vim.cmd.startinsert()

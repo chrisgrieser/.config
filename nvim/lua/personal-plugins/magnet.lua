@@ -116,21 +116,21 @@ local function getMostChangedFile()
 
 	-- ensure untracked files are included in the diff stat
 	local gitLsResponse = vim.system({ "git", "ls-files", "--others", "--exclude-standard" }):wait()
-	local newFiles = gitLsResponse ~= "" and vim.split(gitLsResponse.stdout, "\n") or {}
+	local newFiles = vim.split(gitLsResponse.stdout or "", "\n", { trimempty = true })
 	for _, file in ipairs(newFiles) do
 		vim.system({ "git", "add", "--intent-to-add", "--", file }):wait()
 	end
 
 	-- get list of changed files
 	local gitResponse = vim.system({ "git", "-C", gitRootPath, "diff", "--numstat" }):wait()
-	local changedFiles = vim.split(gitResponse.stdout, "\n", { trimempty = true })
+	local changedFiles = vim.split(gitResponse.stdout or "", "\n", { trimempty = true })
 	if #changedFiles == 0 then return nil, "No files with changes found." end
 
 	-- identify file with most changes
 	local mostChangedFile = vim.iter(changedFiles):fold({}, function(mostChanges, line)
 		local linesAdded, linesDeleted, relPath = line:match("(%d+)%s+(%d+)%s+(.+)")
 		local isBinary = not (linesAdded and linesDeleted and relPath)
-		if isBinary then return mostChanges end
+		if isBinary or not relPath then return mostChanges end
 
 		relPath = relPath:gsub("{.+ => (.+)}", "%1") -- handle renames
 		local absPath = vim.fs.joinpath(gitRootPath, relPath)
@@ -138,7 +138,7 @@ local function getMostChangedFile()
 		local fileDeleted = vim.uv.fs_stat(absPath) == nil
 		if ignoredInConfig or fileDeleted then return mostChanges end
 
-		local linesChanged = tonumber(linesAdded) + tonumber(linesDeleted)
+		local linesChanged = (tonumber(linesAdded) or 0) + (tonumber(linesDeleted) or 0)
 		if linesChanged > (mostChanges.lines or 0) then
 			mostChanges.lines = linesChanged
 			mostChanges.path = absPath
