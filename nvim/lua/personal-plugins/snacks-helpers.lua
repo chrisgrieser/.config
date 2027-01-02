@@ -26,7 +26,8 @@ end
 ---@param cmd string
 ---@return { keys: { [string]: table } }
 function M.createScratchRunKeymap(cmd)
-	local function runner(self) ---@param self { buf: number } -- passed by snacks
+	---@param self { buf: integer } -- passed by snacks
+	local function runner(self)
 		vim.cmd("silent! update") -- save before running
 		local filepath = vim.api.nvim_buf_get_name(self.buf)
 		local result = vim.system({ cmd, filepath }):wait()
@@ -60,7 +61,7 @@ function M.openNotif(idx)
 		vim.notify(msg, vim.log.levels.TRACE, { title = "Last notification", icon = "󰎟" })
 		return
 	end
-	local notif = assert(history[idx], "Notification not found.")
+	local notif = history[idx] --[[@as snacks.notifier.Notif]]
 	Snacks.notifier.hide(notif.id)
 
 	-- win properties
@@ -123,7 +124,7 @@ function M.openNotif(idx)
 			end,
 		},
 	}
-	vim.api.nvim_win_call(win.win, function()
+	vim.api.nvim_win_call(win.win --[[@as string]], function()
 		-- emphasize filenames in errors
 		vim.fn.matchadd("DiagnosticInfo", [[[^/]\+\.lua:\d\+\ze:]])
 	end)
